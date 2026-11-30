@@ -70,13 +70,13 @@
         "zh": "将多张图片拼成网格拼图或纵横长图，并自定义画布样式与导出质量。",
         "en": "Combine images into grid collages or long strips with customizable canvas styling and export quality."
       },
-      "version": "1.0.17",
+      "version": "1.0.19",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.17.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.jigsaw-v1.0.17.zip",
-      "sha256": "e4a146b1b401006e19b786db5d058b1b8e6d7b675e16a65cf5c342f4518cd842",
-      "sizeBytes": 126824
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.19.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.jigsaw-v1.0.19.zip",
+      "sha256": "1da140954066510e2e1408e9958cd062bb65524f37df4965d6719db11e7e5b4f",
+      "sizeBytes": 128241
     },
     {
       "id": "com.orcabox.media-copywriting",
