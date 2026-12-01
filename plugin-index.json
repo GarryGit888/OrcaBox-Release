@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T04:11:38.933Z",
+  "generatedAt": "2026-12-01T04:22:40.726Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -12,17 +12,17 @@
         "zh": "为多张图片批量添加文字或图片水印，支持 Lightroom 风格长期预设、九宫格锚点、平铺模式与本地全分辨率导出。",
         "en": "Batch watermark photos with editable text or saved logo graphics, Lightroom-style presets, 9-point anchors, tiling, and local full-resolution export."
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.2.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.2.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.3.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.3.zip",
       "releaseNotes": {
-        "zh": "优化批量入库目录选择：支持来源库和子目录展开/收起、常用置顶目录及目录别名；闪存保存按钮适配宿主主题色。",
-        "en": "Improve batch library destination selection with expandable source roots and subfolders, pinned favorite folders and folder aliases; adapt the Flash save button to the host theme."
+        "zh": "修复浅色主题下顶栏按钮的文字对比度，并统一主操作按钮与宿主主题前景色的适配。",
+        "en": "Fix toolbar button text contrast in light themes and align primary-action foreground colors with the host theme."
       },
-      "sha256": "3a6749948dd237887403d33b0a85767664a83ff66d7ac6b5c60f8d17d9b36ae7",
-      "sizeBytes": 168552
+      "sha256": "aa1668dce7f4367607832985e7e8a02ffe806812317341ac42af8509189bdf28",
+      "sizeBytes": 168502
     },
     {
       "id": "com.orcabox.image-batch-crop",
