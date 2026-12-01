@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T16:38:34.042Z",
+  "generatedAt": "2026-12-01T04:11:38.933Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -12,17 +12,17 @@
         "zh": "为多张图片批量添加文字或图片水印，支持 Lightroom 风格长期预设、九宫格锚点、平铺模式与本地全分辨率导出。",
         "en": "Batch watermark photos with editable text or saved logo graphics, Lightroom-style presets, 9-point anchors, tiling, and local full-resolution export."
       },
-      "version": "1.0.0",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.0.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.0.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.2.zip",
       "releaseNotes": {
-        "zh": "首个正式版本：支持文字与图片批量加水印、Lightroom 风格长期预设库、长期图片水印素材库、九宫格锚点与全图平铺模式、按住对比原图，以及批量入库、一键闪存与 ZIP 导出。",
-        "en": "Initial release: batch text and graphic watermarking, Lightroom-style persistent presets, saved logo library, 9-point anchors and tiled mode, hold-to-compare original, and batch library/flash/ZIP export."
+        "zh": "优化批量入库目录选择：支持来源库和子目录展开/收起、常用置顶目录及目录别名；闪存保存按钮适配宿主主题色。",
+        "en": "Improve batch library destination selection with expandable source roots and subfolders, pinned favorite folders and folder aliases; adapt the Flash save button to the host theme."
       },
-      "sha256": "c93baa85f7dbc57daedf745ecef856d7429fb29aa757f9e609ed24f69d6db97c",
-      "sizeBytes": 165717
+      "sha256": "3a6749948dd237887403d33b0a85767664a83ff66d7ac6b5c60f8d17d9b36ae7",
+      "sizeBytes": 168552
     },
     {
       "id": "com.orcabox.image-batch-crop",
