@@ -44,6 +44,7 @@
 <link rel="alternate" hreflang="x-default" href="https://orcabox.app/">
 <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
 <link rel="apple-touch-icon" href="assets/orcabox-icon-192.png">
+<link rel="preload" as="image" href="assets/product-1.4.5-hero.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2209,26 +2210,52 @@ if(glowCards.length&&precisePointer&&!reduced){
   });
 }
 
+// ===== IMAGE STABILITY: cross-origin fallback =====
+// 官网同时部署在 github.io 与 CNB 两个镜像源。任一来源的图片请求失败时，
+// 自动切换到另一个镜像源重试一次；两个源都失败才放弃，避免弱网下图片缺席。
+const IMAGE_MIRRORS=[
+  ['https://garrygit888.github.io/OrcaBox-Release','https://cnb.cool/garrykai/orcabox-release/-/git/raw/main'],
+  ['https://cnb.cool/garrykai/orcabox-release/-/git/raw/main','https://garrygit888.github.io/OrcaBox-Release']
+];
+const imageFallbackTried=new WeakSet();
+function installImageFallback(img){
+  if(img.dataset.fallbackBound)return;
+  img.dataset.fallbackBound='1';
+  img.addEventListener('error',()=>{
+    if(imageFallbackTried.has(img))return;
+    const url=img.currentSrc||img.src;
+    if(!url)return;
+    for(const pair of IMAGE_MIRRORS){
+      if(url.startsWith(pair[0])){
+        imageFallbackTried.add(img);
+        img.src=pair[1]+url.slice(pair[0].length);
+        return;
+      }
+    }
+  });
+}
+document.querySelectorAll('img').forEach(installImageFallback);
+
 // Hero shot enters automatically, then keeps a subtle floating motion.
 const heroShot=document.getElementById('heroShot');
+// 墙面图片独立调度：不再挂靠主视觉图的 load 事件，主视觉慢或失败都不影响墙面图。
+const loadWallImages=()=>{
+  try{
+    document.querySelectorAll('.hero-wall img[data-src]').forEach(img=>{
+      img.addEventListener('load',()=>img.classList.add('wall-loaded'),{once:true});
+      img.addEventListener('error',()=>img.classList.add('wall-loaded'),{once:true});
+      img.src=img.dataset.src;
+      delete img.dataset.src;
+    });
+  }catch(error){console.warn('[OrcaBox] Hero wall images could not be loaded:',error)}
+};
+const scheduleWallImages=()=>{
+  if('requestIdleCallback'in window)window.requestIdleCallback(loadWallImages,{timeout:1800});
+  else window.setTimeout(loadWallImages,900);
+};
+scheduleWallImages();
 if(heroShot){
   const showHeroShot=()=>requestAnimationFrame(()=>heroShot.classList.add('ready'));
-  const loadWallImages=()=>{
-    try{
-      document.querySelectorAll('.hero-wall img[data-src]').forEach(img=>{
-        img.addEventListener('load',()=>img.classList.add('wall-loaded'),{once:true});
-        img.addEventListener('error',()=>img.classList.add('wall-loaded'),{once:true});
-        img.src=img.dataset.src;
-        delete img.dataset.src;
-      });
-    }catch(error){console.warn('[OrcaBox] Hero wall images could not be loaded:',error)}
-  };
-  const scheduleWallImages=()=>{
-    if('requestIdleCallback'in window)window.requestIdleCallback(loadWallImages,{timeout:1800});
-    else window.setTimeout(loadWallImages,900);
-  };
-  if(heroShot.complete&&heroShot.naturalWidth)scheduleWallImages();
-  else heroShot.addEventListener('load',scheduleWallImages,{once:true});
   if(document.readyState==='complete'){
     setTimeout(showHeroShot,reduced?0:450);
   }else{
