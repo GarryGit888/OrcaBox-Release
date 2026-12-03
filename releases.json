@@ -1,7 +1,920 @@
 {
-  "updatedAt": "2026-11-27",
-  "current": "1.4.4",
+  "updatedAt": "2026-11-30",
+  "current": "1.4.5",
   "releases": [
+    {
+      "version": "1.4.5",
+      "displayVersion": "1.4.5",
+      "date": "2026-11-30",
+      "tag": "v1.4.5",
+      "title": "OrcaBox 1.4.5",
+      "summary": "本版本围绕 新增功能、优化改进、问题修复 持续完善素材管理、媒体预览与跨平台使用体验。",
+      "generatedFrom": {
+        "baseRef": "530e0a48",
+        "branch": "main",
+        "commitCount": 166,
+        "changedFileCount": 511
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "全窗播放沉浸式自动隐藏与浏览器优先播放路由",
+            "commit": "f9b55e1",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "开发者板块与页脚新增 X（推特）入口",
+            "commit": "008d3fc",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "hero 背景改造为 LeiBox Blue Fluted Glass 实时流体",
+            "commit": "92b4cd5",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "动效资产管理板块改用 1.4.5 实况 GIF",
+            "commit": "1968038",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "补齐 1.4.5 发行说明与新增功能卡片",
+            "commit": "94ecbd0",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "统一分类文件夹样式并优化顶部工具栏",
+            "commit": "2442432",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "重构 AI 智能设置面板为简约主界面与分级子面板",
+            "commit": "6a49727",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "完善 AI 语义搜索",
+            "commit": "056d917",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "完善搜索框布尔语法",
+            "commit": "d1a4124",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "完成语义搜索 OCR 与 MCP 本地能力",
+            "commit": "82d2243",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "扩展语义搜索视频关键帧与本地 API",
+            "commit": "492e7e4",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "支持外语音频歌词多语言分组与双语/原文/翻译/音译切换",
+            "commit": "079fb6e",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "新增 AI 智能搜索启用反馈光效与唤醒音",
+            "commit": "6731cc1",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "支持素材区拖拽素材到子文件夹移动",
+            "commit": "3ecd87b",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "新增批量水印独立窗口支持",
+            "commit": "94c916d",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "功能：支持多选素材审核并批量采纳 AI 建议标签",
+            "commit": "d3e58d5",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "add optional progressive-blur floating toolbar mode",
+            "commit": "a28c90f",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "add v1.4.5 fluency, stability, and bundle size roadmap",
+            "commit": "2f18d03",
+            "date": "2026-11-27"
+          }
+        ],
+        "improvements": [
+          {
+            "text": "stabilize Windows library startup and browsing",
+            "commit": "13a71ff",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "优化窄宽度搜索栏切换动效",
+            "commit": "d1f9ae5",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "完成语义搜索量化索引优化",
+            "commit": "27e3448",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "优化素材网格性能与预览页交互",
+            "commit": "698f357",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "优化音频歌词预览布局与字号",
+            "commit": "043036b",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "完成当前工作区优化与功能更新",
+            "commit": "7dbf22f",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "优化素材网格弹簧重排动画与布局菜单图标",
+            "commit": "a76c97a",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "优化素材网格弹簧缩放与主题外观",
+            "commit": "d21d11e",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "优化来源目录管理表格与官网主题",
+            "commit": "a6d286b",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "优化左上角资产库切换器为极简无边界单行样式",
+            "commit": "b18289b",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "share thumbnail display settings",
+            "commit": "8224c9e",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "normalize async artifacts off main path",
+            "commit": "352f0ac",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "优化快捷主题切换面板为紧凑毛玻璃浮层",
+            "commit": "e5a17a3",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "优化滚动缩略图批量读取",
+            "commit": "deaf54a",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "route library stats through sql worker",
+            "commit": "e6d6e8c",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能: 优化来源目录可见节点查询",
+            "commit": "f8ad118",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "aggregate likely duplicates in one pass",
+            "commit": "49c38a9",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "use lightweight visible tag count in sidebar",
+            "commit": "9eb9cdc",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "check library path asynchronously",
+            "commit": "f96ed17",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "remove redundant candidate deduplication",
+            "commit": "ec3567e",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "优化 AI 标签建议与列表缩略图状态订阅",
+            "commit": "4531c78",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "界面：优化素材删除反馈与空库状态展示",
+            "commit": "7ae94c2",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "界面：统一视图工具栏底色、缩小子文件夹卡片并优化右侧栏与文件夹计数",
+            "commit": "7cd695e",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：优化大库 AI 标签建议查询计划",
+            "commit": "3051e35",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：优化大库重复分组扫描",
+            "commit": "836354f",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "move duplicate group paging SQL to worker",
+            "commit": "58dca4e",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "improve library scrolling and search responsiveness",
+            "commit": "1bd837d",
+            "date": "2026-11-28"
+          }
+        ],
+        "fixes": [
+          {
+            "text": "stabilize Windows OCR and media playback",
+            "commit": "a0af9b5",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "keep light title-bar controls visible",
+            "commit": "8932e2d",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "官网图片加载稳定性加固",
+            "commit": "9389188",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "修复素材面板顶栏渐进模糊失效",
+            "commit": "7c76d9f",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "收窄安装包原生运行时体积",
+            "commit": "58998f6",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "修复折叠侧边栏导航层级与隐藏状态",
+            "commit": "ec28181",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "同步合集上下文缓存",
+            "commit": "fe7b975",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "刷新合集视图并同步缓存",
+            "commit": "c654878",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "让搜索栏宽度响应容器尺寸",
+            "commit": "cce9fa0",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "禁用未验证的 CoreML 推理路径",
+            "commit": "d3cf2f4",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "优化搜索范围占位提示",
+            "commit": "4fa08a6",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "预热素材拖拽缩略图预览并修复 macOS 双角标重叠",
+            "commit": "7157945",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "修复歌词与文档服务类型检查",
+            "commit": "5b86aec",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "修复批量水印工具栏使用当前选中素材",
+            "commit": "77b8b67",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "修复版式组件下载无反馈，并先显示文档缩略图",
+            "commit": "28395eb",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "修复视频直连下载在 DNS 等待时无法超时或取消",
+            "commit": "6e4acb2",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "修复素材空状态按钮对齐并消除菜单闪烁",
+            "commit": "990e1f8",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "avoid sync IO during thumbnail cooldown",
+            "commit": "259668c",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "修复 1.4.5 打包前置检查并加入 Windows 验证模式",
+            "commit": "752f3cd",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "修复：让列表悬浮表头与素材行保持对齐",
+            "commit": "a370f8d",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "bound douyin media resolution timeout",
+            "commit": "4683d73",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "修复旋转测试的 mock 提升时序",
+            "commit": "3141c13",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "修复抖音详情请求超时未覆盖响应体",
+            "commit": "37f4259",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "稳定性：为浏览器会话下载补充超时",
+            "commit": "fbaa181",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "稳定性：重试 Windows 短暂文件锁",
+            "commit": "f4d8c4d",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "round the search and filter toolbar frames",
+            "commit": "4ef16d2",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "persist theme and toolbar layout across Cmd+R reload",
+            "commit": "3597d49",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "修复：移除虚拟索引链接时保留其他列表中的素材",
+            "commit": "188f7f1",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "稳定性：异步处理浏览器导入文件操作",
+            "commit": "c69caf9",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "修复拼图图目录展开逻辑",
+            "commit": "4a35e23",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "全面推行 WebP 缩略图与分层控容治理，解决大量素材缓存膨胀问题",
+            "commit": "52cec10",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "harden auxiliary menu sync, canonicalize Windows shortcut bindings, and avoid premature zoom capture",
+            "commit": "cd09771",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "asyncify reconcile paths, handle cross-volume directory moves, harden downloads and child process flags",
+            "commit": "370a415",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "avoid blocking filesystem calls during reconciliation",
+            "commit": "197f9e7",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "guard watch teardown, asyncify drag cache cleanup, and check IPC library switches",
+            "commit": "4aeeb9f",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "fix tag canonicalization data loss, harden media host, and asyncify hot-path checks",
+            "commit": "8e03803",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "stabilize local model downloads, resume, and catalog sizes",
+            "commit": "487e2af",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "harden path safety, safe IPC sends, and source root capability probes",
+            "commit": "ea7d5f5",
+            "date": "2026-11-27"
+          }
+        ],
+        "engineering": [
+          {
+            "text": "流体色板改为深紫底+蓝紫渐变",
+            "commit": "fc32918",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "补充轻量语义模型说明",
+            "commit": "7e93cad",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "覆盖文本搜索取消队列",
+            "commit": "0065ad4",
+            "date": "2026-12-03"
+          },
+          {
+            "text": "接入可验证的轻量 Chinese-CLIP Q4 模型",
+            "commit": "d588b51",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "增加轻量 Chinese-CLIP Q4F16 模型",
+            "commit": "eeae2a4",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "完善 AI 语义搜索 v2 基础能力",
+            "commit": "b8fe21a",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "适配浅色主题直方图显示",
+            "commit": "fdc90d6",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "移除预览胶囊按钮默认色块",
+            "commit": "4a8f3d6",
+            "date": "2026-12-02"
+          },
+          {
+            "text": "记录网格性能与跨平台验收结果",
+            "commit": "a3a77a7",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "补充网格缩放与音频歌词文档",
+            "commit": "412a6e8",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "完善音频歌词翻译与音译识别",
+            "commit": "466299f",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "完善 AI 智能搜索唤醒扩散光波与搜索框 UI",
+            "commit": "284bdb2",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "官网与用户指南截图更新到 1.4.5",
+            "commit": "1fc3baa",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "素材区文件夹右键菜单增加更改文件夹颜色",
+            "commit": "e84dbf0",
+            "date": "2026-12-01"
+          },
+          {
+            "text": "改用可解析的发布源下载版式组件",
+            "commit": "62422b7",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "加快办公文档预览首屏",
+            "commit": "8a3611d",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "移除同步缩略图快照并异步生成占位图",
+            "commit": "8b7913c",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "异步检查预览转换输出并更新图标回归",
+            "commit": "a664ed9",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "补充演示文稿图片截断回归测试",
+            "commit": "3dd6e45",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "同步提交全部未提交改动",
+            "commit": "d2b0293",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "升级音频播放器界面与队列交互",
+            "commit": "3ba8ec4",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "拆分缩略图 IPC 注册与批量缓存路径",
+            "commit": "f073383",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "统一搜索栏操作图标尺寸",
+            "commit": "fe46622",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "异步定位网格旧缓存并统一使用搜索批量快照",
+            "commit": "80b65c6",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "覆盖文档缩略图的格式标识和文件名转义",
+            "commit": "58ece2e",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "提取视频播放器帧操作菜单",
+            "commit": "7516517",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "拆分素材网格键盘导航逻辑",
+            "commit": "4427ebd",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "拆分文档缩略图占位图生成逻辑",
+            "commit": "4f71be8",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "避免直连下载在磁盘写入失败或取消时挂起",
+            "commit": "12fc059",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "视频截帧后校验当前素材库再保存封面",
+            "commit": "f7d2614",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "切库或锁定目录时丢弃过期的缩略图请求",
+            "commit": "214a666",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "切库时等待 WAL 检查线程退出并补核心回归",
+            "commit": "a61c020",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "将语义索引覆盖率查询移到后台线程",
+            "commit": "7cca32d",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "record OrcaBox 1.4.5 verification",
+            "commit": "9565674",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "合并资产库健康检查的统计查询",
+            "commit": "2fd1e06",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "减少重复素材查询的候选数据扫描",
+            "commit": "3162def",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "先筛选 AI 分析记录以加速文本搜索",
+            "commit": "d64d21d",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "快速切换图片时延后详情原图加载",
+            "commit": "a796713",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "将安装包图标查询移到后台并细分开库计时",
+            "commit": "12012fb",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "在后台预加载 SQLite 原生模块",
+            "commit": "b6c47ac",
+            "date": "2026-11-30"
+          },
+          {
+            "text": "减少来源目录重复扫描并保护切库时的快照",
+            "commit": "903f267",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "切换资产库时等待缩略图账本写入",
+            "commit": "275c95c",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "为首屏素材列表保留查询槽位",
+            "commit": "80102ac",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "细分素材库 SQLite 打开阶段诊断",
+            "commit": "dc13ddf",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "优先调度素材列表查询并记录排队耗时",
+            "commit": "e2900c4",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "增加资产库打开阶段耗时诊断",
+            "commit": "5c7af66",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "界面：精简搜索与词库入口提示",
+            "commit": "d3e32a0",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "功能：增强图片直方图的交互分析能力",
+            "commit": "7651759",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "异步加载浏览器扩展认证令牌",
+            "commit": "dcfd313",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "验证完整扫描删除路径异步化",
+            "commit": "5321035",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "异步探测扫描遗留素材路径",
+            "commit": "59eba37",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "异步化来源刷新素材恢复",
+            "commit": "780f9b5",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "本地模型下载增加文件锁重试",
+            "commit": "ac340c5",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "浏览器导入落盘重试 Windows 文件锁",
+            "commit": "d0516a8",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "备份落盘增加 Windows 文件锁重试",
+            "commit": "09d844f",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "保护异步标签和分组查询的切库边界",
+            "commit": "7f6970d",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "避免切库后裁切任务替换原片",
+            "commit": "a801d7f",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "校验插件图片保存期间的资料库代数",
+            "commit": "6d7553f",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "防止切库后继续复制来源素材",
+            "commit": "f31d036",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "阻止切库期间的异步导入写入旧索引",
+            "commit": "8ab184b",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "保护资产查询免受切库结果串扰",
+            "commit": "34748a9",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "统一异步资料库读取的代数校验",
+            "commit": "492f810",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "增加切库代数校验接口",
+            "commit": "c8a6a95",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "为视频直连回退增加网络停滞超时",
+            "commit": "3af6f36",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：减少详情名称栏同步布局测量",
+            "commit": "e7761fc",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "构建：裁剪 better-sqlite3 编译产物",
+            "commit": "d737809",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：异步清理浏览器导入临时文件",
+            "commit": "7c86740",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：将直方图图像解码移入 Worker",
+            "commit": "3465301",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：收口素材卡片缩略图状态订阅",
+            "commit": "44dce73",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：将直方图像素处理移至工作线程",
+            "commit": "5c8a14c",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "界面：限制右侧栏注释默认显示三行并压缩 AI 描述面板高度",
+            "commit": "f082515",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：缩短大库标签统计查询",
+            "commit": "42d04cb",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：在空闲时后台执行 SQLite WAL 检查点",
+            "commit": "715354a",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：缩短大库首屏等待并后台加载库统计",
+            "commit": "6b74f60",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：异步化本地模型和 AI 文件读取并更新至 1.4.5",
+            "commit": "9abd75d",
+            "date": "2026-11-29"
+          },
+          {
+            "text": "性能：异步处理虚拟索引目录操作",
+            "commit": "03459b9",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：按需加载重复项分页资产",
+            "commit": "3c21009",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：按需加载重复项分页资产",
+            "commit": "cd22bf6",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：复用 AI 标签目录可见性缓存",
+            "commit": "f6ea48b",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "性能：避免大库 AI 标签查询阻塞主进程",
+            "commit": "41f8093",
+            "date": "2026-11-28"
+          },
+          {
+            "text": "polish(folders): keep the source-folder hover lift without clipping cover tops",
+            "commit": "ff7cc8a",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "trim duplicate renderer deps, sourcemaps, cross-arch binaries, and unused win32 locales",
+            "commit": "aa79f1c",
+            "date": "2026-11-27"
+          },
+          {
+            "text": "record 1.4.4 cross-platform packaging",
+            "commit": "ce3116a",
+            "date": "2026-11-27"
+          }
+        ]
+      },
+      "changedAreas": [
+        {
+          "area": "src",
+          "count": 378
+        },
+        {
+          "area": "icons",
+          "count": 43
+        },
+        {
+          "area": "website-redesign",
+          "count": 27
+        },
+        {
+          "area": "scripts",
+          "count": 14
+        },
+        {
+          "area": "website",
+          "count": 13
+        },
+        {
+          "area": "docs",
+          "count": 11
+        },
+        {
+          "area": "native",
+          "count": 4
+        },
+        {
+          "area": "doc",
+          "count": 3
+        },
+        {
+          "area": "resources",
+          "count": 3
+        },
+        {
+          "area": "ui design",
+          "count": 3
+        },
+        {
+          "area": "extensions",
+          "count": 2
+        },
+        {
+          "area": "plugins-dev",
+          "count": 2
+        }
+      ],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-x64.dmg",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Portable.exe",
+        "browserExtension": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/v1.4.5/OrcaBox-Chrome-Extension-1.4.5.zip"
+      }
+    },
     {
       "version": "1.4.4",
       "displayVersion": "1.4.4",
