@@ -17,10 +17,10 @@
   <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first">
 </p>
 
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a> · <a href="https://x.com/Garrykaix">X（推特）</a></p>
 
 
-<img src="./assets/product-1.2.7-hero.webp" width="100%" alt="OrcaBox 本地素材库主界面">
+<img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 本地素材库主界面">
 
 ## OrcaBox 是什么
 
@@ -46,7 +46,7 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 近期重磅更新
 
-以下产品能力持续支持 macOS 与 Windows；本次 1.4.1 已覆盖 macOS 双架构与 Windows x64，完整变更见 [更新说明](./docs/release-notes/OrcaBox-1.4.4-Release-Notes.md)。
+以下产品能力持续支持 macOS 与 Windows；1.4.4 已覆盖 macOS 双架构与 Windows x64，完整变更见 [更新说明](./docs/release-notes/OrcaBox-1.4.4-Release-Notes.md)。
 
 **网络素材采集**
 
@@ -70,6 +70,15 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 - **本地智能字幕** — 语音识别生成字幕，碎片自动合并，时间轴边界吸附波形上的真实停顿；英文按单词数断行（默认每行 8 词）、中日韩按字数，两套预算独立可调，一键导出 SRT / VTT。
 
+**界面外观与体验**
+
+- **主题切换面板** — 6 套深浅主题、9 种高亮色、6 款文档卡片纸感底色，侧栏与顶栏材质（含渐进模糊悬浮顶栏）自由搭配，跟随系统外观。
+- **文件夹颜色与库图标** — 目录树与子文件夹卡片支持自定义颜色（跟随主题或侧栏），新资产库自动设置鲸盒文件夹图标。
+- **音频队列与歌词** — 独立预览底部横向队列条可拖动切换，内嵌或同名 LRC 歌词按播放高亮自动滚动，支持双语 / 原文 / 翻译 / 音译。
+- **文档预览升级** — Word / Excel / PowerPoint 版式预览、公式栏、全文搜索与翻页放映；PDF 缩放、全文搜索、大纲与页码跳转。
+- **语义搜索 OCR** — 语义检索可读图片内文字，截图与海报类素材按画面文字命中。
+- **网页书签** — 星标、待读/已读、备注与筛选，采集的网页可像素材一样整理。
+
 **创作工具联动**
 
 - **DaVinci Resolve 导入** — 面板直达当前工程，选中素材一键入库到时间线。
@@ -90,11 +99,11 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 ## 产品预览
 
 <table>
-  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI 智能标签审核"><br><strong>AI 智能标签</strong><br>批量分析、审核并写入素材标签。</td><td width="50%"><img src="./assets/plugin-manager.webp" alt="OrcaBox 插件中心"><br><strong>插件中心</strong><br>按工作流启用、管理和扩展能力。</td></tr>
-  <tr><td width="50%"><img src="./assets/product-1.2.1-audio.webp" alt="音频波形素材库"><br><strong>音频素材库</strong><br>波形预览、播放、搜索与批量整理。</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D 模型预览"><br><strong>交互式 3D 预览</strong><br>查看模型、材质与基础属性。</td></tr>
+  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI 智能标签审核"><br><strong>AI 智能标签</strong><br>批量分析、审核并写入素材标签。</td><td width="50%"><img src="./assets/product-1.4.5-plugin-center.webp" alt="OrcaBox 插件中心"><br><strong>插件中心</strong><br>按工作流启用、管理和扩展能力。</td></tr>
+  <tr><td width="50%"><img src="./assets/product-1.4.5-audio.webp" alt="音频波形素材库"><br><strong>音频素材库</strong><br>波形预览、播放、搜索与批量整理。</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D 模型预览"><br><strong>交互式 3D 预览</strong><br>查看模型、材质与基础属性。</td></tr>
 </table>
 
-<p align="center"><img src="./assets/product-1.2.1-lottie.gif" width="720" alt="Lottie 动效实时预览"><br><sub>Lottie / JSON 动效在素材网格中保持实时播放</sub></p>
+<p align="center"><img src="./assets/product-1.4.5-lottie-grid.gif" width="720" alt="Lottie 动效实时预览"><br><sub>Lottie / JSON 动效在素材网格中保持实时播放</sub></p>
 
 ## 支持的素材类型
 

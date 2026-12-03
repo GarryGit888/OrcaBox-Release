@@ -10,10 +10,10 @@
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.4.4-7C6FF7?style=flat-square" alt="Version 1.4.4"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">Website</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB Download</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub Download</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.EN.md">Release Notes</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">Feedback</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">Website</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB Download</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub Download</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.EN.md">Release Notes</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">Feedback</a> · <a href="https://x.com/Garrykaix">X (Twitter)</a></p>
 
 
-<img src="./assets/product-1.2.7-hero.webp" width="100%" alt="OrcaBox local asset library">
+<img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox local asset library">
 
 ## What is OrcaBox?
 
@@ -35,7 +35,7 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 - On-device AI for visual analysis, smart tags, semantic retrieval, and subtitle generation, with optional user-configured remote APIs.
 - Live Lottie previews, persistent Live Photo motion, and continuous audio waveforms.
 - Plugin Center with workflow-scoped capabilities: network video downloading, Pinterest visual search, song recognition, web capture, and DaVinci Resolve / Lightroom / Bridge integrations.
-- Desktop support for Apple Silicon, Intel Mac, and Windows x64. The 1.4.1 packages are available for Apple Silicon, Intel Mac, and Windows x64.
+- Desktop support for Apple Silicon, Intel Mac, and Windows x64. The 1.4.4 packages are available for Apple Silicon, Intel Mac, and Windows x64.
 
 ## Recent Releases Highlights
 
@@ -63,6 +63,15 @@ OrcaBox supports macOS and Windows. Version 1.4.4 is now available for both Mac 
 
 - **Local smart subtitles** — Speech recognition generates subtitles, merges fragments, and snaps cue boundaries onto real pauses in the waveform. English lines break on word counts (8 words per line by default) while Chinese, Japanese, and Korean use character counts; export to SRT / VTT in one click.
 
+**Interface & experience**
+
+- **Theme switcher panel** — 6 light/dark presets, 9 accent colors, 6 document-card paper tints, and sidebar/topbar materials (including a progressive-blur floating topbar) mix freely and follow the system appearance.
+- **Folder colors & library icon** — The folder tree and subfolder cards take custom colors (theme- or sidebar-following), and new libraries get the OrcaBox folder icon automatically.
+- **Audio queue & lyrics** — A horizontal queue strip in the standalone preview switches tracks by drag; embedded or same-name LRC lyrics highlight and auto-scroll with playback, with bilingual/original/translation/romanization modes.
+- **Document preview upgrades** — Word / Excel / PowerPoint layout preview with formula bar, full-text search, and paged presentation; PDF zoom, full-text search, outline and page jumps.
+- **Semantic search OCR** — Semantic retrieval reads text inside images, so screenshots and posters match by on-screen words.
+- **Web bookmarks** — Star, unread/read, notes, and filters let captured web pages be curated like assets.
+
 **Creative tool integrations**
 
 - **DaVinci Resolve import** — Jump straight to the current project and bring selected assets in with one click.
@@ -83,10 +92,10 @@ OrcaBox ships with a Plugin Center where capabilities are enabled around your wo
 ## Product Tour
 
 <table>
-  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI tag review"><br><strong>AI Smart Tags</strong><br>Analyze, review, and apply tags in batches.</td><td width="50%"><img src="./assets/plugin-manager.webp" alt="Plugin manager"><br><strong>Plugin Center</strong><br>Enable and manage tools around your workflow.</td></tr>
-  <tr><td width="50%"><img src="./assets/product-1.2.1-audio.webp" alt="Audio library"><br><strong>Audio Library</strong><br>Waveforms, playback, search, and batch organization.</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D preview"><br><strong>Interactive 3D Preview</strong><br>Inspect models, materials, and essential metadata.</td></tr>
+  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI tag review"><br><strong>AI Smart Tags</strong><br>Analyze, review, and apply tags in batches.</td><td width="50%"><img src="./assets/product-1.4.5-plugin-center.webp" alt="Plugin manager"><br><strong>Plugin Center</strong><br>Enable and manage tools around your workflow.</td></tr>
+  <tr><td width="50%"><img src="./assets/product-1.4.5-audio.webp" alt="Audio library"><br><strong>Audio Library</strong><br>Waveforms, playback, search, and batch organization.</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D preview"><br><strong>Interactive 3D Preview</strong><br>Inspect models, materials, and essential metadata.</td></tr>
 </table>
-<p align="center"><img src="./assets/product-1.2.1-lottie.gif" width="720" alt="Live Lottie preview"><br><sub>Lottie and JSON motion assets remain live inside the asset grid.</sub></p>
+<p align="center"><img src="./assets/product-1.4.5-lottie-grid.gif" width="720" alt="Live Lottie preview"><br><sub>Lottie and JSON motion assets remain live inside the asset grid.</sub></p>
 
 ## Supported Asset Families
 

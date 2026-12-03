@@ -10,10 +10,10 @@
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-7C6FF7?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.4.4-7C6FF7?style=flat-square" alt="Version 1.4.4"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.KO.md">릴리스 노트</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.KO.md">릴리스 노트</a> · <a href="https://x.com/Garrykaix">X(트위터)</a></p>
 
 
-<img src="./assets/product-1.2.7-hero.webp" width="100%" alt="OrcaBox 로컬 에셋 라이브러리">
+<img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 로컬 에셋 라이브러리">
 
 ## OrcaBox 소개
 
@@ -35,7 +35,7 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 - 온디바이스 AI 기반 시각 분석, 스마트 태그와 색상 검색, 선택형 원격 API 연결.
 - 안정적인 Lottie 라이브 미리보기, 오디오 파형과 연속 재생.
 - 플러그인 관리, 브라우저 수집, 변환 도구와 DaVinci Resolve 연동.
-- Apple Silicon, Intel Mac, Windows x64를 지원합니다. 1.4.1 패키지는 macOS 두 아키텍처와 Windows x64 모두 출시되었습니다.
+- Apple Silicon, Intel Mac, Windows x64를 지원합니다. 1.4.4 패키지는 macOS 두 아키텍처와 Windows x64 모두 출시되었습니다.
 
 ## 최근 주요 업데이트
 
@@ -47,6 +47,9 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 - **온디바이스 AI** — 스마트 태그, 시맨틱 검색, AI 플러그인 생성을 모두 로컬에서 실행합니다.
 - **몰입형 전체 화면 재생** — 재생 중 UI가 페이드아웃되고 화면이 창 전체를 채웁니다. 4K VP9/Opus, HEVC, ProRes, MKV 등 원본 파일을 직접 재생하며 미리보기용 영상 프록시를 만들지 않습니다.
 - **대사 워크벤치** — 로컬 음성 인식으로 자막을 생성합니다. 조각 자동 병합, 파형 정지 구간에 자막 경로 스냅, SRT / VTT 내보내기 지원.
+- **테마 전환 패널** — 6종의 다크/라이트 테마, 9색 액센트, 6종 문서 카드 배경, 사이드바/상단 바 재질(프로그레시브 블러 포함)을 자유롭게 조합하고 시스템 외관을 따릅니다. 폴더 색상과 새 라이브러리 폴더 아이콘 설정도 지원합니다.
+- **오디오 큐와 가사·문서 미리보기** — 독립 미리보기의 가로 큐 스트립으로 전환하고, 내장/동명 LRC 가사가 재생에 맞춰 하이라이트 자동 스크롤(번역·음역 전환 지원). Word / Excel / PowerPoint 레이아웃 미리보기, PDF 검색/아웃라인, 이미지 내 텍스트 시맨틱 검색(OCR), 웹 북마크 정리도 지원합니다.
+
 - **제작 도구 연동** — DaVinci Resolve 원클릭 가져오기, Lightroom / Bridge 평점(XMP) 동기화.
 
 ## 플러그인
@@ -64,10 +67,10 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 ## 제품 미리보기
 
 <table>
-  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI 태그 검토"><br><strong>AI 스마트 태그</strong><br>에셋을 일괄 분석하고 검토한 뒤 태그를 적용합니다.</td><td width="50%"><img src="./assets/plugin-manager.webp" alt="플러그인 관리자"><br><strong>플러그인 센터</strong><br>작업 흐름에 맞춰 기능을 활성화하고 관리합니다.</td></tr>
-  <tr><td width="50%"><img src="./assets/product-1.2.1-audio.webp" alt="오디오 라이브러리"><br><strong>오디오 라이브러리</strong><br>파형, 재생, 검색과 일괄 정리를 지원합니다.</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D 미리보기"><br><strong>인터랙티브 3D</strong><br>모델, 재질과 기본 정보를 확인합니다.</td></tr>
+  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI 태그 검토"><br><strong>AI 스마트 태그</strong><br>에셋을 일괄 분석하고 검토한 뒤 태그를 적용합니다.</td><td width="50%"><img src="./assets/product-1.4.5-plugin-center.webp" alt="플러그인 관리자"><br><strong>플러그인 센터</strong><br>작업 흐름에 맞춰 기능을 활성화하고 관리합니다.</td></tr>
+  <tr><td width="50%"><img src="./assets/product-1.4.5-audio.webp" alt="오디오 라이브러리"><br><strong>오디오 라이브러리</strong><br>파형, 재생, 검색과 일괄 정리를 지원합니다.</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D 미리보기"><br><strong>인터랙티브 3D</strong><br>모델, 재질과 기본 정보를 확인합니다.</td></tr>
 </table>
-<p align="center"><img src="./assets/product-1.2.1-lottie.gif" width="720" alt="Lottie 라이브 미리보기"><br><sub>Lottie / JSON 에셋은 그리드 안에서도 라이브 미리보기를 유지합니다.</sub></p>
+<p align="center"><img src="./assets/product-1.4.5-lottie-grid.gif" width="720" alt="Lottie 라이브 미리보기"><br><sub>Lottie / JSON 에셋은 그리드 안에서도 라이브 미리보기를 유지합니다.</sub></p>
 
 ## 지원 에셋
 

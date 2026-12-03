@@ -10,10 +10,10 @@
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.4.4-7C6FF7?style=flat-square" alt="Version 1.4.4"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.JA.md">リリースノート</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.4">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.4.4-Release-Notes.JA.md">リリースノート</a> · <a href="https://x.com/Garrykaix">X（Twitter）</a></p>
 
 
-<img src="./assets/product-1.2.7-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">
+<img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">
 
 ## OrcaBox について
 
@@ -35,7 +35,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 - 端末内 AI による画像分析、スマートタグ、カラー検索と、任意の外部 API 接続。
 - 安定した Lottie ライブプレビュー、音声波形、連続再生。
 - プラグイン管理、ブラウザー収集、変換ツール、DaVinci Resolve 連携。
-- Apple Silicon、Intel Mac、Windows x64 に対応。1.4.1 は macOS 両アーキテクチャと Windows x64 で公開済みです。
+- Apple Silicon、Intel Mac、Windows x64 に対応。1.4.4 は macOS 両アーキテクチャと Windows x64 で公開済みです。
 
 ## 最近のハイライト
 
@@ -47,6 +47,9 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 - **オンデバイス AI** — スマートタグ、セマンティック検索、AI プラグイン生成をすべてローカルで実行。
 - **没入型フルスクリーン再生** — 再生中は UI がフェードアウトし、画面がウィンドウ全体に広がります。4K VP9/Opus、HEVC、ProRes、MKV など元ファイルを直接再生し、プロキシ動画は生成しません。
 - **台詞ワークベンチ** — ローカル音声認識で字幕を生成。断片は自動マージ、字幕の境界は波形の無音部分にスナップし、SRT / VTT として書き出せます。
+- **テーマ切り替えパネル** — 6 種のダーク/ライトテーマ、9 色のアクセント、6 種のドキュメントカード背景、サイドバー/トップバー素材（プログレッシブブラー含む）を自由に組み合わせ、システム外観に追従。フォルダーカラーと新ライブラリのフォルダーアイコン設定にも対応。
+- **オーディオキューと歌詞・文書プレビュー** — 独立プレビューの横並びキューで切り替え、埋め込み/同名 LRC 歌詞をハイライト自動スクロール（翻訳・音訳切替対応）。Word / Excel / PowerPoint のレイアウトプレビュー、PDF の検索/アウトライン、画像内テキストのセマンティック検索（OCR）、Web ブックマーク整理にも対応。
+
 - **制作ツール連携** — DaVinci Resolve へワンクリック取り込み、Lightroom / Bridge との評価（XMP）同期。
 
 ## プラグイン
@@ -64,10 +67,10 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 ## 製品プレビュー
 
 <table>
-  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI タグ確認"><br><strong>AI スマートタグ</strong><br>素材を一括分析し、確認してタグを書き込みます。</td><td width="50%"><img src="./assets/plugin-manager.webp" alt="プラグイン管理"><br><strong>プラグインセンター</strong><br>制作フローに合わせて機能を管理します。</td></tr>
-  <tr><td width="50%"><img src="./assets/product-1.2.1-audio.webp" alt="音声ライブラリ"><br><strong>音声ライブラリ</strong><br>波形、再生、検索、一括整理に対応。</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D プレビュー"><br><strong>インタラクティブ 3D</strong><br>モデル、マテリアル、基本情報を確認できます。</td></tr>
+  <tr><td width="50%"><img src="./assets/ai-tag-review.webp" alt="AI タグ確認"><br><strong>AI スマートタグ</strong><br>素材を一括分析し、確認してタグを書き込みます。</td><td width="50%"><img src="./assets/product-1.4.5-plugin-center.webp" alt="プラグイン管理"><br><strong>プラグインセンター</strong><br>制作フローに合わせて機能を管理します。</td></tr>
+  <tr><td width="50%"><img src="./assets/product-1.4.5-audio.webp" alt="音声ライブラリ"><br><strong>音声ライブラリ</strong><br>波形、再生、検索、一括整理に対応。</td><td width="50%"><img src="./assets/product-1.2.1-3d.webp" alt="3D プレビュー"><br><strong>インタラクティブ 3D</strong><br>モデル、マテリアル、基本情報を確認できます。</td></tr>
 </table>
-<p align="center"><img src="./assets/product-1.2.1-lottie.gif" width="720" alt="Lottie ライブプレビュー"><br><sub>Lottie / JSON 素材はグリッド内でもライブ表示を維持します。</sub></p>
+<p align="center"><img src="./assets/product-1.4.5-lottie-grid.gif" width="720" alt="Lottie ライブプレビュー"><br><sub>Lottie / JSON 素材はグリッド内でもライブ表示を維持します。</sub></p>
 
 ## 対応素材
 
