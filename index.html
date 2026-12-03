@@ -225,7 +225,7 @@ a{color:inherit;text-decoration:none}
 .stat-val,.price-num,.update-index,.hero-version{font-variant-numeric:tabular-nums}
 
 .container{max-width:1240px;margin:0 auto;padding:0 var(--s-8)}
-@media(min-width:1800px){.container{max-width:1380px}.hero-shot-wrap{max-width:1520px;width:86vw}}
+@media(min-width:1800px){.container{max-width:1380px}.hero-shot-wrap{max-width:1300px;width:74vw}}
 .section{padding:clamp(88px,9.5vw,136px) 0;position:relative;overflow:clip}
 .section[id]{scroll-margin-top:96px}
 .section-subtle{background:radial-gradient(90% 70% at 50% 0%,rgba(var(--accent-rgb),0.055),transparent 72%)}
@@ -304,33 +304,13 @@ a{color:inherit;text-decoration:none}
 .btn.is-pending:hover{background:rgba(var(--ov),0.045);border-color:rgba(var(--ov),0.12);transform:none;filter:none}
 .btn-lg{height:46px;padding:0 26px;font-size:0.9375rem;border-radius:var(--radius-md)}
 
-/* ============ HERO — media wall + glass ============ */
+/* ============ HERO — dot-matrix ripple backdrop ============ */
 .hero{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:106px var(--s-8) 0;overflow:visible}
-.hero-wall{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
-.wall-row{position:absolute;left:0;right:0;overflow:hidden;display:flex}
-.wall-row-a{top:0;height:236px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
-.wall-row-b{top:272px;height:236px;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 98%);mask-image:linear-gradient(180deg,#000 52%,transparent 98%)}
-.wall-track{display:flex;gap:var(--s-4);width:max-content;will-change:transform;animation:wall-a 95s linear infinite}
-.wall-row-b .wall-track{animation:wall-b 115s linear infinite}
-@keyframes wall-a{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes wall-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.wall-set{display:flex;gap:var(--s-4);padding-right:var(--s-4)}
-.wall-tile{flex:0 0 auto;height:100%;width:340px;border-radius:var(--radius-lg);overflow:hidden;position:relative;background:var(--bg-raised);border:1px solid rgba(var(--ov),0.10);box-shadow:0 18px 44px rgba(var(--sh),0.38),inset 0 1px 0 rgba(var(--ov),0.10)}
-.wall-tile img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) brightness(0.92)}
-.wall-tile img[data-src]{opacity:0;transition:opacity .35s var(--ease)}
-.wall-tile img[data-src].wall-loaded{opacity:1}
-.wall-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ov),0.06),transparent 22%);pointer-events:none}
-.wt-s{width:262px}
-.wt-l{width:430px}
-.t-grad-1{background:radial-gradient(120% 130% at 18% 12%,#e9d5ff 0%,transparent 52%),radial-gradient(130% 140% at 86% 26%,#a855f7 0%,transparent 58%),radial-gradient(150% 130% at 50% 105%,#6d28d9 0%,transparent 62%),linear-gradient(160deg,#21103d,#11071f)}
-.t-grad-2{background:radial-gradient(120% 130% at 20% 85%,#ff9d6c 0%,transparent 52%),radial-gradient(130% 140% at 82% 20%,#e05fa0 0%,transparent 55%),radial-gradient(140% 120% at 50% 100%,#5b3bd6 0%,transparent 62%),linear-gradient(150deg,#2a1030,#160b24)}
-.t-grad-3{background:radial-gradient(130% 140% at 22% 20%,#c4b5fd 0%,transparent 55%),radial-gradient(140% 130% at 85% 80%,#7c3aed 0%,transparent 60%),linear-gradient(155deg,#251044,#10071f)}
-.t-palette{display:flex}
-.t-palette i{flex:1;height:100%}
-.t-wave{display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,rgba(var(--ov),0.06),rgba(var(--ov),0.02));border:1px solid rgba(var(--ov),0.10)}
-.t-wave svg{width:78%;height:56%}
-.t-brand{display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,rgba(var(--ov),0.08),rgba(var(--ov),0.02) 60%,rgba(var(--accent-rgb),0.08))}
-.t-brand img{width:34%;height:auto;border-radius:22%;box-shadow:0 12px 40px rgba(var(--sh),0.5),0 0 60px rgba(var(--accent-rgb),0.25)}
+.hero-wall{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 96%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 96%)}
+#heroGlass{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
+html[data-theme="light"] #heroGlass{opacity:.30}
 .hero-aurora{position:absolute;inset:0;z-index:1}
 .hero-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(5,7,14,0.42) 0%,rgba(5,7,14,0.68) 24%,rgba(5,7,14,0.93) 42%,var(--bg) 60%),radial-gradient(58% 36% at 50% 26%,rgba(5,7,14,0.58),transparent 76%)}
 .floater{position:absolute;border-radius:50%;opacity:0.12;filter:blur(90px);will-change:transform}
@@ -353,7 +333,7 @@ a{color:inherit;text-decoration:none}
 .hero-entrance-title{transition-delay:0s}
 .hero-entrance-desc{transition-delay:0.15s}
 .hero-entrance-cta{transition-delay:0.3s}
-.hero-shot-wrap{position:relative;align-self:center;width:min(95vw,1540px);max-width:1540px;margin-inline:auto;z-index:2;overflow:visible;transform:translateY(52px)}
+.hero-shot-wrap{position:relative;align-self:center;width:min(86vw,1300px);max-width:1300px;margin-inline:auto;z-index:2;overflow:visible;transform:translateY(52px)}
 .hero-shot-wrap::before{content:'';position:absolute;inset:-16px;border-radius:calc(var(--radius-lg) + 16px);background:radial-gradient(ellipse at center,rgba(var(--accent-rgb),0.16) 0%,transparent 70%);opacity:0;transition:opacity 0.5s var(--ease);pointer-events:none;z-index:0}
 .hero-shot-wrap:hover::before{opacity:1}
 .hero-shot{width:100%;height:auto;border-radius:var(--radius-lg);border:1px solid rgba(var(--ov),0.11);box-shadow:var(--shadow-xl);will-change:transform,opacity;transform-origin:center bottom;opacity:0;transform:translateY(56px) scale(0.965);transition:opacity 1s var(--ease),transform 1s var(--ease),box-shadow 0.5s var(--ease),filter 0.5s var(--ease);position:relative;z-index:1}
@@ -787,10 +767,6 @@ body.donation-open{overflow:hidden}
   .feature-panel-portrait,.feature-panel-wide,.feature-panel-medium,.feature-panel-small,.cap-batch,.cap-text{grid-column:span 6}
   .cap-task{grid-column:span 12}
   .feature-intro .body-l{white-space:normal}
-  .wall-row-a{height:190px}
-  .wall-row-b{height:200px}
-  .wall-tile{width:280px}
-  .wt-s{width:220px}
   .wt-l{width:350px}
 }
 /* 1080p 常见浏览器窗口的可视高度略低于屏幕高度，压缩首屏纵向留白并按视口高度收敛产品图。 */
@@ -803,7 +779,7 @@ body.donation-open{overflow:hidden}
   .hero-text h1{font-size:clamp(3.5rem,6.1vw,5.5rem);margin-bottom:12px}
   .hero-text .body-l{margin-bottom:20px}
   .hero-version{margin-top:12px}
-  .hero-shot-wrap{width:min(88vw,1200px,calc((100vh - 100px) * 1.56));max-width:1200px;transform:translateY(24px)}
+  .hero-shot-wrap{width:min(86vw,1020px,calc((100vh - 100px) * 1.56));max-width:1020px;transform:translateY(24px)}
   .stats{margin-top:clamp(-36px,-3vw,-20px)}
 }
 @media(max-width:640px){
@@ -845,10 +821,6 @@ body.donation-open{overflow:hidden}
    .feature-panel-copy{padding:var(--s-5) var(--s-5) var(--s-6)}
    .feature-panel h3{font-size:1.125rem}
    .feature-media{position:absolute}
-  .wall-row-a{height:130px}
-  .wall-row-b{display:none}
-  .wall-tile{width:200px;border-radius:var(--radius-md)}
-  .wt-s{width:160px}
   .wt-l{width:240px}
   .coffee-support{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:50px;height:50px}
   .donation-dialog{align-items:end;padding:12px}
@@ -864,7 +836,7 @@ body.donation-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
   [data-reveal]{opacity:1!important;transform:none!important}
-  .wall-track,.marquee-track,.caret,.search-underline{animation:none!important}
+  .marquee-track,.caret,.search-underline{animation:none!important}
 }
 /* 图片灯箱：点击工作流卡片查看完整截图 */
 .lightbox{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:var(--s-8);background:rgba(3,5,10,0.84);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);opacity:0;visibility:hidden;transition:opacity 0.26s var(--ease),visibility 0.26s}
@@ -915,7 +887,6 @@ html[data-theme="light"] .repo-link-github img,
 html[data-theme="light"] .download-mirror img,
 html[data-theme="light"] .dev-chip img,
 html[data-theme="light"] .social-icon img{filter:grayscale(1) brightness(0.18)}
-html[data-theme="light"] .hero-wall{opacity:0.38}
 html[data-theme="light"] .wall-tile{border-color:rgba(var(--ov),0.10);box-shadow:0 14px 36px rgba(var(--sh),0.10)}
 html[data-theme="light"] .floater{opacity:0.08}
 html[data-theme="light"] .hero-bottom-glow{background:radial-gradient(68% 140% at 50% 76%,rgba(124,58,237,0.16) 0%,rgba(124,58,237,0.07) 36%,transparent 76%)}
@@ -1047,50 +1018,7 @@ html[data-theme="light"] .lightbox-figure figcaption{color:#E4E1F2}
 <main id="main-content">
 <section class="hero" id="hero">
   <div class="hero-wall" aria-hidden="true">
-    <div class="wall-row wall-row-a">
-      <div class="wall-track">
-        <div class="wall-set">
-          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.4.5-image-sm.webp" alt="" width="880" height="590" decoding="async" style="object-position:52% 45%"></div>
-          <div class="wall-tile t-grad-1"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-image-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:58% 22%"></div>
-          <div class="wall-tile wt-s t-palette"><i style="background:#d95763"></i><i style="background:#e8a33d"></i><i style="background:#3fae7a"></i><i style="background:#3f7ad9"></i><i style="background:#8a63d2"></i></div>
-          <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/collections-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 15%"></div>
-          <div class="wall-tile t-grad-2"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-audio-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
-        </div>
-        <div class="wall-set">
-          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.4.5-image-sm.webp" alt="" width="880" height="590" decoding="async" style="object-position:52% 45%"></div>
-          <div class="wall-tile t-grad-1"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-image-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:58% 22%"></div>
-          <div class="wall-tile wt-s t-palette"><i style="background:#d95763"></i><i style="background:#e8a33d"></i><i style="background:#3fae7a"></i><i style="background:#3f7ad9"></i><i style="background:#8a63d2"></i></div>
-          <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/collections-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 15%"></div>
-          <div class="wall-tile t-grad-2"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-audio-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
-        </div>
-      </div>
-    </div>
-    <div class="wall-row wall-row-b">
-      <div class="wall-track">
-        <div class="wall-set">
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-audio-sm.webp" alt="" width="880" height="575" decoding="async" style="object-position:55% 35%"></div>
-          <div class="wall-tile wt-s t-wave"><svg viewBox="0 0 120 60" fill="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#e9d5ff"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><g fill="url(#wg)"><rect x="2" y="24" width="3" height="12" rx="1.5"/><rect x="8" y="20" width="3" height="20" rx="1.5"/><rect x="14" y="15" width="3" height="30" rx="1.5"/><rect x="20" y="19" width="3" height="22" rx="1.5"/><rect x="26" y="11" width="3" height="38" rx="1.5"/><rect x="32" y="6" width="3" height="48" rx="1.5"/><rect x="38" y="15" width="3" height="30" rx="1.5"/><rect x="44" y="8" width="3" height="44" rx="1.5"/><rect x="50" y="18" width="3" height="24" rx="1.5"/><rect x="56" y="13" width="3" height="34" rx="1.5"/><rect x="62" y="22" width="3" height="16" rx="1.5"/><rect x="68" y="17" width="3" height="26" rx="1.5"/><rect x="74" y="25" width="3" height="10" rx="1.5"/><rect x="80" y="20" width="3" height="20" rx="1.5"/><rect x="86" y="23" width="3" height="14" rx="1.5"/><rect x="92" y="18" width="3" height="24" rx="1.5"/><rect x="98" y="24" width="3" height="12" rx="1.5"/><rect x="104" y="21" width="3" height="18" rx="1.5"/></g></svg></div>
-          <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/product-1.2.1-3d-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 25%"></div>
-          <div class="wall-tile wt-s t-grad-3"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-folders-sm.webp" alt="" width="880" height="539" decoding="async" style="object-position:60% 55%"></div>
-          <div class="wall-tile wt-s t-brand"><img fetchpriority="low" data-src="assets/orcabox-icon-192.png" alt="" width="192" height="192" decoding="async"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-video-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
-        </div>
-        <div class="wall-set">
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-audio-sm.webp" alt="" width="880" height="575" decoding="async" style="object-position:55% 35%"></div>
-          <div class="wall-tile wt-s t-wave"><svg viewBox="0 0 120 60" fill="none" aria-hidden="true"><g fill="url(#wg)"><rect x="2" y="24" width="3" height="12" rx="1.5"/><rect x="8" y="20" width="3" height="20" rx="1.5"/><rect x="14" y="15" width="3" height="30" rx="1.5"/><rect x="20" y="19" width="3" height="22" rx="1.5"/><rect x="26" y="11" width="3" height="38" rx="1.5"/><rect x="32" y="6" width="3" height="48" rx="1.5"/><rect x="38" y="15" width="3" height="30" rx="1.5"/><rect x="44" y="8" width="3" height="44" rx="1.5"/><rect x="50" y="18" width="3" height="24" rx="1.5"/><rect x="56" y="13" width="3" height="34" rx="1.5"/><rect x="62" y="22" width="3" height="16" rx="1.5"/><rect x="68" y="17" width="3" height="26" rx="1.5"/><rect x="74" y="25" width="3" height="10" rx="1.5"/><rect x="80" y="20" width="3" height="20" rx="1.5"/><rect x="86" y="23" width="3" height="14" rx="1.5"/><rect x="92" y="18" width="3" height="24" rx="1.5"/><rect x="98" y="24" width="3" height="12" rx="1.5"/><rect x="104" y="21" width="3" height="18" rx="1.5"/></g></svg></div>
-          <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/product-1.2.1-3d-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 25%"></div>
-          <div class="wall-tile wt-s t-grad-3"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-folders-sm.webp" alt="" width="880" height="539" decoding="async" style="object-position:60% 55%"></div>
-          <div class="wall-tile wt-s t-brand"><img fetchpriority="low" data-src="assets/orcabox-icon-192.png" alt="" width="192" height="192" decoding="async"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-video-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
-        </div>
-      </div>
-    </div>
+    <canvas id="heroGlass"></canvas>
     <div class="hero-aurora">
       <div class="floater floater-1"></div><div class="floater floater-2"></div><div class="floater floater-3"></div>
       <div class="floater-ring floater-ring-1"></div><div class="floater-ring floater-ring-2"></div>
@@ -2235,22 +2163,6 @@ document.querySelectorAll('img').forEach(installImageFallback);
 
 // Hero shot enters automatically, then keeps a subtle floating motion.
 const heroShot=document.getElementById('heroShot');
-// 墙面图片独立调度：不再挂靠主视觉图的 load 事件，主视觉慢或失败都不影响墙面图。
-const loadWallImages=()=>{
-  try{
-    document.querySelectorAll('.hero-wall img[data-src]').forEach(img=>{
-      img.addEventListener('load',()=>img.classList.add('wall-loaded'),{once:true});
-      img.addEventListener('error',()=>img.classList.add('wall-loaded'),{once:true});
-      img.src=img.dataset.src;
-      delete img.dataset.src;
-    });
-  }catch(error){console.warn('[OrcaBox] Hero wall images could not be loaded:',error)}
-};
-const scheduleWallImages=()=>{
-  if('requestIdleCallback'in window)window.requestIdleCallback(loadWallImages,{timeout:1800});
-  else window.setTimeout(loadWallImages,900);
-};
-scheduleWallImages();
 if(heroShot){
   const showHeroShot=()=>requestAnimationFrame(()=>heroShot.classList.add('ready'));
   if(document.readyState==='complete'){
@@ -2259,7 +2171,130 @@ if(heroShot){
     window.addEventListener('load',()=>setTimeout(showHeroShot,reduced?0:450),{once:true});
   }
 }
-
+// ===== HERO BLUE FLUTED GLASS BACKDROP =====
+// Adapted from LeiBox "Blue Fluted Glass Background" (leibox.pantoria.cn), per its official
+// reconstruction spec: WebGL 蓝白流体 + 71 根竖向棱纹折射；28 秒相位周期连续循环；
+// 隐藏/离屏/减动效时不累计时间，恢复时从当前形状继续；无鼠标跟随。
+(function(){
+  const wall=document.querySelector('.hero-wall');
+  if(!wall)return;
+  const canvas=document.getElementById('heroGlass');
+  if(!canvas||!canvas.getContext)return;
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const VERT='attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}';
+  const FRAG=`precision highp float;
+uniform vec2 resolution;
+uniform float time;
+float blob(vec2 p,vec2 center,vec2 radius,float angle){
+  p-=center;float c=cos(angle),s=sin(angle);
+  p=mat2(c,-s,s,c)*p/radius;
+  return exp(-dot(p,p));
+}
+vec3 fluid(vec2 p,float t){
+  float s=sin(t),c=cos(t);
+  p.x+=.025*sin(p.y*7.0+t*2.0);
+  float trunk=blob(p,vec2(.52+.15*s-.07*sin(t*2.0),.76),vec2(.235,.46),-.12-.52*s);
+  float crown=blob(p,vec2(.77-.55*s,.20-.10*sin(t*2.0)),vec2(.235,.23),-.50+.45*s);
+  float baseY=1.045-.17*p.x+.075*sin(p.x*5.0+t*2.0);
+  float base=exp(-pow((p.y-baseY)/.092,2.0));
+  float hole=blob(p,vec2(.85-.55*s,.59-.13*s),vec2(.19+.025*c,.32),.1+.5*s);
+  float density=(trunk+.56*crown+.90*base)*(1.0-.78*hole);
+  vec3 color=mix(vec3(.14,.06,.26),vec3(.34,.22,.68),smoothstep(.015,.20,density));
+  color=mix(color,vec3(.30,.18,.78),smoothstep(.16,.49,density));
+  color=mix(color,vec3(.11,.07,.36),smoothstep(.40,.73,density));
+  color=mix(color,vec3(.03,.02,.12),smoothstep(.62,.93,density));
+  return color;
+}
+void main(){
+  vec2 uv=vec2(gl_FragCoord.x/resolution.x,1.0-gl_FragCoord.y/resolution.y);
+  // The lenses refract the fluid itself; they are not an opacity stripe overlay.
+  float rib=fract(uv.x*71.0)-.5;
+  vec2 refracted=uv+vec2(rib*.018,(rib*rib-.0833)*.034);
+  float t=time*6.28318530718/28.0;
+  vec3 color=fluid(refracted,t)*.40;
+  color+=fluid(refracted+vec2(0.,.025),t)*.24;
+  color+=fluid(refracted-vec2(0.,.025),t)*.24;
+  color+=fluid(refracted+vec2(0.,.055),t)*.06;
+  color+=fluid(refracted-vec2(0.,.055),t)*.06;
+  float edge=pow(abs(rib)*2.0,10.0);
+  float blue=(1.0-color.r)*smoothstep(.02,.18,color.b-color.r);
+  color+=vec3(.022,.018,.045)*(rib*.65+edge*.24)*blue;
+  gl_FragColor=vec4(clamp(color,0.0,1.0),1.0);
+}`;
+  let gl=null,uni=null,time=0,last=0,frame=0,visible=true,disposed=false,W=0,H=0;
+  function initGL(){
+    try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});}catch(e){gl=null;}
+    if(!gl)return false;
+    const sh=(type,source)=>{
+      const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}
+      return s;
+    };
+    const vs=sh(gl.VERTEX_SHADER,VERT),fs=sh(gl.FRAGMENT_SHADER,FRAG);
+    if(!vs||!fs)return false;
+    const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;
+    gl.useProgram(prog);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(prog,'position');
+    gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    uni={res:gl.getUniformLocation(prog,'resolution'),time:gl.getUniformLocation(prog,'time')};
+    return true;
+  }
+  function drawFallback(){
+    const g=canvas.getContext('2d');
+    if(!g)return;
+    canvas.width=Math.round(W)||1;canvas.height=Math.round(H)||1;
+    g.fillStyle='#f4f4f4';g.fillRect(0,0,canvas.width,canvas.height);
+    const cx=canvas.width*0.547,cy=canvas.height*0.781,r=canvas.width*0.458;
+    const grad=g.createRadialGradient(cx,cy,r*0.045,cx,cy,r);
+    grad.addColorStop(0,'#020820');grad.addColorStop(.45,'#073d69');grad.addColorStop(.7,'#378fbe');grad.addColorStop(1,'#f4f4f4');
+    g.fillStyle=grad;g.fillRect(0,0,canvas.width,canvas.height);
+  }
+  function resize(){
+    W=wall.clientWidth;H=wall.clientHeight;
+    if(!W||!H)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    draw();
+  }
+  function draw(){
+    if(gl&&W&&H){
+      gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
+      gl.uniform2f(uni.res,gl.drawingBufferWidth,gl.drawingBufferHeight);
+      gl.uniform1f(uni.time,time);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,6);
+    }
+  }
+  function tick(now){
+    frame=0;
+    if(disposed||!visible||document.hidden||media.matches){last=0;return}
+    if(last)time+=Math.min((now-last)/1000,0.05);
+    last=now;draw();frame=requestAnimationFrame(tick);
+  }
+  function stopLoop(){if(frame){cancelAnimationFrame(frame);frame=0}}
+  function wake(){if(!frame&&!disposed&&!document.hidden&&visible&&!media.matches)frame=requestAnimationFrame(tick)}
+  function syncMotion(){stopLoop();draw();if(!media.matches)wake()}
+  media.addEventListener('change',syncMotion);
+  document.addEventListener('visibilitychange',()=>document.hidden?stopLoop():wake());
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake();else stopLoop()});
+  io.observe(wall);
+  const ro=new ResizeObserver(resize);ro.observe(wall);
+  function dispose(){
+    disposed=true;stopLoop();
+    io.disconnect();ro.disconnect();media.removeEventListener('change',syncMotion);
+    if(gl){const lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();}
+  }
+  window.addEventListener('pagehide',dispose,{once:true});
+  if(initGL()){
+    resize();
+    time=0;draw();               // 首帧 t=0 立即绘制
+    if(!media.matches)wake();
+  }else{
+    drawFallback();
+  }
+})();
 // ===== INLINE IMAGE EXPANSION =====
 let expandedRow=null;
 
