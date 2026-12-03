@@ -4,9 +4,12 @@ WORKDIR /app
 
 COPY website/server.mjs ./server.mjs
 COPY website/feedback-format.mjs ./feedback-format.mjs
+COPY website/feedback-issues.mjs ./feedback-issues.mjs
 COPY website/index.html ./index.html
 COPY website/releases.html ./releases.html
 COPY website/docs.html ./docs.html
+COPY website/plugin-development.html ./plugin-development.html
+COPY website/plugin-development.md ./plugin-development.md
 COPY website/releases.json ./releases.json
 COPY website/robots.txt ./robots.txt
 COPY website/sitemap.xml ./sitemap.xml

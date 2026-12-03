@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090f">
+  <meta name="theme-color" content="#0C0B14" data-theme-color>
+  <meta name="color-scheme" content="dark light">
   <meta name="description" content="OrcaBox 官方文档：从创建资产库、导入素材到多格式预览、搜索整理、网页收藏、AI 与插件工作流的完整使用说明。">
   <link rel="canonical" href="https://orcabox.app/docs.html">
   <meta property="og:type" content="article">
@@ -13,100 +14,161 @@
   <meta property="og:image" content="https://orcabox.app/assets/og-image.jpg">
   <title>文档 · OrcaBox 使用说明</title>
   <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <script>
+    (function(){
+      var root=document.documentElement,saved;
+      try{saved=localStorage.getItem('orcabox-theme')}catch(e){saved=null}
+      if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+      var meta=document.querySelector('meta[data-theme-color]');
+      if(meta)meta.content=root.dataset.theme==='light'?'#F7F6FB':'#0C0B14';
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #08090f;
-      --surface: #10131c;
-      --line: #292d3a;
-      --line-soft: #1e222d;
-      --text: #eef0f6;
-      --muted: #a7adbc;
-      --quiet: #747d91;
-      --accent: #b9a3ff;
-      --accent-bg: #211a38;
-      --green: #a4d5c0;
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --bg: #0C0B14;
+      --surface: #141322;
+      --surface-elevated: #1A182B;
+      --topbar-bg: rgba(12, 11, 20, .86);
+      --line: rgba(255, 255, 255, .11);
+      --line-soft: rgba(255, 255, 255, .065);
+      --text: #F4F3FA;
+      --muted: #BEBBD0;
+      --quiet: #85819A;
+      --accent: #c4b5fd;
+      --accent-dot: #a855f7;
+      --accent-bg: rgba(147, 51, 234, .14);
+      --accent-border: rgba(196, 181, 253, .34);
+      --sidebar-active: rgba(147, 51, 234, .11);
+      --callout-bg: #161425;
+      --warning-bg: #231d19;
+      --warning-border: #e5b576;
+      --code-bg: rgba(255, 255, 255, .07);
+      --shadow-pop: 0 18px 48px rgba(0, 0, 0, .48);
+      --shadow-shot: 0 16px 44px rgba(0, 0, 0, .38);
+      --scroll-thumb: #8874b8;
+      --green: #6EE7B7;
+      --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F6FB;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --topbar-bg: rgba(255, 255, 255, .84);
+      --line: rgba(18, 16, 31, .11);
+      --line-soft: rgba(18, 16, 31, .065);
+      --text: #12101F;
+      --muted: #4B4760;
+      --quiet: #6E6A85;
+      --accent: #6d28d9;
+      --accent-dot: #7c3aed;
+      --accent-bg: rgba(124, 58, 237, .09);
+      --accent-border: rgba(124, 58, 237, .30);
+      --sidebar-active: rgba(124, 58, 237, .08);
+      --callout-bg: #F0EDF9;
+      --warning-bg: #FEF5EB;
+      --warning-border: #d97706;
+      --code-bg: rgba(18, 16, 31, .055);
+      --shadow-pop: 0 16px 42px rgba(18, 14, 38, .12);
+      --shadow-shot: 0 14px 36px rgba(18, 14, 38, .10);
+      --scroll-thumb: rgba(124, 58, 237, .42);
+      --green: #059669;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { background: var(--bg); scroll-behavior: smooth; }
-    body { margin: 0; color: var(--text); background: var(--bg); font: 15px/1.75 var(--font); }
+    html { background: var(--bg); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; transition: background-color .25s var(--ease), color .25s var(--ease); }
+    body { margin: 0; color: var(--text); background: var(--bg); font: 15px/1.75 var(--font); letter-spacing: -.005em; font-feature-settings: "cv01", "ss01"; }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button { cursor: pointer; }
     img { display: block; max-width: 100%; height: auto; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    ::selection { background: #765bb0; color: #fff; }
-    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(8,9,15,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line-soft); }
+    code { font-family: var(--font-mono); font-size: .86em; padding: 2px 6px; border-radius: 5px; background: var(--code-bg); border: 1px solid var(--line-soft); }
+    :focus-visible { outline: 2px solid var(--accent-dot); outline-offset: 3px; }
+    ::selection { background: rgba(124, 58, 237, .82); color: #fff; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--topbar-bg); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid var(--line-soft); }
     .topbar-inner { max-width: 1320px; height: 62px; margin: auto; padding: 0 32px; display: flex; align-items: center; gap: 30px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
     .brand span { color: var(--quiet); font-weight: 400; }
-    .topnav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--muted); }
+    .topnav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 13px; color: var(--muted); }
     .topnav a:hover, .topnav .current { color: var(--text); }
-    .topnav .download { padding: 6px 12px; border: 1px solid #59477e; border-radius: 6px; color: #e2d5ff; }
-    .topnav .download:hover { background: var(--accent-bg); }
+    .topnav .download { padding: 6px 13px; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent); background: var(--accent-bg); font-weight: 500; transition: background-color .2s, border-color .2s, transform .2s var(--ease); }
+    .topnav .download:hover { border-color: var(--accent-dot); transform: translateY(-1px); }
+    .theme-toggle { width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: color .2s, border-color .2s, background-color .2s, transform .2s var(--ease); }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent-border); transform: translateY(-1px); }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
     .intro { border-bottom: 1px solid var(--line-soft); }
-    .intro-inner { max-width: 1320px; margin: auto; padding: 52px 32px 42px; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 60px; align-items: end; }
-    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 10px 0 14px; font-size: clamp(36px, 4.5vw, 62px); line-height: 1.15; letter-spacing: 0; }
-    .intro p { max-width: 65ch; margin: 0; color: var(--muted); font-size: 16px; }
-    .version-note { margin-top: 20px; color: var(--quiet); font-size: 12px; }
+    .intro-inner { max-width: 1320px; margin: auto; padding: 56px 32px 46px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 60px; align-items: end; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-dot); flex: none; }
+    h1 { margin: 12px 0 14px; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.1; letter-spacing: -.04em; font-weight: 700; }
+    .intro p { max-width: 60ch; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.72; text-wrap: pretty; }
+    .version-note { margin-top: 20px; color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
     .version-note a { color: var(--accent); }
     .search-wrap { position: relative; }
     .search-wrap svg { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: var(--quiet); }
-    #doc-search { width: 100%; height: 46px; padding: 0 42px; border: 1px solid #3a3e4b; border-radius: 6px; outline: none; background: var(--surface); color: var(--text); font-size: 14px; }
-    #doc-search:focus { border-color: var(--accent); }
+    #doc-search { width: 100%; height: 46px; padding: 0 42px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--surface); color: var(--text); font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+    #doc-search:focus { border-color: var(--accent-dot); box-shadow: 0 0 0 3px var(--accent-bg); }
     #doc-search::placeholder { color: var(--quiet); }
     .clear-search { position: absolute; top: 9px; right: 8px; width: 28px; height: 28px; border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; }
     .clear-search[hidden] { display: none; }
-    .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; max-height: 360px; overflow-y: auto; padding: 5px; background: #151824; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 16px 45px #0009; }
+    .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; max-height: 360px; overflow-y: auto; padding: 6px; background: var(--surface-elevated); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-pop); }
     .search-results[hidden] { display: none; }
-    .search-results a { display: block; padding: 8px 10px; border-radius: 4px; font-size: 13px; }
+    .search-results a { display: block; padding: 8px 10px; border-radius: 6px; font-size: 13px; }
     .search-results a:hover, .search-results a:focus-visible { background: var(--accent-bg); }
     .search-results small { display: block; color: var(--quiet); font-size: 11px; line-height: 1.5; }
     .search-empty { padding: 12px; color: var(--muted); font-size: 13px; }
-    .layout { max-width: 1320px; margin: auto; padding: 0 32px 100px; display: grid; grid-template-columns: 224px minmax(0, 760px); gap: clamp(38px, 6vw, 100px); }
+    .layout { max-width: 1320px; margin: auto; padding: 0 32px 108px; display: grid; grid-template-columns: 228px minmax(0, 760px); gap: clamp(38px, 6vw, 100px); }
     .sidebar { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 108px); overflow-y: auto; padding: 30px 0; font-size: 13px; scrollbar-width: thin; scrollbar-color: transparent transparent; }
     .sidebar:hover { scrollbar-color: transparent transparent; }
-    .sidebar h2 { margin: 0 0 8px 11px; color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+    .sidebar h2 { margin: 0 0 8px 11px; color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
     .sidebar h2:not(:first-child) { margin-top: 26px; }
-    .sidebar a { display: block; padding: 5px 11px; border-left: 2px solid transparent; color: var(--muted); line-height: 1.5; }
-    .sidebar a:hover, .sidebar a.active { color: var(--text); background: #171723; border-left-color: var(--accent); }
+    .sidebar a { display: block; padding: 6px 11px; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; color: var(--muted); line-height: 1.5; transition: color .15s, background-color .15s, border-color .15s; }
+    .sidebar a:hover, .sidebar a.active { color: var(--text); background: var(--sidebar-active); border-left-color: var(--accent-dot); }
     .sidebar .sub-link { display: none; padding-left: 24px; font-size: 12px; color: var(--quiet); }
     .sidebar .sub-link.is-open { display: block; }
     html, .sidebar, .search-results { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-    html.is-scrolling, .sidebar.is-scrolling, .search-results.is-scrolling { scrollbar-color: #8874b8 transparent; }
+    html.is-scrolling, .sidebar.is-scrolling, .search-results.is-scrolling { scrollbar-color: var(--scroll-thumb) transparent; }
     html::-webkit-scrollbar, .sidebar::-webkit-scrollbar, .search-results::-webkit-scrollbar { width: 4px; height: 4px; }
     html::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb, .search-results::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
-    html.is-scrolling::-webkit-scrollbar-thumb, .sidebar.is-scrolling::-webkit-scrollbar-thumb, .search-results.is-scrolling::-webkit-scrollbar-thumb { background: #8874b8; }
+    html.is-scrolling::-webkit-scrollbar-thumb, .sidebar.is-scrolling::-webkit-scrollbar-thumb, .search-results.is-scrolling::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
     .content { min-width: 0; }
-    .doc-section { padding-top: 56px; scroll-margin-top: 74px; }
-    .doc-section + .doc-section { margin-top: 40px; border-top: 1px solid var(--line-soft); }
-    .section-index { color: var(--accent); font: 600 11px/1.5 ui-monospace, monospace; letter-spacing: .08em; }
-    .content h2 { margin: 6px 0 12px; font-size: 29px; line-height: 1.3; }
-    .content h3 { margin: 30px 0 8px; font-size: 18px; line-height: 1.4; }
+    .doc-section { padding-top: 60px; scroll-margin-top: 74px; }
+    .doc-section + .doc-section { margin-top: 44px; border-top: 1px solid var(--line-soft); }
+    .section-index { color: var(--accent); font: 500 11px/1.5 var(--font-mono); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+    .content h2 { margin: 8px 0 14px; font-size: 28px; line-height: 1.24; letter-spacing: -.03em; font-weight: 700; }
+    .content h3 { margin: 32px 0 10px; font-size: 18px; line-height: 1.38; letter-spacing: -.02em; font-weight: 600; }
     .content h3[id] { scroll-margin-top: 82px; }
-    .content p { margin: 8px 0 16px; color: var(--muted); }
-    .content strong { color: var(--text); }
+    .content p { margin: 8px 0 16px; color: var(--muted); text-wrap: pretty; }
+    .content strong { color: var(--text); font-weight: 600; }
     .content a:not(.inline-button) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     .content ul, .content ol { padding-left: 22px; margin: 12px 0 20px; color: var(--muted); }
     .content li { padding-left: 3px; margin: 7px 0; }
-    .content li::marker { color: var(--accent); }
-    .lead { font-size: 16px; }
-    .callout { margin: 20px 0; padding: 14px 18px; border-left: 2px solid var(--accent); background: #171625; color: var(--muted); }
+    .content li::marker { color: var(--accent-dot); }
+    .lead { font-size: 16px; line-height: 1.75; }
+    .callout { margin: 22px 0; padding: 15px 18px; border-left: 2px solid var(--accent-dot); border-radius: 0 10px 10px 0; background: var(--callout-bg); color: var(--muted); }
     .callout p { margin: 0; }
-    .callout.warning { border-color: #e5b576; background: #231e1b; }
-    .doc-shot { width: 100%; height: auto; object-fit: contain; margin: 24px 0 8px; border: 1px solid var(--line); border-radius: 6px; }
+    .callout.warning { border-color: var(--warning-border); background: var(--warning-bg); }
+    .doc-shot { width: 100%; height: auto; object-fit: contain; margin: 24px 0 8px; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-shot); }
+    .doc-shot-portrait { max-width: 420px; }
     .caption { color: var(--quiet); font-size: 12px; }
-    .inline-button { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px; border: 1px solid #59477e; border-radius: 6px; color: #e2d5ff; font-size: 13px; }
-    .inline-button:hover { background: var(--accent-bg); }
+    .inline-button { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent); background: var(--accent-bg); font-size: 13px; font-weight: 500; transition: border-color .2s, transform .2s var(--ease); }
+    .inline-button:hover { border-color: var(--accent-dot); transform: translateY(-1px); }
     .faq { border-top: 1px solid var(--line-soft); }
-    .faq details { border-bottom: 1px solid var(--line-soft); padding: 15px 0; }
+    .faq details { border-bottom: 1px solid var(--line-soft); padding: 16px 0; }
     .faq summary { cursor: pointer; font-weight: 600; }
     .faq details p { margin: 10px 0 0; }
     .bottom { border-top: 1px solid var(--line-soft); color: var(--quiet); font-size: 12px; }
-    .bottom-inner { max-width: 1320px; margin: auto; padding: 26px 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .bottom-inner { max-width: 1320px; margin: auto; padding: 28px 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .bottom a { color: var(--muted); margin-left: 18px; }
     .bottom a:hover { color: var(--text); }
     @media (max-width: 900px) {
@@ -122,8 +184,8 @@
       .layout { display: block; padding: 0 20px 72px; }
       .sidebar { position: static; max-height: none; display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
       .sidebar h2 { display: none; }
-      .sidebar a { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; }
-      .sidebar a.active { border-color: var(--accent); }
+      .sidebar a { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+      .sidebar a.active { border-color: var(--accent-dot); }
       .sidebar .sub-link.is-open { display: none; }
       .doc-section { padding-top: 42px; }
       .doc-section + .doc-section { margin-top: 24px; }
@@ -141,6 +203,10 @@
         <a class="current" href="docs.html" aria-current="page">文档</a>
         <a class="updates" href="releases.html">更新记录</a>
         <a href="index.html">官网</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到浅色模式" title="切换到浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <a class="download" href="index.html#download">下载</a>
       </nav>
     </div>
@@ -180,7 +246,7 @@
           <h3 id="overview-workspace">主界面分区</h3>
           <p>左侧切换来源、合集和管理模块；中间浏览素材；点选后在右侧查看详情。双击素材可打开独立预览。</p>
           <p>点击顶部的侧栏按钮可折叠或展开左侧导航。折叠后，将鼠标移到图标上，或按 Tab 聚焦图标，即可看到入口名称。用上下方向键在图标间移动，按 Esc 收起提示。点击图标或按回车可切换页面，侧栏保持折叠。</p>
-          <img class="doc-shot" src="assets/product-1.2.7-hero.webp" alt="OrcaBox 素材库界面，左侧为来源导航，中间为素材网格" width="2560" height="1641" loading="lazy">
+          <img class="doc-shot" src="assets/product-1.4.5-hero.webp" alt="OrcaBox 素材库界面，左侧为来源导航，中间为素材网格" width="2560" height="1711" loading="lazy">
           <div class="caption">主界面：左侧切换来源与管理模块，中间浏览素材，右侧查看所选素材详情。</div>
         </section>
         <section class="doc-section" id="install" data-search="安装 下载 mac windows 更新">
@@ -197,7 +263,7 @@
         <section class="doc-section" id="start" data-search="新建 创建 资产库 来源 文件夹 扫描 索引">
           <span class="section-index">03 / 开始使用</span><h2>首次建立资产库</h2>
           <h3 id="start-create">创建独立资产库</h3>
-          <p>先准备一个独立的空文件夹，存放索引、缩略图和缓存；不要选磁盘根目录或原始素材文件夹。在欢迎界面点“创建资产库”，指定这个空文件夹。已有资产库则点“打开已有资产库”，选择包含 <code>data/library.db</code> 的目录。</p>
+          <p>先准备一个独立的空文件夹，存放索引、缩略图和缓存；不要选磁盘根目录或原始素材文件夹。在欢迎界面点“创建资产库”，指定这个空文件夹。创建成功后，OrcaBox 会为新库目录设置默认鲸盒文件夹图标（macOS 使用 Finder 图标元数据，Windows 使用隐藏的 <code>desktop.ini</code> 与图标文件）；打开已有资产库不会改动它的系统文件夹图标。Windows 上如目录已有自定义图标配置会予以保留。此设置只涉及资产库目录，不修改来源文件夹或原始素材。已有资产库则点“打开已有资产库”，选择包含 <code>data/library.db</code> 的目录。</p>
           <h3 id="start-sources">添加素材来源</h3>
           <p>从左侧“来源文件夹”添加存放图片、视频、音频或工程文件的目录，可以添加多个磁盘上的路径。此时建立索引，不复制原文件。</p>
           <h3 id="start-appearance">更改资产库图标与名称</h3>
@@ -209,7 +275,7 @@
         <section class="doc-section" id="browse" data-search="网格 列表 排序 拖拽 导出 批量 右键 详情 卡片 信息卡 隐藏 文件名 后缀 扩展名 卡其 背景色 文档 DOCX Word PPTX XLSX 工程 滚动 流畅 性能 回到顶部 加载">
           <span class="section-index">04 / 开始使用</span><h2>浏览、选择与导入</h2>
           <h3 id="browse-layout">浏览方式</h3>
-          <p>“全部素材”汇总各来源；左侧来源树可聚焦具体目录。顶部可切换网格/列表、布局密度、排序、筛选和分组。图片卡片按原图方向和宽高比显示，长图不会被裁切或压缩变形。</p>
+          <p>“全部素材”汇总各来源；左侧来源树可聚焦具体目录。顶部可切换网格/列表、布局密度、排序、筛选和分组。图片卡片按原图方向和宽高比显示，长图不会被裁切或压缩变形。网格缩放使用连续重排，滚轮、缩放滑杆或快捷键改变列数时卡片会平滑移动，视口中心不会突然跳动；动画结束后文字和图标恢复清晰尺寸。</p>
           <h3 id="browse-scroll-performance">滚动与加载表现</h3>
           <p>素材很多时也可以放心快速滚动：<strong>快速甩动过程中视口里始终有素材卡片与文件名</strong>，不会出现整屏空白。滚动期间卡片以轻量形式呈现（缩略图、名称、时长），一旦停下立即恢复为完整卡片，悬停预览、选中、右键菜单与拖出全部照常可用。</p>
           <p><strong>已经显示过的素材滚回来会直接出现</strong>，不会重新显示「加载中」，也不会重放淡入动画。缩略图缓存保留 30 分钟，并且每张卡片会记住自己实际显示过的图片地址，即使缓存条目被回收也能立刻恢复。</p>
@@ -231,7 +297,9 @@
           <h3 id="browse-inspector-cards">详情面板信息卡</h3>
           <p>点选素材后，右侧详情顶部会显示类型、尺寸、格式、体积等信息卡，下方可显示 AI 描述卡与合集栏；多选素材时，详情面板会改为显示汇总统计、批量操作、选择概览、AI 描述、批量标签和批量备注卡片。进入“设置 → 浏览 → 详情面板卡片”，可以隐藏或重新打开这些板块：单选的信息卡区域、AI 描述卡与合集栏可分别控制，多选的各卡片也可单独控制。关闭后对应板块立即从详情面板消失，重新打开即恢复。此设置只影响界面显示，不修改素材与原文件；macOS 与 Windows 行为一致。</p>
           <h3 id="browse-workspace-theme">工作台主题</h3>
-          <p>在“设置 → 界面外观 → 主题预设”或主题切换面板中选择主题，切换后立即生效并自动保存。主题下方的“主题高亮色”提供月光白、玫瑰雾、冰川蓝、星云紫、绯红、翡翠绿、琥珀金、青瓷和靛青九种配色；每种颜色都为深色与浅色界面分别调校，也可以选择“跟随预设”恢复原主题配色。开启“跟随系统外观”后，界面会按系统深浅模式切换，高亮色也会同步适配。主题与高亮色仅改变界面显示，不修改素材与原文件；macOS 与 Windows 均可使用。</p>
+          <p>在“设置 → 界面外观 → 主题预设”或主题切换面板中选择主题，切换后立即生效并自动保存。主题下方的“主题高亮色”提供月光白、玫瑰雾、冰川蓝、星云紫、绯红、翡翠绿、琥珀金、青瓷和靛青九种配色；每种颜色都为深色与浅色界面分别调校，也可以选择“跟随预设”恢复原主题配色。开启“跟随系统外观”后，界面会按系统深浅模式切换，高亮色也会同步适配。主题与高亮色仅改变界面显示，不修改素材与原文件；macOS 与 Windows 均可使用。面板中还可分别调整侧栏与顶栏的材质：侧栏提供通透与更通透等档位，顶栏提供默认、实心模式与渐进模糊悬浮；材质只影响界面观感。</p>
+          <img class="doc-shot doc-shot-portrait" src="assets/product-1.4.5-theme-switcher.webp" alt="OrcaBox 主题切换面板，支持 6 套主题预设、9 种高亮色、文档卡片底色及侧栏顶栏材质切换" width="1070" height="1420" loading="lazy">
+          <div class="caption">主题切换浮层：直观预览深浅主题预设、高亮色、文档卡片底色以及侧栏与顶栏材质。</div>
           <h3 id="browse-document-card-palette">文档卡片背景色</h3>
           <p>Markdown、TXT 等文字素材在网格和右侧详情中的卡片默认跟随当前主题（深色主题黑底浅字、浅色主题白底深字）。进入“设置 → 界面外观 → 卡片背景色”，可以从几组淡雅浅色底（卡其纸、米杏、亚麻灰）或深色底（石墨、纯黑）中挑选；卡片内的正文、链接、引用与代码底色会随所选配色一起切换，设置立即生效并自动保存，网格卡片与详情卡片同步更新。此设置只影响界面显示，不修改素材内容与原文件；macOS 与 Windows 行为一致。</p>
           <h3 id="browse-use">预览与取用</h3>
@@ -242,7 +310,7 @@
         <section class="doc-section" id="search" data-search="检索 关键词 词库 过滤 颜色 智能文件夹">
           <span class="section-index">05 / 功能模块</span><h2>搜索与筛选</h2>
           <h3 id="search-keywords">关键词与条件</h3>
-          <p>在顶部搜索框查找文件名、标签和素材信息；输入 <strong>/</strong> 可打开词库。搜索默认遵循当前页面：在「全部素材」中搜索整个资产库，在来源目录中仅搜索「当前目录」及其子目录，在收藏等其他视图中保留该视图的筛选条件。搜索框标签只区分「全部素材」和「当前目录」；搜索字段菜单则独立控制名称、路径、标签、备注和元数据等匹配字段。筛选面板可按类型、扩展名、收藏、评分、颜色和标签缩小范围，清空条件后恢复完整结果。</p>
+          <p>在顶部搜索框查找文件名、标签和素材信息；输入 <strong>/</strong> 可调用词库。搜索默认遵循当前页面：在「全部素材」中搜索整个资产库，在来源目录中仅搜索「当前目录」及其子目录，在收藏等其他视图中保留该视图的筛选条件。搜索框占位提示按范围显示“搜索全部”或“搜索目录”；搜索字段菜单则独立控制名称、路径、标签、备注和元数据等匹配字段。筛选面板可按类型、扩展名、收藏、评分、颜色和标签缩小范围，清空条件后恢复完整结果。</p>
           <h3 id="search-color">按颜色查找</h3>
           <p>图片、GIF 或视频代表帧完成颜色分析后，可在颜色面板选择色相、亮度区域或输入色值，查找相近颜色。</p>
           <img class="doc-shot" src="assets/docs-color-filter.png" alt="OrcaBox 颜色筛选面板" width="788" height="952" loading="lazy">
@@ -250,7 +318,7 @@
           <h3 id="search-saved">保存为智能文件夹</h3>
           <p>设好搜索词和筛选条件后，在搜索中心使用“保存当前搜索”。保存的搜索会作为智能文件夹供以后调用；改变条件时请重新保存需要保留的组合。</p>
         </section>
-        <section class="doc-section" id="preview" data-search="图片 视频 音频 波形 lottie 3d 字体 文档 pdf psd">
+        <section class="doc-section" id="preview" data-search="图片 视频 音频 波形 lottie 3d 字体 文档 pdf psd word excel ppt office 幻灯片 表格 大纲 页内搜索 缩放">
           <span class="section-index">06 / 功能模块</span><h2>多格式预览</h2>
           <p>双击素材进入预览；是否可用以及具体控制项取决于格式和系统环境。下面是主要预览类型：</p>
           <h3 id="preview-html">HTML 网页预览</h3>
@@ -277,8 +345,8 @@
           <h3 id="preview-video-lut">视频 LUT 与色彩管理</h3>
           <p>视频支持加载 3D LUT（.cube / .3dl / .csp）做调色预览，全程实时 GPU 应用，不生成或修改任何视频文件。把 LUT 文件放入资产库的 luts 文件夹后会自动识别；视频预览顶部工具栏的「LUT」调色板按钮（已套用时高亮）展开可视化弹层，每个 LUT 以色彩预览图呈现，点击即套用，弹层内可直接拖动强度滑条、点标题旁的胶囊一键清除当前 LUT，按 Esc 或点击弹层外任意位置关闭；右键菜单「色彩管理」打开完整面板，同样以缩略图浏览预设，并提供强度滑条与启停开关。启用 LUT 后，视频素材网格已有的静态 poster 缩略图也会在显示层同步套用 LUT，不会写入新的缩略图或视频文件；读取失败时保留原缩略图。多选若干视频后从右键打开面板即为批量模式，一次套用/清除/调强度会作用于全部选中素材（可撤销）。面板右侧的「输入色彩」用于告诉应用素材的原始编码：标记了 PQ/HLG 或 Rec.2020/P3 的素材在套用 LUT 时会按探测值自动解码，也可一键点选 ARRI LogC、Sony S-Log、V-Log 等相机 Log 芯片手动指定，更冷门的组合收在「高级覆盖」里。生效范围取决于播放路线：Browser 路径全部生效；macOS 上走 AVPlayer 的相机原片（ProRes、H.264/HEVC MOV/MP4）LUT 经系统 Core Image 实时应用；其余原生路线仅保存设置并在预览时提示。HDR 素材套用 LUT 时会映射到标准动态范围显示。网格里的视频卡片缩略图同样实时呈现当前 LUT 的调色效果（WebGL 渲染），悬停时的胶片条帧与内联悬停视频逐帧同步上色；精确的调色效果以播放器为准，读取失败时保留原始画面。</p>
           <h3 id="preview-audio">音频波形与试听</h3>
-          <p>音频网格显示波形；“设置 → 音频 → 悬浮试听音频”可以控制鼠标悬停时是否自动试听，新安装默认关闭，避免误触发声音。点选后可在卡片和右侧详情试听，双击进入独立预览。详情属性的“音频”页会读取文件内嵌的曲名、艺术家、专辑、流派、音轨信息，以及采样率、声道和位深等技术参数；仅显示素材实际包含且可读取的字段。详情波形上拖动可设置选区；播放器中的“循环”按钮会循环播放选区，没有选区时循环整首音频。未开启循环时，选区播放到出点会停止；“顺序播放”开启后，选区或整首音频结束会接着播放素材列表中的下一条。详情播放器里的音量滑块是所有音频试听共用的音量，调整后会保存并应用到其他音频及下次启动。已选音频播放时，鼠标离开卡片不会自动暂停；切换这些预览区域会延续播放位置，不会同时播放多个声音。若音频包含可读取的内嵌专辑封面，详情预览会在左侧显示封面，并以模糊背景衬托波形；没有可用封面时仍可正常播放和编辑选区。封面仅用于预览，不会修改原音频文件。</p>
-          <img class="doc-shot" src="assets/docs-audio-grid.png" alt="音频素材网格中的波形与右侧详情" width="4514" height="2884" loading="lazy">
+          <p>音频网格显示波形；“设置 → 音频 → 悬浮试听音频”可以控制鼠标悬停时是否自动试听，新安装默认关闭，避免误触发声音。点选后可在卡片和右侧详情试听，双击进入独立预览。详情属性的“音频”页会读取文件内嵌的曲名、艺术家、专辑、流派、音轨信息，以及采样率、声道和位深等技术参数；仅显示素材实际包含且可读取的字段。详情波形上拖动可设置选区；播放器中的“循环”按钮会循环播放选区，没有选区时循环整首音频。未开启循环时，选区播放到出点会停止；“顺序播放”开启后，选区或整首音频结束会接着播放素材列表中的下一条。独立预览底部会显示当前列表音频的横向队列条，卡片带波形与播放进度，可左右拖动或用鼠标滚轮横移，点击卡片即切换到对应音频，不会同时播放多个声音。详情播放器里的音量滑块是所有音频试听共用的音量，调整后会保存并应用到其他音频及下次启动。已选音频播放时，鼠标离开卡片不会自动暂停；切换这些预览区域会延续播放位置，不会同时播放多个声音。若音频包含可读取的内嵌专辑封面，详情预览会在左侧显示封面，并以模糊背景衬托波形；没有可用封面时仍可正常播放和编辑选区。带内嵌歌词或同名 LRC 歌词的音频会在独立预览中按播放时间高亮并自动滚动；检测到对应数据时可切换“ 双语 / 原文 / 翻译 / 音译 ”显示模式，没有翻译或音译数据时不会显示对应选项。歌词只用于预览，不会修改原音频文件。</p>
+          <img class="doc-shot" src="assets/product-1.4.5-audio.webp" alt="音频素材网格中的波形与右侧详情" width="1800" height="1175" loading="lazy">
           <div class="caption">音频网格：波形帮助快速辨认节奏与声音片段。</div>
           <h3 id="preview-motion">Lottie 动效</h3>
           <p>JSON 和 .lottie 动效在可见素材网格中实时播放；打开独立预览可调整播放速度和循环。动画能否完整显示取决于资源内容。</p>
@@ -289,7 +357,9 @@
           <img class="doc-shot" src="assets/docs-font-preview.png" alt="字体预览面板展示不同字号的字形与右侧字体信息" width="3436" height="2086" loading="lazy">
           <div class="caption">字体预览：同一面板中查看字形、字号和基础信息。</div>
           <h3 id="preview-documents">文档与代码</h3>
-          <p>PDF、文本、Markdown 和代码文件可从素材列表进入查看；可读内容与显示方式随格式而异，需要修改源文件时请在相应编辑器中打开。</p>
+          <p>PDF、文本、Markdown 和代码文件可从素材列表进入查看。PDF 预览提供缩放、整篇搜索（<code>⌘F</code> / <code>Ctrl+F</code> 高亮跳转）、大纲与页码跳转；可读内容与显示方式随格式而异，需要修改源文件时请在相应编辑器中打开，预览不会改写文件。</p>
+          <h3 id="preview-office">Word、表格与演示文稿</h3>
+          <p>Word（DOCX）按版式渲染，可缩放、全文搜索并按大纲与页码定位；Excel 工作簿提供公式栏、单元格导航、工作表内搜索、缩放和版式预览（含图表与打印布局）；PowerPoint 以页面形式放映，可用 <code>PgUp</code> / <code>PgDn</code> 翻页、缩放，并可直接选中复制幻灯片文字。文档指定的中文字体在本机缺失时，会按系统已安装的中文字体替代渲染，减少方块乱码；替代只发生在预览显示层，不修改原文件。能否完整显示取决于文档内容与系统可用字体。</p>
         </section>
         <section class="doc-section" id="organize" data-search="收藏 评分 标签 合集 备注 重复 文件 回收站">
           <span class="section-index">07 / 功能模块</span><h2>标签、合集与素材整理</h2>
@@ -300,20 +370,22 @@
           <p>开启“与 Lightroom / Bridge 同步星级评分”后，OrcaBox 会检查现有 XMP 星级：已存在的 XMP 评分导入资产库；没有 XMP 评分但 OrcaBox 已有星级的图片，会把星级写入支持的图片元数据或同名 RAW <code>.xmp</code> 旁车文件。此后在 OrcaBox 修改评分会写回 XMP；Lightroom / Bridge 修改 XMP 后，OrcaBox 会通过来源文件监听更新评分。RAW 旁车需与原图处于同一目录并使用相同文件名；同一目录下存在同名 RAW + JPEG（双卡槽相机）时，旁车评分会应用到 RAW 文件。支持情况取决于图片格式是否可由 ExifTool 写入 XMP；视频、音频和其他素材仍只在 OrcaBox 中评分。开启同步可能修改原图片或旁车文件，请先备份重要素材；macOS 与 Windows 使用相同的同步行为。</p>
           <p><strong>Lightroom 侧的前提：</strong>Lightroom Classic 默认把评分只保存在目录（Catalog）数据库里，需要在「目录设置 → 元数据」勾选“自动将更改写入 XMP”后，评分才会写入文件，OrcaBox 才能读到；Bridge 会即时把评分写入 XMP，无需额外设置。反过来，在 Lightroom 中已经导入过的照片，读取 OrcaBox 或 Bridge 写入的新评分需要执行「元数据 → 从文件读取元数据」，Lightroom 不会自动重读外部修改过的文件。</p>
           <h3 id="organize-collections">合集</h3>
-          <p>把不同来源的素材放进同一合集，方便按项目查看，不要求移动原文件。可从左侧合集入口回到已整理的内容。</p>
-          <img class="doc-shot" src="assets/product-1.2.1-collections.webp" alt="OrcaBox 合集与来源目录视图" width="1800" height="843" loading="lazy">
+          <p>把不同来源的素材放进同一合集，方便按项目查看，不要求移动原文件。可从左侧合集入口回到已整理的内容。合集总览顶栏提供「刷新合集」按钮，点击后重新读取合集列表并同步侧栏等处的合集数据；外部工具改动了合集或界面显示滞后时可用它立即更新，刷新只读取索引，不移动或修改素材。</p>
+          <img class="doc-shot" src="assets/product-1.4.5-folders.webp" alt="OrcaBox 彩色文件夹与合集来源目录视图" width="1800" height="1102" loading="lazy">
           <h3 id="organize-views">常用整理视图</h3>
           <p>左侧的收藏、最近新增和重复文件等入口，分别帮助查找常用、近期和可能重复的素材；处理重复项前请逐个核对文件。</p>
           <h3 id="organize-bin">回收站与恢复</h3>
           <p>移入回收站会把原文件放入对应来源根目录下的 OrcaBox 隐藏回收目录，不只是移除索引。到回收站可恢复所选、永久删除或清空；永久删除前请确认要保留的文件。</p>
         </section>
-        <section class="doc-section" id="sources" data-search="目录 来源 磁盘 重新扫描 丢失 锁定 自动标签 拖拽排序 手动排序">
+        <section class="doc-section" id="sources" data-search="目录 来源 磁盘 重新扫描 丢失 锁定 自动标签 拖拽排序 手动排序 文件夹颜色 彩色">
           <span class="section-index">08 / 功能模块</span><h2>来源目录管理</h2>
           <h3 id="sources-tree">连接与浏览目录</h3>
-          <p>“来源文件夹”可以连接多个磁盘和项目路径。展开左侧目录树，进入子文件夹浏览；资产库数据与这些原始目录分开保存。素材区顶部的“子文件夹”标题可展开或收起当前目录的子文件夹卡片，状态会按目录记忆；在“设置 → 浏览设置”中可更改尚未操作过的目录默认展开状态。子文件夹卡片保持固定宽高比和固定间距，会随可用区域宽度在限定范围内等比缩放并自动换列，不跟随顶部素材网格缩放滑块改变大小。此显示调整不修改原始文件。</p>
+          <p>“来源文件夹”可以连接多个磁盘和项目路径。展开左侧目录树，进入子文件夹浏览；资产库数据与这些原始目录分开保存。素材区顶部的“子文件夹”标题可展开或收起当前目录的子文件夹卡片，状态会按目录记忆；在“设置 → 浏览设置”中可更改尚未操作过的目录默认展开状态。子文件夹卡片保持固定宽高比和固定间距，会随可用区域宽度在限定范围内等比缩放并自动换列，不跟随顶部素材网格缩放滑块改变大小。此显示调整不修改原始文件。在素材区浏览某个来源目录时，也可以直接把选中的素材拖到子文件夹卡片上完成移动：物理目录按「移动资源」的规则移动原文件，虚拟索引目录只加入索引链接、不移动原文件；目录不可用、已锁定或已排除时卡片不接受拖放。</p>
           <p><strong>子文件夹封面：</strong>每张子文件夹卡片最多显示 3 张封面，全部取自已生成的缩略图（静态、体积小），不会为了封面去解码原始大图，动图封面也不会播放动画，因此打开子文件夹很多的大目录时不会再逐个加载内容。封面选择是固定的：只要这些素材仍在且可见，后续打开同一目录会沿用同一组封面，不会因为新增文件而跳动；尚未生成缩略图的文件夹会先在后台补齐，通常几秒内自动出现。封面缓存写在应用数据目录，不改动任何原始文件。</p>
           <p>按 <code>⌘+G</code>（Windows 为 <code>Ctrl+G</code>）打开文件夹搜索。单按并松开 <code>⌘</code>（Windows 为 <code>Ctrl</code>）依次切换常规、层级筛选和 AND 叠加模式，输入框左右两侧显示当前模式。常规模式按完整输入内容搜索文件夹名称；层级模式用空格分隔各层关键词，例如“公司 AI”查找名称含“公司”的文件夹下名称含“AI”的后代文件夹，中间可有其他层级；AND 模式要求同一个文件夹名称包含所有空格分隔的关键词。层级和 AND 模式中，带空格的关键词可用双引号包起来，例如 <code>"New Company" AI</code>。结果显示匹配项及其上级路径，数量只统计匹配项；可用方向键选择、回车跳转，也可展开或收起路径。搜索和跳转不会修改原始文件。</p>
           <p>搜索框下方显示最近使用的文件夹，点击标签可直接跳转。左侧来源目录树中选择的文件夹和搜索结果中打开的文件夹都会计入，最近使用的项目排在前面；记录保存在本机，最多显示 8 个可访问的文件夹。</p>
+          <h3 id="sources-folder-color">文件夹颜色</h3>
+          <p>右键左侧目录树中的文件夹，或右键素材区的子文件夹卡片，都可以通过“更改文件夹颜色”为该文件夹挑选一组颜色；颜色只影响 OrcaBox 界面显示，不修改原始文件。在主题切换面板或“设置 → 界面外观”中可用“文件夹颜色”选项控制素材区子文件夹卡片的用色：默认“跟随主题”，所有卡片统一使用当前主题色；选择“跟随侧栏”后，已设色的子文件夹卡片会使用与左侧目录树相同的自定义颜色，未设色的仍回退为主题色。设置立即生效并自动保存；macOS 与 Windows 行为一致。</p>
           <h3 id="sources-manage">目录菜单与自动标签</h3>
           <p>右键来源或子目录可按位置使用自动标签、移动目录、隐藏或锁定等管理项。设置自动标签后，该目录中的新增素材可沿用约定分类；移动目录会改变文件路径，操作前请确认目标位置。</p>
           <p>右键文件夹还可置顶，或按名称排序当前子层级及全部子层级；置顶项优先显示。排序与置顶只改变左侧目录树的显示顺序，不会移动或修改原文件。</p>
@@ -326,7 +398,7 @@
           <span class="section-index">09 / 功能模块</span><h2>网页收藏与浏览器采集</h2>
           <h3 id="web-bookmarks">保存网页链接</h3>
           <p>把网页链接拖入 OrcaBox 或使用网页收藏入口，集中保留网页标题、来源与预览信息；收藏可按文件夹整理。网页卡片会保存本地预览缩略图（最长边 640 像素，WebP 压缩），缺少缩略图时优先显示网页提供的封面图，不会用抓取到的正文文字代替封面。通过卡片菜单刷新网页后，应用会重新抓取信息并在新缩略图生成成功后替换旧图；刷新失败时保留已有封面。网页收藏与下载本地文件并不是同一件事。</p>
-          <p>在右侧详情栏可编辑并保存网页备注；备注保存在当前 OrcaBox 资产库中，不会写回来源网页。列表搜索会匹配标题、网站、网址、正文摘要和备注。卡片工具可切换星标与“待阅读 / 已读”状态，顶部筛选器可快速查看星标网页、待读网页、已读网页或有备注的网页；多选后也可批量添加星标或标为已读。上述标记与备注不会修改原网页文件或浏览器书签。</p>
+          <p>在右侧详情栏可编辑并保存网页备注；备注保存在当前 OrcaBox 资产库中，不会写回来源网页。顶部搜索框（素材面板顶栏中央）会匹配标题、网站、网址、正文摘要和备注。卡片工具可切换星标与“待阅读 / 已读”状态；顶栏的「显示与筛选」面板集中提供预览/紧凑视图、卡片大小、可访问状态、阅读状态、排序，以及导入和导出浏览器书签，面板按钮上会显示当前生效的筛选数量；多选后也可批量添加星标或标为已读。分类文件夹卡片与来源目录卡片使用同一封面样式，展示最近收藏的网页预览与数量。上述标记与备注不会修改原网页文件或浏览器书签。</p>
           <h3 id="web-extension">连接 Chrome 扩展</h3>
           <p>可选的 <strong>Chrome 扩展</strong>用于扫描当前页面中的图片、视频、Lottie 与素材链接，再发送给本地 OrcaBox。到<a href="index.html#download">官网下载区</a>取得扩展 ZIP，解压后从 Chrome 扩展程序页面加载，并保持桌面应用运行。</p>
           <p>常规下载受跨域或站点会话限制时，扩展只会在你点击“收藏所选素材”后，针对所选素材涉及的最多 5 个来源网站申请可选访问权限；允许后可使用当前浏览器会话和登录 Cookie 获取所选素材。拒绝授权不会阻止常规导入尝试。单项会话传输上限为 24 MiB，HTML 页面和验证页不会作为素材保存；扩展不会绕过验证码、反机器人挑战、签名校验、付费墙或站点访问控制。仅保存你有权使用的内容。</p>
@@ -341,15 +413,17 @@
           <p>Instagram 视频优先下载可合并的音视频轨道或带音轨的完整视频；当平台只提供分离轨道时，需要本机安装 ffmpeg。部分视频本身没有声音，或者平台未提供可用音轨；解析失败时可检查网络、登录状态和下载引擎后重试。</p>
           <p>面板顶部的「下载到」一行可在系统下载目录、自定义文件夹与 OrcaBox 来源目录之间切换。选择来源目录后会打开文件夹树，逐层展开并选定任意层级；文件夹按需加载（只读取当前层级，展开时再取下一层），大库下也能立即打开，排序与侧栏一致。下载完成的文件保存到所选目录，并自动进入当前资产库，不产生重复条目。下载引擎（yt-dlp）在首次使用时自动获取并校验安装，需要联网；优先使用插件目录内的引擎，系统中已安装的引擎超过 60 天视为过期，遇到 403 等过期特征会自动刷新并重试一次。抖音（含 <code>v.douyin.com</code> 短链与桌面视频页）不走 yt-dlp，由 OrcaBox 内置解析器直接读取页面接口，因此不需要选择浏览器登录态，也能拿到该视频提供的全部清晰度；其余平台可使用设置中选择的浏览器登录态。若浏览器 Cookie 读取失败，识别与下载都会自动尝试匿名访问，重试期间任务保持进行中；需要登录的视频仍须可用的登录态。macOS 的完全磁盘访问权限应对应实际运行的程序，已安装版的授权不代表 DEV 获得相同权限；Windows 若遇到浏览器资料锁定，可完全退出浏览器后重试。识别出视频后，卡片上会列出这条视频实际可用的分辨率，点选即按该档位下载，不选则跟随「画质上限」设置。同画质下优先选择 H.264 编码（兼容性最好，可直接导入达芬奇、Premiere 等剪辑软件），平台未提供时会下载最佳可用编码（如 VP9/AV1 或 HEVC），OrcaBox 内置播放器可直接回放。队列卡片上的「重新获取链接并下载」会在链接过期或解析结果失效时重新解析后再下载，另一个按钮则沿用当前解析结果直接下载；下载完成的卡片会显示保存目录，点按目录即可在文件管理器中定位文件。该功能需 OrcaBox 1.3.6 或更高版本；下载只会保存你有权使用的内容，不会修改来源网站或本地已有文件。</p>
         </section>
-        <section class="doc-section" id="ai" data-search="ai 智能标签 描述 模型 语义 本地 云端 供应商 DeepSeek 智谱 小米 Kimi 火山 腾讯 千问 MiniMax Coding Plan 画布 图片反推提示词 反向词 英文 JSON 视觉端点 模型与用量 用量统计 Token 请求 延迟 成功率 官方价格 中转价格 models.dev New API One API Sub2API">
+        <section class="doc-section" id="ai" data-search="ai 智能标签 描述 模型 语义 本地 云端 供应商 DeepSeek 智谱 小米 Kimi 火山 腾讯 千问 MiniMax Coding Plan 画布 图片反推提示词 反向词 英文 JSON 视觉端点 模型与用量 用量统计 Token 请求 延迟 成功率 官方价格 中转价格 models.dev New API One API Sub2API OCR 图中文字 图片文字索引 本地搜索 API MCP Claude Cursor 能力首页 一键获取 核心能力 以图搜图 相似素材 剪贴板 视觉相似 唤醒 音效">
           <span class="section-index">10 / 功能模块</span><h2>本地 AI 与颜色分析</h2>
+          <h3 id="ai-capabilities-home">AI 智能能力首页</h3>
+          <p>打开“设置 → AI 智能”首先是按能力整理的首页：本地智能能力卡把“以文搜图与文字识别”“看图理解与自动打标”“语音转文字与字幕”“AI 配音与语音克隆”列成四行，点「获取」会自动下载模型并启用对应能力，也可用右上角「一键获取全部推荐」批量下载；就绪的能力行带有开关和已就绪徽标。常用设置提供 AI 功能总开关、AI 智能搜索音效和模型存放位置。云端、模型管理与识别策略等进阶设置收在“进阶与更多设置”下的「连接云端大模型」「模型管理与本机引擎」「识别策略与开发者选项」三个子面板中。模型下载只写入所选模型目录，不修改素材原文件。</p>
           <h3 id="ai-models">准备本地模型</h3>
           <p>AI 画布生成的图片和视频会保存到素材库，文本可从生成节点的菜单手动保存。文件名优先使用画布中配置的提示词对话模型，按界面语言概括提示词；请求会发送提示词，可能产生费用。模型未配置或不可用时使用提示词片段，提示词本身使用其他语言时回退名称也会保留原语言。保存使用文件副本，不修改生成缓存；macOS 和 Windows 使用相同规则。</p>
-          <p>在“设置”的本地模型中心准备所需模型，再对支持的素材运行 AI 标签、描述或相关索引任务。模型下载、运行速度和支持能力取决于设备及所选模型。</p>
-          <p>本地模型中心的外接模式（LM Studio / Ollama 等 OpenAI 兼容端点）支持鉴权：勾选「端点需要 API Key」后输入密钥即可，密钥经系统安全存储加密保存，不写入设置文件；端点返回错误时状态码会记录到诊断日志，方便排查 401 一类的配置问题。云端兑底默认关闭：在“设置 → AI 智能 → 云端兑底”选择本地/外接推理失败后的处理方式——「永不」失败即失败（默认）；「询问」批量任务开始前一次性确认是否允许已启用的云端端点（按量计费）接手，确认后本批有效；「总是」自动兑底。兑底会把资产图片、文件名与语音转写发送到该云端端点。</p>
+          <p>在“设置 → AI 智能 → 模型管理与本机引擎”的本地模型中心准备所需模型，再对支持的素材运行 AI 标签、描述或相关索引任务。模型下载、运行速度和支持能力取决于设备及所选模型。普通电脑优先选择 <code>Chinese-CLIP 轻量语义索引 | Q4</code>，权重约 178MB，适合 CPU 运行；<code>Chinese-CLIP 轻量语义索引 | Q4F16</code> 约 132MB，但当前运行时兼容性仍在验证，暂不提供下载。图片语义搜索不需要安装数 GB 的视觉大模型；图片文字索引优先使用 macOS Vision 或 Windows 系统 OCR，也不需要额外模型。</p>
+          <p>本地模型中心的外接模式（LM Studio / Ollama 等 OpenAI 兼容端点）支持鉴权：勾选「端点需要 API Key」后输入密钥即可，密钥经系统安全存储加密保存，不写入设置文件；端点返回错误时状态码会记录到诊断日志，方便排查 401 一类的配置问题。云端兜底默认关闭：在“设置 → AI 智能 → 识别策略与开发者选项 → 云端兜底”选择本地/外接推理失败后的处理方式——「永不」失败即失败（默认）；「询问」批量任务开始前一次性确认是否允许已启用的云端端点（按量计费）接手，确认后本批有效；「总是」自动兑底。兑底会把资产图片、文件名与语音转写发送到该云端端点。</p>
           <h3 id="ai-remote-presets">配置云端供应商</h3>
-          <p>在“设置 → AI 智能 → 远程端点 → 添加端点”中，可从供应商预设选择 DeepSeek、智谱 BigModel、小米 MiMo、Kimi / Moonshot、火山方舟、腾讯混元、阿里云百炼、硅基流动、MiniMax、百度千帆、OpenAI、Google Gemini 和 Anthropic。预设会填入官方 Base URL、请求协议、认证头、模型列表与对话路径，并给出建议模型；切换预设不会删除已保存的 API Key。手工修改 URL 或路径后，可点“恢复供应商预设 URL 与路径”恢复当前供应商的官方配置。</p>
-          <p>AI 打标签和 AI 描述可以分别选择本地或云端：在“设置 → AI 智能 → 素材识别模型”，或“帮助与支持 → 模型与用量 → 模型管理 → 素材识别模型”切换。使用云端时，先允许远程模型 API，添加并启用支持对话和视觉的端点，填写 API Key，再为对应功能选择端点及支持图片输入的模型；模型 ID 留空时使用端点默认模型。云端请求会发送图片或视频抽帧、文件名以及可能的语音转写，可能产生费用；音频转写仍依赖本地语音模型。选择云端后识别失败会报告错误，不会自动改用本地标签；分析结果保存在资产库中，不修改原始文件。</p>
+          <p>在“设置 → AI 智能 → 进阶与更多设置 → 连接云端大模型 → 远程端点”中，可从供应商预设选择 DeepSeek、智谱 BigModel、小米 MiMo、Kimi / Moonshot、火山方舟、腾讯混元、阿里云百炼、硅基流动、MiniMax、百度千帆、OpenAI、Google Gemini 和 Anthropic。预设会填入官方 Base URL、请求协议、认证头、模型列表与对话路径，并给出建议模型；切换预设不会删除已保存的 API Key。手工修改 URL 或路径后，可点“恢复供应商预设 URL 与路径”恢复当前供应商的官方配置。</p>
+          <p>AI 打标签和 AI 描述可以分别选择本地或云端：在“设置 → AI 智能 → 识别策略与开发者选项 → 素材识别模型”，或“帮助与支持 → 模型与用量 → 模型管理 → 素材识别模型”切换。使用云端时，先允许远程模型 API，添加并启用支持对话和视觉的端点，填写 API Key，再为对应功能选择端点及支持图片输入的模型；模型 ID 留空时使用端点默认模型。云端请求会发送图片或视频抽帧、文件名以及可能的语音转写，可能产生费用；音频转写仍依赖本地语音模型。选择云端后识别失败会报告错误，不会自动改用本地标签；分析结果保存在资产库中，不修改原始文件。</p>
           <h3 id="ai-models-usage">模型管理与用量统计</h3>
           <p>点击右下角帮助按钮，在「帮助与支持」菜单选择「模型与用量」，会打开独立面板。面板默认以 110% 界面比例显示，价格、明细和表格文字更易读；在面板内按 <code>⌘ +</code> / <code>⌘ -</code>（Windows 为 <code>Ctrl +</code> / <code>Ctrl -</code>）可缩放整个面板，按 <code>⌘ 0</code> / <code>Ctrl 0</code> 恢复默认比例。输入框内不会触发缩放。面板左侧可切换「模型管理」和「用量统计」：模型管理集中修改本地优先、远程优先或手动路由、是否允许远程 API，并管理远程供应商、模型列表、默认模型、启用状态、本地模型下载和运行时；用量统计可切换近 7、30 或 90 天，并按功能场景、供应商、模型和请求状态筛选。概览会显示请求数、输入/输出与缓存读取 Token、缓存命中率、成功率、P95 延迟、吞吐估算、上一周期对比和按日趋势，同时提供功能归因、供应商集中度、模型明细、失败类型、重试与回退诊断，以及包含时间、用途、模型、状态、Token、成本、延迟和吞吐的请求日志。</p>
           <p>成本与预算支持两类计费方式：按 Token 计价的输入、输出、缓存单价，以及图片或生成接口常见的按成功请求计次价格；每条规则可标记为官方价格、中转价格或自定义价格。面板可在美元与人民币之间切换，成本汇总、图表、模型明细、请求日志、预算和计费表单会同步换币；人民币按面板明示的参考汇率换算，底层价格和成本仍以美元保存。月度预算按当前自然月跟踪，并给出按已定价请求计算的日均和月末线性预估，只用于本机趋势与提醒，不代表供应商账单，也不会读取或占用供应商套餐余额。没有配置规则、缺少计价所需 Token，或按次规则对应失败请求时会明确排除在成本合计之外。成功率排除用户主动取消的请求，P95 只使用成功且记录了延迟的请求；非流式接口无法确认首字时间时不会推算。用量和价格配置保存在本机，只记录请求元数据，不保存提示词、素材内容、模型回答或 API Key。</p>
@@ -357,14 +431,19 @@
           <p>用量记录保存在本机用户数据目录，不依赖当前打开的资产库，因此切换资产库不会清空统计。单条记录只包含时间、供应商、模型、能力类型、成功状态、延迟和 Token 数，不保存提示词、模型回复、素材内容或 API Key。远程供应商返回标准 <code>usage</code> 时，面板将该数据标为「供应商回传」；Anthropic 的缓存创建与读取 Token 会并入输入总量，并单列其中的缓存读取量；OpenAI、Gemini 等已包含缓存内容的输入不会再重复累加。本地推理未返回 usage 时，文本 Token 会标为「本地估算」，只适合观察趋势，不能当作计费或配额依据；未返回 Token 的请求仍计入请求数、成功率和延迟。面板不会推断套餐余额或显示未采集到的费用。记录最多保留最近 10,000 条，可在面板中清空。模型下载可能产生本地模型文件；用量记录只写入 OrcaBox 用户数据，不修改素材原文件。macOS 与 Windows 使用相同的模型配置、统计口径和安全存储逻辑。</p>
           <p>“Coding Plan / Anthropic 兼容”分组提供智谱、DeepSeek、Kimi、小米 Token Plan、火山 Coding Plan / Agent Plan、MiniMax 与 Anthropic 的 Messages 兼容入口及 <code>/v1/messages</code> 路径。普通 API 通常使用 <code>/chat/completions</code>，两类接口不能只替换域名混用。旧端点会根据 Base URL 自动识别供应商。普通 DeepSeek API 默认填入支持图片输入的 <code>deepseek-flash</code>，因此可加入“默认对话/视觉端点”；<code>deepseek-v4-pro</code> 仍是文本模型。旧版 <code>deepseek-chat</code> / <code>deepseek-reasoner</code> 已不再是官方当前模型名，建议迁移；DeepSeek Anthropic 兼容 Coding Plan 入口继续按文本端点处理。模型列表中，已知支持图片理解的型号会在名称右侧显示“视觉”标签；未识别的型号不会仅凭端点能力被标记。模型的可用性、上下文、图片输入与计费仍取决于账户权限和所选模型。macOS 与 Windows 使用相同的预设、鉴权与迁移逻辑。</p>
           <h3 id="ai-review">标签与结果审查</h3>
-          <p>选中图片、GIF、视频或音频素材，打开“AI 标签”审查界面，点击“分析所选素材”；也可分析全部未处理素材。批量分析会为图片/GIF提取视觉标签和语义向量，为视频分析代表帧，为音频执行转写并生成音频标签。分析不要求先播放媒体，播放也不会暂停分析。macOS 与 Windows 使用相同的批处理队列，已有语义索引会复用；首次启动模型或补建索引仍需要时间，实际速度取决于设备和模型。分析结果可在审查界面核对后写入标签，再用于分类和检索；不要把自动生成的标签当作人工确认的事实。分析不修改原始媒体文件或手写注释。选中素材后也可以直接点击右侧详情栏标题旁的<strong>「AI 标签」按钮</strong>一键打标；多选时执行批量识别，任务在后台运行，切换选中或浏览其他素材不会中断，网格卡片上会显示识别进度徽标。在“设置 → AI 智能”可调整本地标签阈值，本地默认 95%。云端 API 标签不使用置信度阈值，识别出有效标签后直接写入；视频素材按原始文件名参与视觉识别，品牌与产品名的识别更准确。</p>
+          <p>选中图片、GIF、视频或音频素材，打开“AI 标签”审查界面，点击“分析所选素材”；也可分析全部未处理素材。批量分析会为图片/GIF提取视觉标签和语义向量，为视频分析代表帧，为音频执行转写并生成音频标签。分析不要求先播放媒体，播放也不会暂停分析。macOS 与 Windows 使用相同的批处理队列，已有语义索引会复用；首次启动模型或补建索引仍需要时间，实际速度取决于设备和模型。分析结果可在审查界面核对后写入标签，再用于分类和检索；不要把自动生成的标签当作人工确认的事实。分析不修改原始媒体文件或手写注释。选中素材后也可以直接点击右侧详情栏标题旁的<strong>「AI 标签」按钮</strong>一键打标；多选时执行批量识别，任务在后台运行，切换选中或浏览其他素材不会中断，网格卡片上会显示识别进度徽标。在“设置 → AI 智能 → 识别策略与开发者选项 → AI 标签”可调整本地标签阈值，本地默认 95%。云端 API 标签不使用置信度阈值，识别出有效标签后直接写入；视频素材按原始文件名参与视觉识别，品牌与产品名的识别更准确。</p>
           <img class="doc-shot" src="assets/ai-tag-review.webp" alt="OrcaBox AI 标签审查界面" width="1200" height="838" loading="lazy">
           <h3 id="ai-description">生成图片描述</h3>
           <p>选中图片后，可在右侧详情的“AI 描述”点击“生成”。HEIC/HEIF 画面在 macOS 或 Windows 上通过系统图片解码后送入模型；Windows 可能需要安装 HEIF 图像扩展。若系统无法读取损坏或不受支持的文件，界面会显示原因，可将原图另存为 JPG/PNG 后重试。生成的描述独立保存，不修改原图或手写注释。</p>
           <h3 id="ai-search">AI 智能搜索</h3>
-          <p>在搜索字段菜单中选择“AI 智能”可检索 AI 描述、AI 标签、图片视觉语义以及视频画面和音频转写索引；口语化近义词会自动扩展，例如“女孩子”也会尝试匹配“女孩、女生”等表达。结果卡片会标明“AI 描述”“AI 标签”“语义”“视频画面”或“音频转写”等匹配来源。菜单会显示视觉、描述、标签、视频画面和音频转写索引覆盖量；索引未完成时，结果只覆盖已经完成分析的素材，不代表未出现的素材一定不相关。macOS 与 Windows 使用相同的搜索范围与索引状态提示。</p>
+          <p>在搜索字段菜单中选择“AI 智能”可检索 AI 描述、AI 标签、图片视觉语义以及视频画面和音频转写索引；口语化近义词会自动扩展，例如“女孩子”也会尝试匹配“女孩、女生”等表达。结果卡片会标明“AI 描述”“AI 标签”“语义”“视频画面”或“音频转写”等匹配来源。菜单会显示视觉、描述、标签、视频画面和音频转写索引覆盖量；索引未完成时，结果只覆盖已经完成分析的素材，不代表未出现的素材一定不相关。macOS 与 Windows 使用相同的搜索范围与索引状态提示。切入 AI 智能搜索时，搜索框会高亮、占位文字切换为内容描述提示，并播放一段唤醒音效、素材区出现一次扩散光波；切回普通搜索字段时有轻柔提示音。不需要声音时，可在“设置 → AI 智能 → AI 智能搜索音效”关闭；光效与音效只作用于界面，不修改素材。</p>
+          <p>搜索框也支持直接输入筛选语法与布尔组合，例如 <code>tag:旅行 format:jpg</code>、<code>ocr:限时优惠</code>、<code>has:ocr</code>、<code>color:蓝 rating:&gt;=4</code>、<code>size:100kb..5mb</code>、<code>added:30d</code>，以及 <code>(poster OR illustration) NOT draft</code> 这样的组合——<code>OR</code>（也可写作“或”或 <code>|</code>）、<code>NOT</code>、行首 <code>-</code> 排除和括号分组按“NOT 优先于空格并列、并列优先于 OR”的顺序生效。可组合名称、文件夹、备注、OCR、标签、格式、类型、颜色、形状、评分、尺寸、文件大小、时长和日期条件；普通文字继续作为关键词搜索，AI 智能模式下剩余关键词也用于语义召回。点击搜索框右侧的 <code>?</code> 查看并填入示例；输入 <code>tag:</code> 或 <code>format:</code> 可从当前素材库标签或支持的格式中选择补全。筛选只影响搜索结果，不修改素材或源文件。</p>
+          <h3 id="ai-image-search">以图搜图</h3>
+          <p>在顶部搜索框点击图片按钮，可以选择一张本地图片、拖入图片，或直接使用剪贴板里的画面来查找视觉相似的素材；也可以把图片文件直接拖到搜索框上。拖动相似度档位可以放宽或收紧结果，最多返回 200 条。以图搜图依赖已安装的本地语义模型（Chinese-CLIP），未安装模型时不会返回结果；识别只在本地完成，图片不会上传，也不修改任何素材或原图。</p>
+          <p>静态图片图中文字可在“设置 → AI 智能 → 识别策略与开发者选项 → 图片文字索引”手动开始或继续索引。macOS 使用 Vision；Windows 使用系统 OCR 和当前已安装的识别语言。首次运行会扫描当前素材库的图片与 GIF，后续按文件修改时间增量更新；搜索范围会遵循素材库的隐藏/锁定目录和目录类型过滤。OCR 结果写入素材库索引并进入默认文本搜索，不会修改图片、GIF 或旁注文件。Windows 若缺少中文 OCR 语言组件，识别结果可能只包含已安装语言；不支持的图片格式会保留为待处理项。</p>
+          <p>需要让本机脚本或 AI 客户端查询当前素材库时，可在“设置 → AI 智能 → 识别策略与开发者选项 → 本地搜索 API”手动启动 API，再复制 Bearer 令牌或 MCP 配置。服务只监听本机 <code>127.0.0.1</code>，默认关闭；令牌保存在本机应用数据中。若默认端口被占用而服务改用其他端口，需重新复制 MCP 配置。MCP 提供文本/语义搜索、相似素材、素材详情、标签和目录列表，并沿用当前素材库的目录可见性。API/MCP 为只读查询，不会改动源文件。</p>
           <h3 id="ai-reverse-prompt">反推图片提示词</h3>
-          <p>在图片或 GIF 上右键选择“反推提示词”，并在“设置 → AI 智能”启用支持视觉输入的对话端点。系统会要求模型逐项检查主体、外观、动作、场景层次、构图、镜头、光线、风格、文字和约束，并在结果偏短或细节不足时自动尝试第二轮修复。反推面板会显示准备图像、读取画面证据、质量校验、补充细节、整理和保存等等待阶段，以及阶段估算进度、已用时间和当前动作；模型内部不提供逐 token 进度，因此百分比表示界面等待阶段。若推理模型把输出预算全部用于 reasoning 而没有生成正文，OrcaBox 会自动扩额重试一次并继续解析正文。结果保存到该素材的资产库记录，不修改原图，也不会自动写入手写注释。右侧“属性 → AI识别”可切换中文、英文、反向词和 JSON，点击复制按钮可复制当前视图；双击内容可编辑并保存。质量分是基于字段覆盖、细节密度、具体性、双语平衡和提示词可用性的自动文本指标，不等同于已验证与原图事实完全一致。反推过程会把所选图片发送到当前配置的视觉端点，请先确认该服务的数据处理和隐私政策。macOS 与 Windows 的入口和保存行为一致。</p>
+          <p>在图片或 GIF 上右键选择“反推提示词”，并在“设置 → AI 智能 → 连接云端大模型”启用远程模型 API 并添加支持视觉输入的对话端点。系统会要求模型逐项检查主体、外观、动作、场景层次、构图、镜头、光线、风格、文字和约束，并在结果偏短或细节不足时自动尝试第二轮修复。反推面板会显示准备图像、读取画面证据、质量校验、补充细节、整理和保存等等待阶段，以及阶段估算进度、已用时间和当前动作；模型内部不提供逐 token 进度，因此百分比表示界面等待阶段。若推理模型把输出预算全部用于 reasoning 而没有生成正文，OrcaBox 会自动扩额重试一次并继续解析正文。结果保存到该素材的资产库记录，不修改原图，也不会自动写入手写注释。右侧“属性 → AI识别”可切换中文、英文、反向词和 JSON，点击复制按钮可复制当前视图；双击内容可编辑并保存。质量分是基于字段覆盖、细节密度、具体性、双语平衡和提示词可用性的自动文本指标，不等同于已验证与原图事实完全一致。反推过程会把所选图片发送到当前配置的视觉端点，请先确认该服务的数据处理和隐私政策。macOS 与 Windows 的入口和保存行为一致。</p>
           <h3 id="ai-color">颜色分析与远端能力</h3>
           <p>颜色提取和相似颜色检索可帮助寻找视觉参考。</p>
         </section>
@@ -382,11 +461,11 @@
           <p>通过插件中心安装并启用外部插件<strong>「拼图图」</strong>，或选中图片后从右键菜单、工具栏打开独立窗口。当前选中的图片会自动带入左侧队列，也可以继续拖入本地图片；拖动缩略图调整顺序，移除或替换图片不会删除原文件。</p>
           <p>在面板中选择网格拼图、横向长图或纵向长图，调整画布比例、背景色、边距、间距和圆角。双击图片进入变换编辑，拖动图片调整位置，使用控制点缩放；点击「完成」保留变换，按 Esc 取消。导出支持 PNG、JPG、WebP，以及 768、1080、1536、2160 像素档位和有损质量设置。</p>
           <p>导出目标可以选择 OrcaBox 来源目录、插件专用的「闪存资源」目录或外部文件夹。保存到来源目录或闪存资源会复制生成的新图片并自动入库，不覆盖已有原图；选择外部文件夹时由系统保存对话框决定路径。拼接和导出均在本机完成，插件通过插件中心独立安装和更新，不随 OrcaBox 安装器附带；macOS 与 Windows 的入口和导出格式一致。</p>
-          <img class="doc-shot" src="assets/docs-plugin-center.png" alt="OrcaBox 插件中心显示已启用插件及其入口" width="2424" height="1642" loading="lazy">
+          <img class="doc-shot" src="assets/product-1.4.5-plugin-center.webp" alt="OrcaBox 插件中心显示已启用插件及其入口" width="1800" height="1164" loading="lazy">
           <div class="caption">插件中心：查看启用状态、插件能力及可用入口。</div>
           <h3 id="plugins-music-recognition">听歌识曲</h3>
           <p>选中视频或音频后，从工具栏、素材右键菜单或 <code>Cmd/Ctrl+Shift+U</code> 打开<strong>听歌识曲</strong>。视频会从不同时间点提取最多 12 个短片段并合并时间线；音频会生成本地音乐画像。识别结果会保存到资产库，重新打开同一素材时直接显示历史结果，不会修改或覆盖原始媒体。</p>
-          <p>默认识别先查询本机参考曲库，再使用不需要账号或个人 Token 的开源方案：已安装的 ShazamIO 负责连接其公开曲库，本机 Chromaprint 负责生成离线指纹。成功识别过的片段会自动写入本地参考曲库，后续相同或相近片段可以优先离线命中。打开「设置 → AI → 听歌识曲引擎」可查看本地曲库、ShazamIO 和 Chromaprint 的运行时状态；ShazamIO 需要本机 Python 运行时。识别失败时会保留失败诊断，不会自动切换到商业 API 或要求用户购买额度。</p>
+          <p>默认识别先查询本机参考曲库，再使用不需要账号或个人 Token 的开源方案：已安装的 ShazamIO 负责连接其公开曲库，本机 Chromaprint 负责生成离线指纹。成功识别过的片段会自动写入本地参考曲库，后续相同或相近片段可以优先离线命中。打开「设置 → AI 智能 → 识别策略与开发者选项 → 听歌识曲」可查看本地曲库、ShazamIO 和 Chromaprint 的运行时状态；ShazamIO 需要本机 Python 运行时。识别失败时会保留失败诊断，不会自动切换到商业 API 或要求用户购买额度。</p>
           <ul>
             <li>Chromaprint 指纹生成完全在本机完成；OrcaBox 会把成功识别过的片段及其曲名保存到当前资产库的本地参考曲库中，后续匹配不上传音频。</li>
             <li>ShazamIO 使用非官方客户端连接公开曲库，不需要应用 Key；公开服务仍可能临时不可达或限流，OrcaBox 不把它宣传成无条件可用的全球离线数据库。</li>
@@ -414,7 +493,7 @@
           <h3 id="plugins-video-qc">视频质检</h3>
           <p>通过插件中心安装的外部插件<strong>「视频质检」</strong>为单个或多个视频做交付前体检，报告黑帧、冻结帧、静音、削波、响度偏差、隔行扫描与文件损坏等问题。在素材库多选视频后右键选择<strong>「视频质检」</strong>，选中视频会进入左侧队列；也可以从工具栏打开面板，点击「从资产库添加」勾选库内视频，或「添加本地文件」选择磁盘上的视频。移除队列中的视频不会删除原文件，质检<strong>只读分析</strong>，不会修改、转码或重命名任何媒体文件。</p>
           <p>质检管线分两层：<strong>信号级检测</strong>在本地用 ffmpeg 单遍解码完成，检查黑帧、冻结帧、静音区间、音频削波、响度（EBU R128 LUFS 与真峰）、隔行扫描与全量解码完整性（坏帧/截断/码流损坏），全程离线、无需联网；<strong>AI 视觉识别</strong>默认开启，引擎会在黑帧结束点、冻结中点与均匀抽样时刻抽取最多 12 帧，交给本地视觉模型判别坏帧/花屏、绿屏蓝屏、色偏、过曝欠曝、色带与模糊等问题，命中的问题帧会在报告中附抽帧缩略图。AI 引擎未配置或不可用时自动跳过并在报告中注明，不影响信号级检测。检测项与阈值（黑帧/冻结/静音时长、静音阈值、响度目标 LUFS、抽帧数量）可在面板顶部设置行调整，设置会记住。</p>
-          <p>点击底部「开始质检」后队列串行处理，每个视频依次经过元数据读取、信号扫描与 AI 识别三个阶段，报告区实时显示进度。完成后给出<strong>通过 / 警告 / 不通过</strong>结论徽标：出现解码错误或单段异常超过 5 秒判「不通过」，检测未完整执行或 AI 视觉识别不可用判「警告」，一般性异常也判「警告」，全部检测完成且正常才判「通过」。报告包含 12 项指标卡（分辨率、时长、编码、帧率、码率、响度、真峰、声道、采样率、容器、大小、音频编码）、按时间排序的问题列表与一条异常时间轴（色块标注各类问题区间，悬停查看详情）。AI 视觉识别需要先在「设置 → AI」中配置本地模型；信号级检测无任何额外依赖。</p>
+          <p>点击底部「开始质检」后队列串行处理，每个视频依次经过元数据读取、信号扫描与 AI 识别三个阶段，报告区实时显示进度。完成后给出<strong>通过 / 警告 / 不通过</strong>结论徽标：出现解码错误或单段异常超过 5 秒判「不通过」，检测未完整执行或 AI 视觉识别不可用判「警告」，一般性异常也判「警告」，全部检测完成且正常才判「通过」。报告包含 12 项指标卡（分辨率、时长、编码、帧率、码率、响度、真峰、声道、采样率、容器、大小、音频编码）、按时间排序的问题列表与一条异常时间轴（色块标注各类问题区间，悬停查看详情）。AI 视觉识别需要先在「设置 → AI 智能 → 模型管理与本机引擎」中配置本地模型；信号级检测无任何额外依赖。</p>
           <p>报告右上角的<strong>「导入达芬奇标记」</strong>按钮可以把这份质检报告直接写进 DaVinci Resolve 当前时间线：每个问题点变成一个时间线标记，<strong>不同问题类型使用不同颜色</strong>（黑帧=蓝、冻结帧=青、静音=黄、音频类问题（削波/响度/无音轨）=柠檬黄、解码错误/文件损坏=红、隔行扫描=天蓝、AI 视觉识别=紫），标记标题带问题名称与时间区间，问题详情写入标记备注。需要先在达芬奇中打开项目与时间线；未运行达芬奇时会提示错误，不会改动任何工程内容。标记只写入时间线注释层，不修改媒体文件。</p>
           <h3 id="plugins-pinterest">Pinterest 以图搜图</h3>
           <p>内置插件<strong>「Pinterest 以图搜图」</strong>用资产库里的图片去 Pinterest 找视觉相似的图片。在资产库中选中一张图片，点工具栏的「Pinterest 识图」，或在该图片上右键选择「Pinterest 以图搜图」，会打开一个独立面板并<strong>立刻用这张图开始识图</strong>，不需要再手动上传。面板已经开着时，再选中另一张图片点击入口，会用新图片重新搜索。</p>
@@ -620,6 +699,27 @@
     window.addEventListener('scroll', updateActive, { passive: true })
     window.addEventListener('hashchange', () => requestAnimationFrame(updateActive))
     updateActive()
+    const themeToggle = document.getElementById('themeToggle')
+    const themeColorMeta = document.querySelector('meta[data-theme-color]')
+    function persistThemePreference(theme) {
+      try { localStorage.setItem('orcabox-theme', theme); return true } catch { return false }
+    }
+    function applyTheme(theme, persist = true) {
+      const next = theme === 'light' ? 'light' : 'dark'
+      document.documentElement.dataset.theme = next
+      if (themeColorMeta) themeColorMeta.content = next === 'light' ? '#F7F6FB' : '#0C0B14'
+      if (persist) persistThemePreference(next)
+      if (themeToggle) {
+        const label = next === 'light' ? '切换到深色模式' : '切换到浅色模式'
+        themeToggle.setAttribute('aria-label', label)
+        themeToggle.setAttribute('aria-pressed', String(next === 'light'))
+        themeToggle.title = label
+      }
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true))
+      applyTheme(document.documentElement.dataset.theme || 'dark', false)
+    }
     fetch('releases.json', { cache: 'no-store' })
       .then(response => { if (!response.ok) throw new Error('unavailable'); return response.json() })
       .then(data => { if (data.current) document.getElementById('version-label').textContent = '当前公开版 v' + data.current })

@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="OrcaBox — 面向创意团队的专业本地素材管理器 40+ 格式预览 Lottie 工作流 AI 分析">
-<meta name="theme-color" content="#05070e">
+<meta name="theme-color" content="#0C0B14" data-theme-color>
+<meta name="color-scheme" content="dark light">
 <title>OrcaBox — 专业本地素材管理器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>
+(function(){
+  var root=document.documentElement,saved;
+  try{saved=localStorage.getItem('orcabox-theme')}catch(e){saved=null}
+  if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+  var meta=document.querySelector('meta[data-theme-color]');
+  if(meta)meta.content=root.dataset.theme==='light'?'#F7F6FB':'#0C0B14';
+})();
+</script>
 <link rel="canonical" href="https://orcabox.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orcabox.app/">
@@ -81,24 +94,24 @@
   --s-6: 24px; --s-7: 28px; --s-8: 32px; --s-9: 36px; --s-10: 40px;
   --s-12: 48px; --s-14: 56px; --s-16: 64px; --s-18: 72px; --s-20: 80px;
   --s-24: 96px; --s-32: 128px;
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Hiragino Kaku Gothic ProN', 'Apple SD Gothic Neo', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   /* 叠加通道：--ov 用于表面/边框叠加，--sh 用于阴影。 */
   --ov: 255,255,255;
   --sh: 0,0,0;
 
-  /* 表面色阶系统：5级深度 */
-  --surface-0: #05070c;
-  --surface-1: #0a0d12;
-  --surface-2: #0f131c;
-  --surface-3: #161d2b;
-  --surface-4: #1e2636;
+  /* 表面色阶系统：深紫曜石基底（对齐 FileOS 温润深空感） */
+  --surface-0: #0C0B14;
+  --surface-1: #12111D;
+  --surface-2: #171625;
+  --surface-3: #1E1C2E;
+  --surface-4: #27253B;
 
   /* 色彩系统：主色 + 支持色 */
   --accent-rgb: 147,51,234;
   --accent: #a855f7;
-  --accent-dim: rgba(var(--accent-rgb),0.10);
-  --accent-grad: linear-gradient(120deg,#e9d5ff 0%,#c084fc 34%,#9333ea 72%,#7c3aed 100%);
+  --accent-dim: rgba(var(--accent-rgb),0.11);
+  --accent-grad: linear-gradient(120deg,#ede9fe 0%,#c4b5fd 32%,#a855f7 68%,#7c3aed 100%);
   --accent-strong-grad: linear-gradient(120deg,#a855f7 0%,#7e22ce 52%,#6d28d9 100%);
 
   /* 支持色：青绿用于次级动作和成功状态 */
@@ -109,7 +122,7 @@
   --ice: #d8b4fe;
   --violet: #a78bfa;
   --violet-rgb: 167,139,250;
-  --scrim: 5,7,14;
+  --scrim: 12,11,20;
 
   color-scheme: dark;
   /* 兼容旧变量 */
@@ -118,15 +131,18 @@
   --bg-subtle: var(--surface-2);
 
   /* 文字系统：提升对比度满足 WCAG AAA */
-  --text: #eef2fa;
-  --text-2: #c5cad6;
-  --text-3: #8891a6;
+  --text: #F4F3FA;
+  --text-2: #BEBBD0;
+  --text-3: #85819A;
   --text-muted: var(--text-3);
 
   --border: rgba(var(--ov),0.10);
   --border-subtle: rgba(var(--ov),0.06);
   --glass: linear-gradient(165deg, rgba(var(--ov),0.065), rgba(var(--ov),0.022) 42%, rgba(var(--ice-rgb),0.035) 100%);
-  --glass-strong: rgba(8,12,22,0.55);
+  --glass-strong: rgba(14,13,24,0.68);
+  --nav-bg: rgba(14,13,24,0.72);
+  --nav-bg-active: rgba(12,11,20,0.88);
+  --drop-bg: rgba(18,17,29,0.94);
 
   /* 圆角系统：统一 token */
   --radius-sm: 10px;
@@ -142,27 +158,74 @@
   --ease: cubic-bezier(0.16,1,0.3,1);
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --ov: 15,13,26;
+  --sh: 18,14,38;
+  --scrim: 247,246,251;
+
+  --surface-0: #F7F6FB;
+  --surface-1: #FFFFFF;
+  --surface-2: #F0EEF7;
+  --surface-3: #E6E3F1;
+  --surface-4: #DAD5EB;
+
+  --accent-rgb: 124,58,237;
+  --accent: #7c3aed;
+  --accent-dim: rgba(var(--accent-rgb),0.085);
+  --accent-grad: linear-gradient(120deg,#5b21b6 0%,#7c3aed 48%,#9333ea 100%);
+  --accent-strong-grad: linear-gradient(120deg,#7c3aed 0%,#6d28d9 55%,#5b21b6 100%);
+
+  --teal: #059669;
+  --teal-rgb: 5,150,105;
+  --ice-rgb: 109,40,217;
+  --ice: #6d28d9;
+  --violet: #7c3aed;
+  --violet-rgb: 124,58,237;
+
+  --text: #12101F;
+  --text-2: #4B4760;
+  --text-3: #6E6A85;
+  --text-muted: var(--text-3);
+
+  --border: rgba(18,16,31,0.095);
+  --border-subtle: rgba(18,16,31,0.055);
+  --glass: linear-gradient(165deg, rgba(255,255,255,0.86), rgba(255,255,255,0.68) 48%, rgba(124,58,237,0.03) 100%);
+  --glass-strong: rgba(255,255,255,0.82);
+  --nav-bg: rgba(255,255,255,0.78);
+  --nav-bg-active: rgba(255,255,255,0.92);
+  --drop-bg: rgba(255,255,255,0.96);
+
+  --shadow-sm: 0 1px 2px rgba(var(--sh),0.05);
+  --shadow-md: 0 8px 24px rgba(var(--sh),0.08);
+  --shadow-lg: 0 16px 44px rgba(var(--sh),0.10);
+  --shadow-xl: 0 28px 80px rgba(var(--sh),0.14);
+}
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;background:var(--surface-0);scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:var(--font);font-size:0.9375rem;line-height:1.6;color:var(--text);background:var(--surface-0)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;background:var(--surface-0);scroll-behavior:smooth;overflow-x:hidden;transition:background-color 0.25s var(--ease),color 0.25s var(--ease)}
+body{font-family:var(--font);font-size:0.9375rem;line-height:1.65;letter-spacing:-0.005em;color:var(--text);background:var(--surface-0);font-feature-settings:"cv01","ss01"}
 /* film grain over everything */
-body::after{content:'';position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:0.032;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:'';position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:0.026;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-theme="light"] body::after{opacity:0.012}
 ::selection{background:rgba(var(--accent-rgb),0.85);color:#fff}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 
-.h1{font-size:clamp(3.25rem,9vw,7.5rem);font-weight:700;letter-spacing:-0.05em;line-height:0.96;text-wrap:balance;word-break:auto-phrase}
-.h2{font-size:clamp(1.8rem,3.5vw,2.75rem);font-weight:700;letter-spacing:-0.03em;line-height:1.12;text-wrap:balance;word-break:auto-phrase}
-.h3{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:600;letter-spacing:-0.025em;line-height:1.2;text-wrap:balance;word-break:auto-phrase}
-.body-l{font-size:1.0625rem;line-height:1.7;color:var(--text-2);font-weight:400;text-wrap:pretty;word-break:auto-phrase}
-.body{font-size:0.9375rem;line-height:1.65;color:var(--text-2);font-weight:400;text-wrap:pretty;word-break:auto-phrase}
+.h1{font-size:clamp(2.85rem,7.2vw,5.75rem);font-weight:700;letter-spacing:-0.045em;line-height:1.02;text-wrap:balance;word-break:auto-phrase}
+.h2{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:700;letter-spacing:-0.035em;line-height:1.14;text-wrap:balance;word-break:auto-phrase}
+.h3{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.22;text-wrap:balance;word-break:auto-phrase}
+.body-l{font-size:1.0625rem;line-height:1.72;color:var(--text-2);font-weight:400;text-wrap:pretty;word-break:auto-phrase}
+.body{font-size:0.9375rem;line-height:1.68;color:var(--text-2);font-weight:400;text-wrap:pretty;word-break:auto-phrase}
 .caption{font-size:0.8125rem;color:var(--text-3)}
-.label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;color:var(--ice)}
-.mono{font-family:var(--font-mono);font-size:0.8125rem}
+.label{display:inline-flex;align-items:center;gap:7px;font-size:0.75rem;font-weight:600;letter-spacing:0.04em;color:var(--ice)}
+.label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.mono{font-family:var(--font-mono);font-size:0.8125rem;font-variant-numeric:tabular-nums}
+.stat-val,.price-num,.update-index,.hero-version{font-variant-numeric:tabular-nums}
 
-.container{max-width:1280px;margin:0 auto;padding:0 var(--s-8)}
-@media(min-width:1800px){.container{max-width:1440px}.hero-shot-wrap{max-width:1600px;width:88vw}}
-.section{padding:var(--s-32) 0;position:relative;overflow:clip}
+.container{max-width:1240px;margin:0 auto;padding:0 var(--s-8)}
+@media(min-width:1800px){.container{max-width:1380px}.hero-shot-wrap{max-width:1520px;width:86vw}}
+.section{padding:clamp(88px,9.5vw,136px) 0;position:relative;overflow:clip}
 .section[id]{scroll-margin-top:96px}
 .section-subtle{background:radial-gradient(90% 70% at 50% 0%,rgba(var(--accent-rgb),0.055),transparent 72%)}
 #showcase{margin-top:-34px;padding-top:calc(var(--s-32) + 34px);overflow:visible;isolation:isolate;background:radial-gradient(78% 240px at 50% 0%,rgba(119,54,255,0.18),rgba(92,35,221,0.08) 38%,transparent 78%),radial-gradient(90% 70% at 50% 0%,rgba(var(--accent-rgb),0.055),transparent 72%)}
@@ -813,6 +876,102 @@ body.donation-open{overflow:hidden}
 .lightbox-close svg{width:18px;height:18px}
 .lightbox-close:hover{border-color:rgba(var(--violet-rgb),0.5);background:rgba(var(--violet-rgb),0.14)}
 .lightbox-close:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+
+/* ============ FILEOS-GRADE TYPOGRAPHY, SPACING & DUAL-THEME POLISH ============ */
+.nav-inner{background:var(--nav-bg);border-color:var(--border);border-radius:var(--radius-pill);padding:0 10px 0 var(--s-5)}
+.nav.active .nav-inner{background:var(--nav-bg-active)}
+.lang-drop{background:var(--drop-bg)}
+.nav-mobile{background:var(--nav-bg-active)}
+.theme-toggle{width:36px;height:36px;padding:0;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(var(--ov),0.03);color:var(--text-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:color 0.2s,border-color 0.2s,background-color 0.2s,transform 0.2s var(--ease)}
+.theme-toggle:hover{color:var(--text);border-color:rgba(var(--ov),0.22);background:rgba(var(--ov),0.06);transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-toggle svg{width:16px;height:16px}
+.theme-toggle .icon-sun{display:block}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media(max-width:640px){.theme-toggle{width:38px;height:38px}.nav-inner{border-radius:var(--radius-md);padding:0 8px 0 var(--s-3)}}
+
+/* 留白与眉标精修：去 AI 发光点，改善中英文呼吸感 */
+.hero-text{max-width:1040px;margin-bottom:var(--s-10)}
+.hero-eyebrow{color:var(--ice);border-color:rgba(var(--ice-rgb),0.26);background:var(--accent-dim);font-weight:500}
+.hero-eyebrow::before{background:var(--accent);box-shadow:none}
+.hero-text .body-l{max-width:54ch;white-space:normal;text-wrap:balance;margin-bottom:var(--s-8)}
+.feature-intro .body-l{max-width:54ch;white-space:normal;text-wrap:balance}
+.showcase-header{margin-bottom:clamp(56px,6.5vw,88px)}
+.showcase-header .label{margin-bottom:var(--s-3)}
+.showcase-row{gap:clamp(40px,5.5vw,84px);margin-bottom:clamp(72px,8.5vw,124px)}
+.hero-scrim{background:linear-gradient(180deg,rgba(var(--scrim),0.40) 0%,rgba(var(--scrim),0.68) 24%,rgba(var(--scrim),0.94) 44%,var(--bg) 62%),radial-gradient(58% 36% at 50% 26%,rgba(var(--scrim),0.56),transparent 76%)}
+.search-demo-badge{color:var(--ice);border-color:rgba(var(--ice-rgb),0.24);background:var(--accent-dim)}
+.search-demo-badge::before{background:var(--accent);box-shadow:none}
+.stats-row{background:var(--glass-strong)}
+.download-block .label,.download-extension .label,.dev-main .label,.updates-intro .label,.showcase-info .label{display:inline-flex}
+
+/* 浅色主题全模块精细适配 */
+html[data-theme="light"] .nav-inner{box-shadow:0 8px 30px rgba(var(--sh),0.07),inset 0 1px 0 rgba(255,255,255,0.9)}
+html[data-theme="light"] .nav.active .nav-inner{box-shadow:0 12px 36px rgba(var(--sh),0.10),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .repo-link-github img,
+html[data-theme="light"] .download-mirror img,
+html[data-theme="light"] .dev-chip img,
+html[data-theme="light"] .social-icon img{filter:grayscale(1) brightness(0.18)}
+html[data-theme="light"] .hero-wall{opacity:0.38}
+html[data-theme="light"] .wall-tile{border-color:rgba(var(--ov),0.10);box-shadow:0 14px 36px rgba(var(--sh),0.10)}
+html[data-theme="light"] .floater{opacity:0.08}
+html[data-theme="light"] .hero-bottom-glow{background:radial-gradient(68% 140% at 50% 76%,rgba(124,58,237,0.16) 0%,rgba(124,58,237,0.07) 36%,transparent 76%)}
+html[data-theme="light"] #showcase{background:radial-gradient(78% 220px at 50% 0%,rgba(124,58,237,0.065),transparent 74%)}
+html[data-theme="light"] #showcase::before{opacity:0.32}
+html[data-theme="light"] .hero-shot{border-color:rgba(var(--ov),0.12);box-shadow:0 24px 72px rgba(var(--sh),0.16),0 2px 10px rgba(var(--sh),0.06)}
+html[data-theme="light"] .shot-wrap img,
+html[data-theme="light"] .shot-wrap video{border-color:rgba(var(--ov),0.10);box-shadow:0 18px 48px rgba(var(--sh),0.12)}
+html[data-theme="light"] .stats-row{background:rgba(255,255,255,0.84);box-shadow:0 14px 40px rgba(var(--sh),0.08),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .stat:hover{background:rgba(var(--accent-rgb),0.045)}
+html[data-theme="light"] .btn-secondary{background:rgba(255,255,255,0.82);border-color:rgba(var(--ov),0.13);box-shadow:0 1px 3px rgba(var(--sh),0.05)}
+html[data-theme="light"] .btn-secondary:hover{background:#fff;border-color:rgba(var(--accent-rgb),0.32)}
+
+/* 浅色下工作流 Bento 卡片：底层是暗色产品截图，标题遮罩保持深色高对比度 */
+html[data-theme="light"] .feature-panel{border-color:rgba(var(--ov),0.10);box-shadow:0 14px 36px rgba(var(--sh),0.10)}
+html[data-theme="light"] .feature-panel:hover{border-color:rgba(var(--accent-rgb),0.38);box-shadow:0 20px 48px rgba(var(--sh),0.15)}
+html[data-theme="light"] .feature-panel-copy::before{background:linear-gradient(180deg,rgba(12,11,20,0.88) 0%,rgba(12,11,20,0.72) 34%,rgba(12,11,20,0.48) 60%,rgba(12,11,20,0.22) 82%,rgba(12,11,20,0) 100%)}
+html[data-theme="light"] .feature-kicker{color:#d8b4fe}
+html[data-theme="light"] .feature-panel h3{color:#F4F3FA}
+html[data-theme="light"] .feature-panel p{color:#E4E1F2;background:rgba(12,11,20,0.52);border-color:rgba(255,255,255,0.16)}
+html[data-theme="light"] .feature-panel .tag{color:#E4E1F2;background:rgba(12,11,20,0.46);border-color:rgba(255,255,255,0.16)}
+
+/* 浅色下搜索演示舞台：桌面系统搜索面板的浅色质感 */
+html[data-theme="light"] .search-stage{background:#ECE9F6;border-color:rgba(var(--ov),0.09);box-shadow:0 18px 48px rgba(var(--sh),0.08)}
+html[data-theme="light"] .search-stage-bg{opacity:0.22}
+html[data-theme="light"] .search-stage::after{background:radial-gradient(80% 90% at 50% 50%,rgba(247,246,251,0.35),rgba(240,238,247,0.82) 84%)}
+html[data-theme="light"] .search-card{background:rgba(255,255,255,0.92);border-color:rgba(var(--ov),0.10);box-shadow:0 24px 64px rgba(var(--sh),0.14),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .search-card-head{color:var(--text-2)}
+html[data-theme="light"] .search-card-title{color:var(--text)}
+html[data-theme="light"] .search-card-head .ic-close{color:var(--text-3)}
+html[data-theme="light"] .search-field{background:#F7F6FB;border-color:rgba(var(--accent-rgb),0.40);box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.10),0 6px 20px rgba(var(--sh),0.06)}
+html[data-theme="light"] .search-field-ic{color:var(--text-3)}
+html[data-theme="light"] .search-text{color:var(--text)}
+html[data-theme="light"] .search-text .dim{color:var(--text-3)}
+html[data-theme="light"] .search-count{color:var(--text-3)}
+html[data-theme="light"] .search-row.hl{background:rgba(var(--accent-rgb),0.085);border-color:rgba(var(--accent-rgb),0.32)}
+html[data-theme="light"] .search-row.hl .rname{color:var(--text)}
+html[data-theme="light"] .rname{color:var(--text-2)}
+html[data-theme="light"] .rchip{color:var(--text-3);background:rgba(var(--ov),0.05);border-color:rgba(var(--ov),0.09)}
+
+/* 浅色下定价、步骤、下载、开发者与赞助弹层 */
+html[data-theme="light"] .price-card{background:rgba(255,255,255,0.86);border-color:rgba(var(--ov),0.09);box-shadow:0 12px 34px rgba(var(--sh),0.06),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .price-card-featured{background:linear-gradient(170deg,#FFFFFF 0%,rgba(124,58,237,0.045) 100%);border-color:rgba(var(--accent-rgb),0.36);box-shadow:0 18px 48px rgba(var(--accent-rgb),0.12),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .price-badge{color:#fff;background:var(--accent-strong-grad);border-color:rgba(255,255,255,0.35)}
+html[data-theme="light"] .price-check{background:rgba(var(--accent-rgb),0.08);border-color:rgba(var(--accent-rgb),0.18);color:var(--accent)}
+html[data-theme="light"] .download-notice{background:rgba(234,88,12,0.07);border-color:rgba(234,88,12,0.24)}
+html[data-theme="light"] .download-notice strong{color:#c2410c}
+html[data-theme="light"] .download-notice p{color:var(--text-2)}
+html[data-theme="light"] .coffee-support{color:var(--accent);background:rgba(255,255,255,0.92);border-color:rgba(var(--accent-rgb),0.26);box-shadow:0 10px 28px rgba(var(--sh),0.12),inset 0 1px 0 rgba(255,255,255,0.95)}
+html[data-theme="light"] .coffee-support[aria-expanded="true"]{color:#fff;background:var(--accent-strong-grad)}
+html[data-theme="light"] .donation-scrim{background:rgba(18,16,31,0.42)}
+html[data-theme="light"] .donation-panel{background:rgba(255,255,255,0.97);border-color:rgba(var(--ov),0.10);box-shadow:0 32px 96px rgba(var(--sh),0.18)}
+html[data-theme="light"] .donation-coffee{color:#b45309;background:rgba(245,158,11,0.10);border-color:rgba(245,158,11,0.28)}
+html[data-theme="light"] .lightbox-close{color:#F4F3FA;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22)}
+html[data-theme="light"] .lightbox-figure figcaption{color:#E4E1F2}
+.shot-wrap-portrait{max-width:440px;margin:0 auto}
+.showcase-row.expanded .shot-wrap-portrait{max-width:520px}
 </style>
 </head>
 <body>
@@ -849,6 +1008,10 @@ body.donation-open{overflow:hidden}
         <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.4" target="_blank" rel="noopener noreferrer" class="repo-link" aria-label="Open OrcaBox v1.4.4 release on CNB" title="CNB Release"><img src="assets/cnb.svg" alt=""></a>
         <a href="https://github.com/GarryGit888/OrcaBox-Release" target="_blank" rel="noopener noreferrer" class="repo-link repo-link-github" aria-label="Open OrcaBox backup downloads on GitHub" title="GitHub Backup Download"><img src="assets/github.svg" alt=""></a>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到浅色模式" title="切换到浅色模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <div class="lang-switch">
         <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language" aria-haspopup="menu" aria-expanded="false" aria-controls="langDrop">
           <span id="langLabel">中</span>
@@ -886,7 +1049,7 @@ body.donation-open{overflow:hidden}
     <div class="wall-row wall-row-a">
       <div class="wall-track">
         <div class="wall-set">
-          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.2.1-image-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:52% 26%"></div>
+          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.4.5-image-sm.webp" alt="" width="880" height="590" decoding="async" style="object-position:52% 45%"></div>
           <div class="wall-tile t-grad-1"></div>
           <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-image-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:58% 22%"></div>
           <div class="wall-tile wt-s t-palette"><i style="background:#d95763"></i><i style="background:#e8a33d"></i><i style="background:#3fae7a"></i><i style="background:#3f7ad9"></i><i style="background:#8a63d2"></i></div>
@@ -895,7 +1058,7 @@ body.donation-open{overflow:hidden}
           <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-audio-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
         </div>
         <div class="wall-set">
-          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.2.1-image-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:52% 26%"></div>
+          <div class="wall-tile wt-s"><img fetchpriority="low" data-src="assets/product-1.4.5-image-sm.webp" alt="" width="880" height="590" decoding="async" style="object-position:52% 45%"></div>
           <div class="wall-tile t-grad-1"></div>
           <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-image-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:58% 22%"></div>
           <div class="wall-tile wt-s t-palette"><i style="background:#d95763"></i><i style="background:#e8a33d"></i><i style="background:#3fae7a"></i><i style="background:#3f7ad9"></i><i style="background:#8a63d2"></i></div>
@@ -908,20 +1071,20 @@ body.donation-open{overflow:hidden}
     <div class="wall-row wall-row-b">
       <div class="wall-track">
         <div class="wall-set">
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.2.1-audio-sm.webp" alt="" width="880" height="564" decoding="async" style="object-position:60% 30%"></div>
+          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-audio-sm.webp" alt="" width="880" height="575" decoding="async" style="object-position:55% 35%"></div>
           <div class="wall-tile wt-s t-wave"><svg viewBox="0 0 120 60" fill="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#e9d5ff"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><g fill="url(#wg)"><rect x="2" y="24" width="3" height="12" rx="1.5"/><rect x="8" y="20" width="3" height="20" rx="1.5"/><rect x="14" y="15" width="3" height="30" rx="1.5"/><rect x="20" y="19" width="3" height="22" rx="1.5"/><rect x="26" y="11" width="3" height="38" rx="1.5"/><rect x="32" y="6" width="3" height="48" rx="1.5"/><rect x="38" y="15" width="3" height="30" rx="1.5"/><rect x="44" y="8" width="3" height="44" rx="1.5"/><rect x="50" y="18" width="3" height="24" rx="1.5"/><rect x="56" y="13" width="3" height="34" rx="1.5"/><rect x="62" y="22" width="3" height="16" rx="1.5"/><rect x="68" y="17" width="3" height="26" rx="1.5"/><rect x="74" y="25" width="3" height="10" rx="1.5"/><rect x="80" y="20" width="3" height="20" rx="1.5"/><rect x="86" y="23" width="3" height="14" rx="1.5"/><rect x="92" y="18" width="3" height="24" rx="1.5"/><rect x="98" y="24" width="3" height="12" rx="1.5"/><rect x="104" y="21" width="3" height="18" rx="1.5"/></g></svg></div>
           <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/product-1.2.1-3d-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 25%"></div>
           <div class="wall-tile wt-s t-grad-3"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.2.1-collections-sm.webp" alt="" width="880" height="412" decoding="async" style="object-position:50% 20%"></div>
+          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-folders-sm.webp" alt="" width="880" height="539" decoding="async" style="object-position:60% 55%"></div>
           <div class="wall-tile wt-s t-brand"><img fetchpriority="low" data-src="assets/orcabox-icon-192.png" alt="" width="192" height="192" decoding="async"></div>
           <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-video-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
         </div>
         <div class="wall-set">
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.2.1-audio-sm.webp" alt="" width="880" height="564" decoding="async" style="object-position:60% 30%"></div>
+          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-audio-sm.webp" alt="" width="880" height="575" decoding="async" style="object-position:55% 35%"></div>
           <div class="wall-tile wt-s t-wave"><svg viewBox="0 0 120 60" fill="none" aria-hidden="true"><g fill="url(#wg)"><rect x="2" y="24" width="3" height="12" rx="1.5"/><rect x="8" y="20" width="3" height="20" rx="1.5"/><rect x="14" y="15" width="3" height="30" rx="1.5"/><rect x="20" y="19" width="3" height="22" rx="1.5"/><rect x="26" y="11" width="3" height="38" rx="1.5"/><rect x="32" y="6" width="3" height="48" rx="1.5"/><rect x="38" y="15" width="3" height="30" rx="1.5"/><rect x="44" y="8" width="3" height="44" rx="1.5"/><rect x="50" y="18" width="3" height="24" rx="1.5"/><rect x="56" y="13" width="3" height="34" rx="1.5"/><rect x="62" y="22" width="3" height="16" rx="1.5"/><rect x="68" y="17" width="3" height="26" rx="1.5"/><rect x="74" y="25" width="3" height="10" rx="1.5"/><rect x="80" y="20" width="3" height="20" rx="1.5"/><rect x="86" y="23" width="3" height="14" rx="1.5"/><rect x="92" y="18" width="3" height="24" rx="1.5"/><rect x="98" y="24" width="3" height="12" rx="1.5"/><rect x="104" y="21" width="3" height="18" rx="1.5"/></g></svg></div>
           <div class="wall-tile wt-l"><img fetchpriority="low" data-src="assets/product-1.2.1-3d-sm.webp" alt="" width="880" height="587" decoding="async" style="object-position:50% 25%"></div>
           <div class="wall-tile wt-s t-grad-3"></div>
-          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.2.1-collections-sm.webp" alt="" width="880" height="412" decoding="async" style="object-position:50% 20%"></div>
+          <div class="wall-tile"><img fetchpriority="low" data-src="assets/product-1.4.5-folders-sm.webp" alt="" width="880" height="539" decoding="async" style="object-position:60% 55%"></div>
           <div class="wall-tile wt-s t-brand"><img fetchpriority="low" data-src="assets/orcabox-icon-192.png" alt="" width="192" height="192" decoding="async"></div>
           <div class="wall-tile"><img fetchpriority="low" data-src="assets/showcase-video-browser-sm.webp" alt="" width="880" height="565" decoding="async" style="object-position:50% 30%"></div>
         </div>
@@ -947,7 +1110,7 @@ body.donation-open{overflow:hidden}
     <p class="hero-version hero-entrance hero-entrance-cta" data-i18n="hero.version">v1.4.4 macOS 与 Windows 已发布</p>
   </div>
   <div class="hero-shot-wrap" id="heroShotWrap">
-    <img class="hero-shot" id="heroShot" src="assets/product-1.2.7-hero.webp" alt="OrcaBox 1.4.4 视频素材库预览" width="2560" height="1641" loading="eager" fetchpriority="high" decoding="async">
+    <img class="hero-shot" id="heroShot" src="assets/product-1.4.5-hero.webp" alt="OrcaBox 1.4.5 素材库主界面预览" width="2560" height="1711" loading="eager" fetchpriority="high" decoding="async">
   </div>
 </section>
 
@@ -971,7 +1134,7 @@ body.donation-open{overflow:hidden}
     </div>
     <div class="showcase-row" data-reveal>
       <div class="shot-wrap">
-        <img src="assets/product-1.2.1-image.webp" alt="OrcaBox 1.4.4 图片素材预览" width="1800" height="1200" loading="lazy" decoding="async">
+        <img src="assets/product-1.4.5-image.webp" alt="OrcaBox 1.4.5 高清大图沉浸预览与直方图信息面板" width="1800" height="1207" loading="lazy" decoding="async">
       </div>
       <div class="showcase-info">
         <span class="label" data-i18n="s1.label">图片预览</span>
@@ -982,7 +1145,7 @@ body.donation-open{overflow:hidden}
     </div>
     <div class="showcase-row showcase-row-reverse" data-reveal data-reveal-delay="1">
       <div class="shot-wrap">
-        <img src="assets/product-1.2.1-audio.webp" alt="OrcaBox 1.4.4 音效库音频预览" width="1800" height="1153" loading="lazy" decoding="async">
+        <img src="assets/product-1.4.5-audio.webp" alt="OrcaBox 1.4.5 音效库音频波形与详情预览" width="1800" height="1175" loading="lazy" decoding="async">
       </div>
       <div class="showcase-info">
         <span class="label" data-i18n="s2.label">音频预览</span>
@@ -1016,6 +1179,17 @@ body.donation-open{overflow:hidden}
         <div class="tag-row"><span class="tag">GLB</span><span class="tag">GLTF</span><span class="tag">OBJ</span><span class="tag">USDZ</span></div>
       </div>
     </div>
+    <div class="showcase-row" data-reveal>
+      <div class="shot-wrap shot-wrap-portrait">
+        <img src="assets/product-1.4.5-theme-switcher.webp" alt="OrcaBox 1.4.5 紧凑毛玻璃主题切换面板" width="1070" height="1420" loading="lazy" decoding="async">
+      </div>
+      <div class="showcase-info">
+        <span class="label" data-i18n="s5.label">界面外观</span>
+        <h3 class="h3" data-i18n="s5.title">紧凑毛玻璃 · 主题快捷切换</h3>
+        <p class="body" data-i18n="s5.desc">6 套深浅主题预设、9 种高亮配色、6 款文档卡片纸感底色，侧栏与顶栏材质自由搭配，所见即所得</p>
+        <div class="tag-row"><span class="tag">6 Presets</span><span class="tag">9 Accents</span><span class="tag">Glass</span><span class="tag">Progressive Blur</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1028,7 +1202,7 @@ body.donation-open{overflow:hidden}
     <div class="search-stage" data-reveal aria-hidden="true">
       <div class="search-stage-bg">
         <img src="assets/showcase-image-browser.webp" alt="" width="1600" height="1027" loading="lazy" decoding="async">
-        <img src="assets/product-1.2.1-audio.webp" alt="" width="1800" height="1153" loading="lazy" decoding="async">
+        <img src="assets/product-1.4.5-audio.webp" alt="" width="1800" height="1175" loading="lazy" decoding="async">
       </div>
       <div class="search-card">
         <div class="search-card-head">
@@ -1069,7 +1243,7 @@ body.donation-open{overflow:hidden}
           <h3 data-i18n="f1.title">插件扩展 工作流按需生长</h3>
           <p data-i18n="f1.desc">本地安装 统一管理 工具直接进入素材菜单</p>
         </div>
-        <div class="feature-media"><img src="assets/plugin-manager.webp" alt="OrcaBox 插件管理 台词工作台" width="2424" height="1642" loading="lazy" decoding="async"></div>
+        <div class="feature-media"><img src="assets/product-1.4.5-plugin-center.webp" alt="OrcaBox 1.4.5 插件中心管理界面" width="1800" height="1164" loading="lazy" decoding="async"></div>
       </article>
       <article class="feature-panel feature-panel-portrait" data-glow-card data-reveal data-reveal-delay="1">
         <div class="feature-panel-copy">
@@ -1085,7 +1259,7 @@ body.donation-open{overflow:hidden}
           <h3 data-i18n="f3.title">跨目录归集 不移动原文件</h3>
           <p data-i18n="f3.desc">按项目组织素材 封面 数量 顺序一目了然</p>
         </div>
-        <div class="feature-media"><img src="assets/product-1.2.1-collections.webp" alt="OrcaBox 1.4.4 文件夹设计与合集管理" width="1800" height="843" loading="lazy" decoding="async"></div>
+        <div class="feature-media"><img src="assets/product-1.4.5-folders.webp" alt="OrcaBox 1.4.5 彩色玻璃文件夹与合集管理" width="1800" height="1102" loading="lazy" decoding="async"></div>
       </article>
       <article class="feature-panel feature-panel-medium" data-glow-card data-reveal data-reveal-delay="1">
         <div class="feature-panel-copy">
@@ -1414,7 +1588,7 @@ body.donation-open{overflow:hidden}
 // ===== I18N TRANSLATIONS =====
 const i18n={
   zh:{
-    "nav.features":"功能","nav.showcase":"展示","nav.docs":"文档","nav.updates":"更新","nav.download":"下载","nav.downloadBtn":"下载","nav.menu":"打开导航菜单","lightbox.close":"关闭预览",
+    "nav.features":"功能","nav.showcase":"展示","nav.docs":"文档","nav.updates":"更新","nav.download":"下载","nav.downloadBtn":"下载","nav.menu":"打开导航菜单","lightbox.close":"关闭预览","theme.toLight":"切换到浅色模式","theme.toDark":"切换到深色模式",
     "hero.eyebrow":"OrcaBox本地素材管家",
     "hero.title1":"为创作而生","hero.title2":"数媒资产聚合管理",
     "hero.desc":"本地素材索引、零复制直链、40+ 格式预览，多路径管理",
@@ -1435,6 +1609,7 @@ const i18n={
     "s2.label":"音频预览","s2.title":"波形可视化 · 音频素材库","s2.desc":"MP3、WAV、FLAC、AAC 原生支持 自动生成音频波形图与频谱分析 支持播放预览与批量标签管理",
     "s3.label":"动效资产管理","s3.title":"实时网格预览 · 动效资产管理","s3.desc":"实时网格预览不降级 播放调速循环控制 JSON 与 .lottie 双格式原生解析 预取保持挂载 拒绝重挂载占位闪烁",
     "s4.label":"交互式 3D","s4.title":"交互式 3D 预览","s4.desc":"Three.js 驱动 支持 GLB、GLTF、OBJ、FBX、USDZ 自由旋转缩放 材质预览 纹理提取",
+    "s5.label":"界面外观","s5.title":"紧凑毛玻璃 · 主题快捷切换","s5.desc":"6 套深浅主题预设、9 种高亮配色、6 款文档卡片纸感底色，侧栏与顶栏材质自由搭配，所见即所得",
 
     "cap.label":"批量操作 & 本地智能","cap.title":"选中 处理 标记 全程可见","cap.desc":"批量工具栏、任务中心、本地分析协同工作 处理进度始终清晰",
     "t1.title":"选中素材 常用动作集中出现","t1.desc":"收藏、评分、标签、备注与批量操作统一收在底部工具栏",
@@ -1478,7 +1653,7 @@ const i18n={
     "pricing.pro.name":"Pro 专业工作流套件","pricing.pro.per":"/ 当前大版本永久使用","pricing.pro.desc":"¥188 一次性购买专业创作交付工作流扩展套件 当前仍在规划","pricing.pro.f1":"规划：动效资产批量替换与版本差异检查扩展包","pricing.pro.f2":"规划：视频交付规格检查与输出模板扩展包","pricing.pro.f3":"规划：字幕审校与口播交付模板扩展包","pricing.pro.f4":"本大版本内的修复与兼容更新","pricing.pro.cta":"即将推出"
   },
   en:{
-    "nav.features":"Features","nav.showcase":"Showcase","nav.docs":"Docs (中文)","nav.updates":"Updates","nav.download":"Download","nav.downloadBtn":"Download","nav.menu":"Open navigation menu","lightbox.close":"Close preview",
+    "nav.features":"Features","nav.showcase":"Showcase","nav.docs":"Docs (中文)","nav.updates":"Updates","nav.download":"Download","nav.downloadBtn":"Download","nav.menu":"Open navigation menu","lightbox.close":"Close preview","theme.toLight":"Switch to light theme","theme.toDark":"Switch to dark theme",
     "hero.eyebrow":"OrcaBox Local Asset Manager",
     "hero.title1":"Creative Assets","hero.title2":"Managed Locally",
     "hero.desc":"Zero-copy local assets, 40+ previews, on-device AI.",
@@ -1499,6 +1674,7 @@ const i18n={
     "s2.label":"Audio Preview","s2.title":"Waveforms for every audio library","s2.desc":"Native MP3, WAV, FLAC, and AAC support with waveform, spectrum, playback, and batch tagging.",
     "s3.label":"Motion Asset Management","s3.title":"Live motion assets stay live","s3.desc":"Stable Lottie and JSON previews with speed, loop, JSON, and .lottie support without placeholder flicker.",
     "s4.label":"Interactive 3D","s4.title":"Interactive 3D preview","s4.desc":"Three.js powered GLB, GLTF, OBJ, FBX, and USDZ preview with rotation, materials, and texture extraction.",
+    "s5.label":"Appearance","s5.title":"Compact Glass · Instant Theme Switcher","s5.desc":"Six light & dark presets, nine accent colors, paper-textured document cards, and customizable sidebar and top-bar materials.",
 
     "cap.label":"Batch Actions & Local Intelligence","cap.title":"Selecting, processing, and tagging all stay visible","cap.desc":"The batch toolbar, task center, and local analysis work together without hiding progress in the background.",
     "t1.title":"Select assets and your common actions appear together","t1.desc":"Favorites, ratings, tags, notes, and batch actions live in one bottom toolbar to reduce back-and-forth.",
@@ -1542,7 +1718,7 @@ const i18n={
     "pricing.pro.name":"Pro · Professional Workflow Suite","pricing.pro.per":"/ current major version, lifetime use","pricing.pro.desc":"¥188 one-time for a professional creative-delivery workflow suite. Planned.","pricing.pro.f1":"Planned: motion asset batch replacement and version-diff workflow pack","pricing.pro.f2":"Planned: video delivery checks and output-template workflow pack","pricing.pro.f3":"Planned: subtitle review and talking-head delivery-template workflow pack","pricing.pro.f4":"Fixes and compatibility updates within this major version","pricing.pro.cta":"Coming soon"
   },
   ja:{
-    "nav.features":"機能","nav.showcase":"紹介","nav.docs":"文書（中国語）","nav.updates":"更新","nav.download":"ダウンロード","nav.downloadBtn":"ダウンロード","nav.menu":"ナビゲーションメニューを開く","lightbox.close":"プレビューを閉じる",
+    "nav.features":"機能","nav.showcase":"紹介","nav.docs":"文書（中国語）","nav.updates":"更新","nav.download":"ダウンロード","nav.downloadBtn":"ダウンロード","nav.menu":"ナビゲーションメニューを開く","lightbox.close":"プレビューを閉じる","theme.toLight":"ライトテーマに切り替え","theme.toDark":"ダークテーマに切り替え",
     "hero.eyebrow":"OrcaBox ローカル素材管理",
     "hero.title1":"クリエイティブ資産","hero.title2":"ローカル管理",
     "hero.desc":"ローカル素材管理：ゼロコピー、40+形式、端末内AI。",
@@ -1563,6 +1739,7 @@ const i18n={
     "s2.label":"音声プレビュー","s2.title":"波形で音声ライブラリを確認","s2.desc":"MP3、WAV、FLAC、AAC に対応し、波形、スペクトラム、再生、一括タグ付けを行えます。",
     "s3.label":"モーションアセット管理","s3.title":"ライブアセットをライブのまま管理","s3.desc":"Lottie と JSON のプレビューを安定表示し、速度、ループ、JSON、.lottie に対応します。",
     "s4.label":"インタラクティブ 3D","s4.title":"インタラクティブ 3D プレビュー","s4.desc":"Three.js ベースで GLB、GLTF、OBJ、FBX、USDZ を回転、素材確認、テクスチャ抽出まで行えます。",
+    "s5.label":"外観とテーマ","s5.title":"コンパクトガラス・テーマ切替","s5.desc":"6つのライト・ダークプリセット、9色のアクセント、紙質感のドキュメント背景に加え、サイドバーとトップバーの質感も自在に選べます。",
 
     "cap.label":"一括操作 & ローカル知能","cap.title":"選択、処理、タグ付けを常に見える形で","cap.desc":"一括ツールバー、タスクセンター、ローカル分析が連携し、進行状況を裏に隠しません。",
     "t1.title":"素材を選ぶと、よく使う操作がまとまって出る","t1.desc":"お気に入り、評価、タグ、メモ、一括操作を下部ツールバーに集約し、往復を減らします。",
@@ -1606,7 +1783,7 @@ const i18n={
     "pricing.pro.name":"Pro · プロ向けワークフローセット","pricing.pro.per":"/ 現行メジャーバージョン永久利用","pricing.pro.desc":"プロ向け制作・納品ワークフロー拡張セット。¥188 買い切りで準備中です。","pricing.pro.f1":"予定：モーション素材の一括置換とバージョン差分確認","pricing.pro.f2":"予定：動画納品仕様チェックと出力テンプレート","pricing.pro.f3":"予定：字幕校正とトーク動画納品テンプレート","pricing.pro.f4":"現行メジャーバージョン内の修正と互換性更新","pricing.pro.cta":"近日公開"
   },
   ko:{
-    "nav.features":"기능","nav.showcase":"소개","nav.docs":"문서 (중국어)","nav.updates":"업데이트","nav.download":"다운로드","nav.downloadBtn":"다운로드","nav.menu":"내비게이션 메뉴 열기","lightbox.close":"미리보기 닫기",
+    "nav.features":"기능","nav.showcase":"소개","nav.docs":"문서 (중국어)","nav.updates":"업데이트","nav.download":"다운로드","nav.downloadBtn":"다운로드","nav.menu":"내비게이션 메뉴 열기","lightbox.close":"미리보기 닫기","theme.toLight":"라이트 모드로 전환","theme.toDark":"다크 모드로 전환",
     "hero.eyebrow":"OrcaBox 로컬 에셋 관리자",
     "hero.title1":"크리에이티브 자산","hero.title2":"로컬 관리",
     "hero.desc":"로컬 에셋 관리: 무복제, 40+ 포맷, 온디바이스 AI.",
@@ -1627,6 +1804,7 @@ const i18n={
     "s2.label":"오디오 프리뷰","s2.title":"파형으로 오디오 라이브러리 확인","s2.desc":"MP3, WAV, FLAC, AAC와 파형, 스펙트럼, 재생, 일괄 태그를 지원합니다.",
     "s3.label":"모션 에셋 관리","s3.title":"라이브 모션 에셋을 그대로 유지","s3.desc":"Lottie와 JSON 프리뷰를 안정적으로 유지하며 속도, 반복, JSON, .lottie를 지원합니다.",
     "s4.label":"인터랙티브 3D","s4.title":"인터랙티브 3D 프리뷰","s4.desc":"Three.js 기반으로 GLB, GLTF, OBJ, FBX, USDZ의 회전, 재질, 텍스처 추출을 지원합니다.",
+    "s5.label":"테마 및 외관","s5.title":"컴팩트 글래스 · 빠른 테마 전환","s5.desc":"6가지 라이트·다크 프리셋, 9가지 강조 색상, 종이 질감 문서 카드 배경과 사이드바·상단바 재질을 즉시 조합할 수 있습니다.",
 
     "cap.label":"일괄 작업 & 로컬 인텔리전스","cap.title":"선택, 처리, 태깅이 모두 보이는 상태로","cap.desc":"일괄 툴바, 작업 센터, 로컬 분석이 함께 동작하며 진행 상황을 숨기지 않습니다.",
     "t1.title":"에셋을 선택하면 자주 쓰는 작업이 한곳에 모입니다","t1.desc":"즐겨찾기, 평점, 태그, 메모, 일괄 작업을 하단 툴바에 모아 왕복을 줄입니다.",
@@ -1772,6 +1950,7 @@ function applyLang(lang,syncUrl=false){
 
   const donationTrigger=document.getElementById('donationTrigger');
   if(donationTrigger&&i18n[lang]['donation.open'])donationTrigger.title=i18n[lang]['donation.open'];
+  if(typeof syncThemeToggleLabel==='function')syncThemeToggleLabel();
 
   // Update active option
   document.querySelectorAll('.lang-option').forEach(opt=>{
@@ -1786,8 +1965,36 @@ function applyLang(lang,syncUrl=false){
   document.querySelector('meta[property="og:locale"]').setAttribute('content',lang==='zh'?'zh_CN':lang==='ja'?'ja_JP':lang==='ko'?'ko_KR':'en_US');
 }
 
+// Theme switcher (dark / light with localStorage persistence)
+const themeToggle=document.getElementById('themeToggle');
+const themeColorMeta=document.querySelector('meta[data-theme-color]');
+function persistThemePreference(theme){
+  try{localStorage.setItem('orcabox-theme',theme);return true}catch{return false}
+}
+function syncThemeToggleLabel(){
+  if(!themeToggle)return;
+  const isLight=htmlEl.dataset.theme==='light';
+  const label=(i18n[currentLang]||{})[isLight?'theme.toDark':'theme.toLight']||(isLight?'Switch to dark theme':'Switch to light theme');
+  themeToggle.setAttribute('aria-label',label);
+  themeToggle.setAttribute('aria-pressed',String(isLight));
+  themeToggle.title=label;
+}
+function applyTheme(theme,persist=true){
+  const next=theme==='light'?'light':'dark';
+  htmlEl.dataset.theme=next;
+  if(themeColorMeta)themeColorMeta.content=next==='light'?'#F7F6FB':'#0C0B14';
+  if(persist)persistThemePreference(next);
+  syncThemeToggleLabel();
+}
+if(themeToggle){
+  themeToggle.addEventListener('click',()=>{
+    applyTheme(htmlEl.dataset.theme==='light'?'dark':'light',true);
+  });
+}
+
 // Initial apply
 applyLang(currentLang);
+applyTheme(htmlEl.dataset.theme||'dark',false);
 void detectMacArchitecture();
 
 // Developer WeChat click-to-copy — ID kept encoded so it never renders as page text

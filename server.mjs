@@ -8,6 +8,7 @@ import {
   buildFeishuFeedbackCard,
   buildFeishuFeedbackText,
 } from './feedback-format.mjs'
+import { syncFeedbackIssues } from './feedback-issues.mjs'
 
 const websiteRoot = resolve(fileURLToPath(new URL('.', import.meta.url)))
 const repositoryRoot = resolve(websiteRoot, '..')
@@ -211,6 +212,7 @@ async function handleFeedbackRequest(request, response) {
       delivery: 'stored',
     }
     await writeFile(manifestPath, `${JSON.stringify(storedRecord, null, 2)}\n`, 'utf8')
+    persisted = true
 
     let delivery = 'stored'
     let notificationError = null
@@ -228,17 +230,28 @@ async function handleFeedbackRequest(request, response) {
       console.error(`[feedback] ${feedbackId} stored but Feishu notification failed:`, error)
     }
 
-    await writeFile(manifestPath, `${JSON.stringify({
+    const issueSync = await syncFeedbackIssues({
+      feedbackId,
+      feedback,
+      attachmentUrls,
+    })
+    const finalRecord = {
       ...storedRecord,
       delivery,
       notificationError,
-    }, null, 2)}\n`, 'utf8')
-    persisted = true
+      issueUrls: issueSync.issueUrls,
+      issueErrors: issueSync.issueErrors,
+    }
+    await writeFile(manifestPath, `${JSON.stringify(finalRecord, null, 2)}\n`, 'utf8').catch((error) => {
+      console.error(`[feedback] ${feedbackId} stored but final record update failed:`, error)
+    })
 
     sendJson(response, 200, {
       success: true,
       feedbackId,
       delivery,
+      issueUrls: issueSync.issueUrls,
+      issueErrors: issueSync.issueErrors,
       message: delivery === 'delivered'
         ? 'Feedback received and delivered.'
         : 'Feedback received and stored.',

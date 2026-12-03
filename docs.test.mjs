@@ -36,6 +36,23 @@ test('the homepage, release page, deployment and crawler all link to the guide',
   assert.match(read('website/robots.txt'), /Allow: \/docs\.html/)
 })
 
+test('the plugin developer guide is linked, deployed, and indexed', () => {
+  const pluginGuide = read('website/plugin-development.html')
+  const pluginMarkdown = read('website/plugin-development.md')
+  const deployment = read('website/Dockerfile.feedback')
+  const syncScript = read('scripts/sync-release-repositories.mjs')
+  assert.match(docs, /href="plugin-development\.html">插件开发指南/)
+  assert.match(pluginGuide, /href="plugin-development\.md" download/)
+  assert.match(pluginGuide, /公开 API v1 暂不支持第三方插件创建独立窗口/)
+  assert.match(pluginMarkdown, /独立面板与宿主接入边界/)
+  assert.match(deployment, /COPY website\/plugin-development\.html/)
+  assert.match(deployment, /COPY website\/plugin-development\.md/)
+  assert.match(syncScript, /'plugin-development\.html'/)
+  assert.match(syncScript, /'plugin-development\.md'/)
+  assert.match(read('website/sitemap.xml'), /https:\/\/orcabox\.app\/plugin-development\.html/)
+  assert.match(read('website/robots.txt'), /Allow: \/plugin-development\.html/)
+})
+
 test('release documentation verifies feature guide updates', () => {
   const script = read('scripts/release-docs.mjs')
   assert.match(script, /groups\.features\.length && !changedFiles\.includes\('website\/docs\.html'\)/)

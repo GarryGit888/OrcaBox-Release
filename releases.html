@@ -1,37 +1,67 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08080d">
+  <meta name="theme-color" content="#0C0B14" data-theme-color>
+  <meta name="color-scheme" content="dark light">
   <meta http-equiv="cache-control" content="no-cache">
   <meta http-equiv="pragma" content="no-cache">
   <title>OrcaBox 更新记录</title>
   <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      var root=document.documentElement,saved;
+      try{saved=localStorage.getItem('orcabox-theme')}catch(e){saved=null}
+      if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+      var meta=document.querySelector('meta[data-theme-color]');
+      if(meta)meta.content=root.dataset.theme==='light'?'#F7F6FB':'#0C0B14';
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
-      --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', sans-serif;
-      --font-mono: 'Geist Mono', 'SF Mono', monospace;
-      --bg: #08080d;
-      --bg-raised: #101018;
-      --bg-subtle: #14141e;
-      --text: #e4e4e7;
-      --text-2: #9898a4;
-      --text-3: #666674;
-      --border: #27272a;
-      --border-subtle: #1c1c24;
-      --accent: #3b82f6;
-      --accent-dim: rgba(59, 130, 246, .10);
-      --accent-soft: rgba(59, 130, 246, .16);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, .30);
+      --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Hiragino Kaku Gothic ProN', 'Apple SD Gothic Neo', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      --bg: #0C0B14;
+      --bg-raised: #141322;
+      --bg-subtle: #1A182B;
+      --actions-bg: rgba(20, 19, 34, .72);
+      --text: #F4F3FA;
+      --text-2: #BEBBD0;
+      --text-3: #85819A;
+      --border: rgba(255, 255, 255, .10);
+      --border-subtle: rgba(255, 255, 255, .06);
+      --accent: #a855f7;
+      --accent-hover: #9333ea;
+      --accent-text: #d8b4fe;
+      --accent-dim: rgba(147, 51, 234, .11);
+      --accent-soft: rgba(168, 85, 247, .24);
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --shadow-md: 0 12px 36px rgba(0, 0, 0, .36);
       --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F6FB;
+      --bg-raised: #FFFFFF;
+      --bg-subtle: #F0EEF7;
+      --actions-bg: #F5F3FA;
+      --text: #12101F;
+      --text-2: #4B4760;
+      --text-3: #6E6A85;
+      --border: rgba(18, 16, 31, .10);
+      --border-subtle: rgba(18, 16, 31, .06);
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-text: #6d28d9;
+      --accent-dim: rgba(124, 58, 237, .085);
+      --accent-soft: rgba(124, 58, 237, .24);
+      --shadow-md: 0 12px 34px rgba(18, 14, 38, .08);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -576,6 +606,27 @@
       .release-summary,
       .change-group li { overflow-wrap: anywhere; }
     }
+
+    /* FileOS-grade typography, unified purple accent & dual-theme polish */
+    html { transition: background-color .25s var(--ease), color .25s var(--ease); }
+    body { letter-spacing: -.005em; font-feature-settings: "cv01", "ss01"; }
+    .release-stat strong, .version-item span, .release-date, .history-card time { font-variant-numeric: tabular-nums; }
+    .theme-toggle { width: 36px; height: 36px; padding: 0; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color .2s, border-color .2s, background-color .2s, transform .2s var(--ease); }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); background: var(--accent-dim); transform: translateY(-1px); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    .eyebrow { border-color: var(--accent-soft); background: var(--accent-dim); color: var(--accent-text); }
+    .eyebrow::before { background: var(--accent); box-shadow: none; }
+    h1 { font-size: clamp(2.2rem, 5.2vw, 4.4rem); letter-spacing: -.045em; line-height: 1.04; }
+    .release-actions { background: var(--actions-bg); }
+    .action-link.is-primary:hover { background: var(--accent-hover); }
+    .history-links a { color: var(--accent-text); }
+    html[data-theme="light"] .withdrawn-badge { background: rgba(234, 88, 12, .10); color: #c2410c; border-color: rgba(234, 88, 12, .28); }
+    html[data-theme="light"] .withdrawn-notice { background: rgba(234, 88, 12, .06); border-color: rgba(234, 88, 12, .22); }
   </style>
 </head>
 <body>
@@ -589,6 +640,10 @@
         <a class="nav-link" id="nav-latest" href="#latest">当前版本</a>
         <a class="nav-link" id="nav-docs" href="docs.html">使用文档</a>
         <a class="nav-link" id="nav-home" href="index.html#updates">返回官网</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到浅色模式" title="切换到浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <div class="lang-switch">
           <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language" aria-haspopup="menu" aria-expanded="false" aria-controls="langDrop">
             <span id="langLabel">中</span>
@@ -664,6 +719,8 @@
         navLatest: '当前版本',
         navDocs: '使用文档',
         navHome: '返回官网',
+        themeToLight: '切换到浅色模式',
+        themeToDark: '切换到深色模式',
         versionNavLabel: '版本导航',
         sectionLabel: '历史版本',
         statCount: (n) => `${n} 个版本`,
@@ -703,6 +760,8 @@
         navLatest: 'Latest',
         navDocs: 'Docs (中文)',
         navHome: 'Back to site',
+        themeToLight: 'Switch to light theme',
+        themeToDark: 'Switch to dark theme',
         versionNavLabel: 'Version navigation',
         sectionLabel: 'Version history',
         statCount: (n) => `${n} releases`,
@@ -742,6 +801,8 @@
         navLatest: '最新バージョン',
         navDocs: '利用ガイド（中国語）',
         navHome: '公式サイトへ',
+        themeToLight: 'ライトテーマに切り替え',
+        themeToDark: 'ダークテーマに切り替え',
         versionNavLabel: 'バージョンナビゲーション',
         sectionLabel: 'バージョン履歴',
         statCount: (n) => `${n} 個のバージョン`,
@@ -781,6 +842,8 @@
         navLatest: '최신 버전',
         navDocs: '사용 안내 (중국어)',
         navHome: '공식 사이트로',
+        themeToLight: '라이트 모드로 전환',
+        themeToDark: '다크 모드로 전환',
         versionNavLabel: '버전 탐색',
         sectionLabel: '버전 기록',
         statCount: (n) => `${n}개 버전`,
@@ -984,7 +1047,35 @@
       document.querySelectorAll('.lang-option').forEach((opt) => {
         opt.classList.toggle('active', opt.getAttribute('data-lang') === lang)
       })
+      if (typeof syncThemeToggleLabel === 'function') syncThemeToggleLabel()
       renderAll()
+    }
+
+    const themeToggle = document.getElementById('themeToggle')
+    const themeColorMeta = document.querySelector('meta[data-theme-color]')
+    function persistThemePreference(theme) {
+      try { localStorage.setItem('orcabox-theme', theme); return true } catch { return false }
+    }
+    function syncThemeToggleLabel() {
+      if (!themeToggle) return
+      const isLight = document.documentElement.dataset.theme === 'light'
+      const d = dict()
+      const label = isLight ? d.themeToDark : d.themeToLight
+      themeToggle.setAttribute('aria-label', label)
+      themeToggle.setAttribute('aria-pressed', String(isLight))
+      themeToggle.title = label
+    }
+    function applyTheme(theme, persist = true) {
+      const next = theme === 'light' ? 'light' : 'dark'
+      document.documentElement.dataset.theme = next
+      if (themeColorMeta) themeColorMeta.content = next === 'light' ? '#F7F6FB' : '#0C0B14'
+      if (persist) persistThemePreference(next)
+      syncThemeToggleLabel()
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true)
+      })
     }
 
     function setLangDropOpen(open) {
@@ -1015,6 +1106,7 @@
     })
 
     applyLang(currentLang)
+    applyTheme(document.documentElement.dataset.theme || 'dark', false)
 
     fetch('releases.json?v=1.4.4c', { cache: 'no-store' })
       .then((response) => response.json())
