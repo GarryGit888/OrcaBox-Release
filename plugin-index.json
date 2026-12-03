@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:25:11.469Z",
+  "generatedAt": "2026-12-03T15:45:24.580Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -12,17 +12,17 @@
         "zh": "为多张图片批量添加文字或图片水印，支持 Lightroom 风格长期预设、九宫格锚点、平铺模式与本地全分辨率导出。",
         "en": "Batch watermark photos with editable text or saved logo graphics, Lightroom-style presets, 9-point anchors, tiling, and local full-resolution export."
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.3.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.3.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.4.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.4.zip",
       "releaseNotes": {
-        "zh": "修复浅色主题下顶栏按钮的文字对比度，并统一主操作按钮与宿主主题前景色的适配。",
-        "en": "Fix toolbar button text contrast in light themes and align primary-action foreground colors with the host theme."
+        "zh": "默认按原图格式导出并保留透明通道，修复圆角及透明背景图片导出后出现黑色直角边的问题，同时将水印裁切在原图轮廓内。",
+        "en": "Default export format to original with alpha preservation, fixing black square corners on rounded/transparent images and clipping watermarks to the original image alpha."
       },
-      "sha256": "aa1668dce7f4367607832985e7e8a02ffe806812317341ac42af8509189bdf28",
-      "sizeBytes": 168502
+      "sha256": "353e2829496158c80cb6bc8a237550127472d7a210c556cfd11d5a725d19362d",
+      "sizeBytes": 169287
     },
     {
       "id": "com.orcabox.image-batch-crop",
