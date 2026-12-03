@@ -1157,10 +1157,7 @@ html[data-theme="light"] .lightbox-figure figcaption{color:#E4E1F2}
     </div>
     <div class="showcase-row" data-reveal>
       <div class="shot-wrap">
-        <video id="lottieShot" width="720" height="480" poster="assets/product-1.2.1-lottie-poster.webp" muted loop playsinline preload="none" aria-label="OrcaBox Lottie 与 JSON 动效资产实时预览">
-          <source data-src="assets/product-1.2.1-lottie.webm" type="video/webm">
-          <source data-src="assets/product-1.2.1-lottie.mp4" type="video/mp4">
-        </video>
+        <img src="assets/product-1.4.5-lottie-grid.gif" alt="OrcaBox 动效资产管理实时网格预览" width="1440" height="978" decoding="async">
       </div>
       <div class="showcase-info">
         <span class="label" data-i18n="s3.label">动效资产管理</span>
@@ -2359,36 +2356,7 @@ if(navToggle&&navMobile){
   window.matchMedia('(min-width:641px)').addEventListener('change',m=>{if(m.matches)setNavMobileOpen(false)});
 }
 
-// ===== LOTTIE SHOWCASE VIDEO — play in view, pause off view =====
-const lottieShot=document.getElementById('lottieShot');
-if(lottieShot){
-  let lottieInView=false;
-  let lottieSourcesLoaded=false;
-  const loadLottieSources=()=>{
-    if(lottieSourcesLoaded)return;
-    lottieSourcesLoaded=true;
-    try{
-      lottieShot.querySelectorAll('source[data-src]').forEach(source=>{
-        source.src=source.dataset.src;
-        delete source.dataset.src;
-      });
-      lottieShot.load();
-    }catch(error){console.warn('[OrcaBox] Lottie showcase could not be loaded:',error)}
-  };
-  const syncLottie=()=>{
-    if(reduced||document.hidden||!lottieInView){lottieShot.pause();return}
-    loadLottieSources();
-    const p=lottieShot.play();
-    if(p&&p.catch)p.catch(()=>{});
-  };
-  if(reduced){
-    lottieShot.removeAttribute('autoplay');
-    lottieShot.pause();
-  }else{
-    new IntersectionObserver(es=>{lottieInView=es[0].isIntersecting;syncLottie()},{threshold:0.25}).observe(lottieShot);
-    document.addEventListener('visibilitychange',syncLottie);
-  }
-}
+// GIF 自适应与点击展开逻辑见上方通用处理；此处不再有独立的 Lottie 视频播放器。
 
 // ===== SEARCH DEMO — looped typing / results / selection animation =====
 const demoCard=document.querySelector('.search-card');
