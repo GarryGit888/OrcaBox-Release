@@ -36,7 +36,7 @@ $:
               out="release-assets/${asset}"
               if [ -s "${out}" ]; then return 0; fi
               for base in ${base_urls}; do
-                if curl --fail --location --retry 2 --retry-delay 2 --connect-timeout 20 --max-time 1800 --output "${out}.part" "${base}/${asset}"; then
+                if curl --fail --location --retry 2 --retry-delay 2 --connect-timeout 20 --max-time 1800 --output "${out}.part" "${base}/${asset}?cachebust=$(date +%s)"; then
                   mv "${out}.part" "${out}"
                   return 0
                 fi
