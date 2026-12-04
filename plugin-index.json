@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T04:33:39.153Z",
+  "generatedAt": "2026-12-04T04:44:51.450Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -12,17 +12,17 @@
         "zh": "为多张图片批量添加文字或图片水印，支持 Lightroom 风格长期预设、九宫格锚点、平铺模式与本地全分辨率导出。",
         "en": "Batch watermark photos with editable text or saved logo graphics, Lightroom-style presets, 9-point anchors, tiling, and local full-resolution export."
       },
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.4.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.4.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.5.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.5.zip",
       "releaseNotes": {
-        "zh": "默认按原图格式导出并保留透明通道，修复圆角及透明背景图片导出后出现黑色直角边的问题，同时将水印裁切在原图轮廓内。",
-        "en": "Default export format to original with alpha preservation, fixing black square corners on rounded/transparent images and clipping watermarks to the original image alpha."
+        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
+        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
       },
-      "sha256": "353e2829496158c80cb6bc8a237550127472d7a210c556cfd11d5a725d19362d",
-      "sizeBytes": 169287
+      "sha256": "56ed4c58f498e82363f57741f48ec554bca670b537402794b15406588022e9fb",
+      "sizeBytes": 169148
     },
     {
       "id": "com.orcabox.image-batch-crop",
@@ -52,17 +52,17 @@
         "zh": "在独立面板中并排、滑杆、叠加或差异对比多张图片",
         "en": "Compare multiple images side by side, with wipe, overlay, or difference views in a standalone panel"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "OrcaBox",
       "minAppVersion": "1.3.9",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-compare-v1.0.2.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.image-compare-v1.0.2.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-compare-v1.0.3.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.image-compare-v1.0.3.zip",
       "releaseNotes": {
-        "zh": "更新图像对比工具应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Image Compare with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新图像对比工具满框应用图标，消除外圈透明留白。",
+        "en": "Update Image Compare with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "27d8770bb8118ee6047ed9a1e5d57f9190f15d9584e6224dbc908988adb3ca8d",
-      "sizeBytes": 109877
+      "sha256": "1b6a6122eb68434a6421dc65f9f72292cef1e20f5c96a2f295a9647face8aad4",
+      "sizeBytes": 109868
     },
     {
       "id": "com.orcabox.jigsaw",
@@ -74,13 +74,17 @@
         "zh": "将多张图片拼成网格拼图或纵横长图，并自定义画布样式与导出质量。",
         "en": "Combine images into grid collages or long strips with customizable canvas styling and export quality."
       },
-      "version": "1.0.22",
+      "version": "1.0.23",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.22.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.jigsaw-v1.0.22.zip",
-      "sha256": "08b73d7e9c4db6cbc96363f29c064e8b849a78614ba56fe821beed34d9210747",
-      "sizeBytes": 130983
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.23.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.jigsaw-v1.0.23.zip",
+      "releaseNotes": {
+        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
+        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
+      },
+      "sha256": "88e075ab0b8b72c60c76954ec6da4362e4ac75c13e76049e6178e6b7f6ab1ff0",
+      "sizeBytes": 131276
     },
     {
       "id": "com.orcabox.media-copywriting",
@@ -92,17 +96,17 @@
         "zh": "对单个或多个音视频运行语音识别提取文本，AI 语法校准并组织成文案，支持润色、扩写、改写，一键复制或导出 .txt 到素材所在目录，以独立面板窗口运行",
         "en": "Run speech recognition on one or more audio/video assets, proofread and organize the transcript into copy with AI, polish, expand or rewrite it, then copy it or export a .txt next to the source file, in a standalone panel window"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.media-copywriting-v1.0.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.media-copywriting-v1.0.1.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.media-copywriting-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.media-copywriting-v1.0.2.zip",
       "releaseNotes": {
-        "zh": "更新音视频文案提取应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Media Copywriting with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新音视频文案提取满框应用图标，消除外圈透明留白。",
+        "en": "Update Media Copywriting with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "4780a7da7f4396c8e4db8461f79094ab15bd5fe66f5d71f365b982c903a066af",
-      "sizeBytes": 112594
+      "sha256": "d0e7734389dfce6cb4352890bfcfaee20e07bddd8b82ee78953044b1567ebb4d",
+      "sizeBytes": 112585
     },
     {
       "id": "com.orcabox.network-video-downloader",
@@ -114,13 +118,17 @@
         "zh": "通过桌面链接或移动端分享链接下载常见平台的视频或音频，以独立面板窗口运行",
         "en": "Download video or audio from common platforms using desktop or mobile share links, in a standalone panel window"
       },
-      "version": "0.3.1",
+      "version": "0.3.2",
       "author": "OrcaBox",
       "minAppVersion": "1.3.6",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.network-video-downloader-v0.3.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.network-video-downloader-v0.3.1.zip",
-      "sha256": "7fdd47844bd3a7428e5295d972e1d774d4759b366dcfbc3266bb59b8b57d944f",
-      "sizeBytes": 113662
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.network-video-downloader-v0.3.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.network-video-downloader-v0.3.2.zip",
+      "releaseNotes": {
+        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
+        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
+      },
+      "sha256": "b7234e96b17439be10d1ddea47659801498e6863a34d66de7e63d98a054df2c0",
+      "sizeBytes": 115142
     },
     {
       "id": "com.orcabox.photo-adjust",
@@ -132,17 +140,17 @@
         "zh": "复刻 Lightroom 工作流的照片调色面板，支持单图、多图和非破坏性导出",
         "en": "A Lightroom-inspired photo develop panel with single-image, batch selection, and non-destructive exports"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "OrcaBox",
       "minAppVersion": "1.3.9",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.photo-adjust-v1.0.2.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.photo-adjust-v1.0.2.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.photo-adjust-v1.0.3.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.photo-adjust-v1.0.3.zip",
       "releaseNotes": {
-        "zh": "更新照片调色应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Photo Develop with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新照片调色满框应用图标，消除外圈透明留白。",
+        "en": "Update Photo Develop with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "3b160d211c4d8b958c6089dafa13b768fe3bb88db924afb18641d9bdb3cbbbdf",
-      "sizeBytes": 393826
+      "sha256": "1dd1ead11f296dc322292b77f7738008bd3c106cef5456550cb1a99fb2161ce9",
+      "sizeBytes": 393813
     },
     {
       "id": "com.orcabox.script-agent",
@@ -154,17 +162,17 @@
         "zh": "从脚本文案出发规划镜头、匹配素材并导出剪辑时间线",
         "en": "Plan shots from a script, match library footage and export an editing timeline"
       },
-      "version": "0.3.1",
+      "version": "0.3.2",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.script-agent-v0.3.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.script-agent-v0.3.1.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.script-agent-v0.3.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.script-agent-v0.3.2.zip",
       "releaseNotes": {
-        "zh": "更新脚本镜头 Agent 应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Script Shot Agent with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新脚本镜头 Agent 满框应用图标，消除外圈透明留白。",
+        "en": "Update Script Shot Agent with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "2c7d5cf9219dff08969b9f02dc4c369b477eab29e0e960257de0a3882972e3a5",
-      "sizeBytes": 742184
+      "sha256": "b55388017df056a0ca1a04d2f57d82c8401a63403e28c85db254e1be4b3ceb06",
+      "sizeBytes": 742174
     },
     {
       "id": "com.orcabox.text-image-filter",
@@ -176,17 +184,17 @@
         "zh": "从聊天文本提取文件名和编号，在当前来源文件夹筛图、复制选片或批量评分。",
         "en": "Match photo filenames and numbers from pasted text, filter the grid, copy picks, or rate them in bulk."
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.4.3",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.text-image-filter-v1.0.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.text-image-filter-v1.0.1.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.text-image-filter-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.text-image-filter-v1.0.2.zip",
       "releaseNotes": {
-        "zh": "更新文本筛图应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Text Photo Filter with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新文本筛图满框应用图标，消除外圈透明留白。",
+        "en": "Update Text Photo Filter with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "ae99a58a84d8db6519c2f6f3cd44d84dfcd890b60854b23384591b7b79aa9056",
-      "sizeBytes": 108410
+      "sha256": "39d30266099f70bde948c35c80a71124f1f41e9479b092d0af16caf37fb002d9",
+      "sizeBytes": 108397
     },
     {
       "id": "com.orcabox.video-qc",
@@ -198,17 +206,17 @@
         "zh": "对单个或多个视频执行信号级检测与 AI 视觉识别，报告黑帧、冻结、静音、削波、花屏等质量问题，以独立面板窗口运行",
         "en": "Run signal-level detection and AI visual inspection on one or more videos and report black frames, freezes, silence, clipping, corruption and other quality issues, in a standalone panel window"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "OrcaBox",
       "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.2.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.2.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.3.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.3.zip",
       "releaseNotes": {
-        "zh": "更新视频质检应用图标，与 OrcaBox 插件图标视觉风格统一。",
-        "en": "Update Video QC with a dedicated app icon matching the OrcaBox plugin icon family."
+        "zh": "更新视频质检满框应用图标，消除外圈透明留白。",
+        "en": "Update Video QC with a full-bleed app icon with no outer transparent margin."
       },
-      "sha256": "b0b9822c92a617d7d57da38e4d2d305bd64f0d8f8a2c38582c89db74ec991fc1",
-      "sizeBytes": 121758
+      "sha256": "004ffe101e9ef7b2abb6cc9016af3a4aa205ae69b823a8c0e730887b3203f035",
+      "sizeBytes": 121748
     }
   ]
 }
