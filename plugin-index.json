@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T15:45:24.580Z",
+  "generatedAt": "2026-12-04T02:52:27.667Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -131,6 +131,28 @@
       "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.photo-adjust-v1.0.1.zip",
       "sha256": "70fdce856a27d7773852feff0ca620161d7bb9dc2d1906fb875c92e45cc068ab",
       "sizeBytes": 376621
+    },
+    {
+      "id": "com.orcabox.video-qc",
+      "name": {
+        "zh": "视频质检",
+        "en": "Video QC"
+      },
+      "description": {
+        "zh": "对单个或多个视频执行信号级检测与 AI 视觉识别，报告黑帧、冻结、静音、削波、花屏等质量问题，以独立面板窗口运行",
+        "en": "Run signal-level detection and AI visual inspection on one or more videos and report black frames, freezes, silence, clipping, corruption and other quality issues, in a standalone panel window"
+      },
+      "version": "1.0.1",
+      "author": "OrcaBox",
+      "minAppVersion": "1.4.2",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.1.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.1.zip",
+      "releaseNotes": {
+        "zh": "修复选中视频后打开视频质检不显示队列的问题（补齐右键菜单入口与首开传参同步），并将「从资产库添加」重构为支持来源目录树、置顶目录、关键词检索与缩略图预览的双栏视频选择器。",
+        "en": "Fix selected videos not appearing when opening Video QC (registering the asset context menu and reading initial query asset IDs), and upgrade the library picker to a two-pane browser with a collapsible source-folder tree, pinned folders, search, and video thumbnails."
+      },
+      "sha256": "a5f170ea9c36fc50c1dd550dea2028539434ecf750262fa670cc919d23b1f6dc",
+      "sizeBytes": 121084
     }
   ]
 }
