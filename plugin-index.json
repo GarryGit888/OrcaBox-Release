@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T02:52:27.667Z",
+  "generatedAt": "2026-12-04T04:33:39.153Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -52,13 +52,17 @@
         "zh": "在独立面板中并排、滑杆、叠加或差异对比多张图片",
         "en": "Compare multiple images side by side, with wipe, overlay, or difference views in a standalone panel"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.3.9",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-compare-v1.0.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.image-compare-v1.0.1.zip",
-      "sha256": "39fba37a753e515dbb3df7637695a5d8ca369623a49bc21e77461ed5be1ed601",
-      "sizeBytes": 108368
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-compare-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.image-compare-v1.0.2.zip",
+      "releaseNotes": {
+        "zh": "更新图像对比工具应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Image Compare with a dedicated app icon matching the OrcaBox plugin icon family."
+      },
+      "sha256": "27d8770bb8118ee6047ed9a1e5d57f9190f15d9584e6224dbc908988adb3ca8d",
+      "sizeBytes": 109877
     },
     {
       "id": "com.orcabox.jigsaw",
@@ -88,13 +92,17 @@
         "zh": "对单个或多个音视频运行语音识别提取文本，AI 语法校准并组织成文案，支持润色、扩写、改写，一键复制或导出 .txt 到素材所在目录，以独立面板窗口运行",
         "en": "Run speech recognition on one or more audio/video assets, proofread and organize the transcript into copy with AI, polish, expand or rewrite it, then copy it or export a .txt next to the source file, in a standalone panel window"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "OrcaBox",
       "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.media-copywriting-v1.0.0.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.media-copywriting-v1.0.0.zip",
-      "sha256": "4352f1509519a32815f94de7d5d0e03f2f551fb76e4cd2171257dd1648882189",
-      "sizeBytes": 112119
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.media-copywriting-v1.0.1.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.media-copywriting-v1.0.1.zip",
+      "releaseNotes": {
+        "zh": "更新音视频文案提取应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Media Copywriting with a dedicated app icon matching the OrcaBox plugin icon family."
+      },
+      "sha256": "4780a7da7f4396c8e4db8461f79094ab15bd5fe66f5d71f365b982c903a066af",
+      "sizeBytes": 112594
     },
     {
       "id": "com.orcabox.network-video-downloader",
@@ -124,13 +132,61 @@
         "zh": "复刻 Lightroom 工作流的照片调色面板，支持单图、多图和非破坏性导出",
         "en": "A Lightroom-inspired photo develop panel with single-image, batch selection, and non-destructive exports"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.3.9",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.photo-adjust-v1.0.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.photo-adjust-v1.0.1.zip",
-      "sha256": "70fdce856a27d7773852feff0ca620161d7bb9dc2d1906fb875c92e45cc068ab",
-      "sizeBytes": 376621
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.photo-adjust-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.photo-adjust-v1.0.2.zip",
+      "releaseNotes": {
+        "zh": "更新照片调色应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Photo Develop with a dedicated app icon matching the OrcaBox plugin icon family."
+      },
+      "sha256": "3b160d211c4d8b958c6089dafa13b768fe3bb88db924afb18641d9bdb3cbbbdf",
+      "sizeBytes": 393826
+    },
+    {
+      "id": "com.orcabox.script-agent",
+      "name": {
+        "zh": "脚本镜头 Agent",
+        "en": "Script Shot Agent"
+      },
+      "description": {
+        "zh": "从脚本文案出发规划镜头、匹配素材并导出剪辑时间线",
+        "en": "Plan shots from a script, match library footage and export an editing timeline"
+      },
+      "version": "0.3.1",
+      "author": "OrcaBox",
+      "minAppVersion": "1.4.4",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.script-agent-v0.3.1.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.script-agent-v0.3.1.zip",
+      "releaseNotes": {
+        "zh": "更新脚本镜头 Agent 应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Script Shot Agent with a dedicated app icon matching the OrcaBox plugin icon family."
+      },
+      "sha256": "2c7d5cf9219dff08969b9f02dc4c369b477eab29e0e960257de0a3882972e3a5",
+      "sizeBytes": 742184
+    },
+    {
+      "id": "com.orcabox.text-image-filter",
+      "name": {
+        "zh": "文本筛图",
+        "en": "Text Photo Filter"
+      },
+      "description": {
+        "zh": "从聊天文本提取文件名和编号，在当前来源文件夹筛图、复制选片或批量评分。",
+        "en": "Match photo filenames and numbers from pasted text, filter the grid, copy picks, or rate them in bulk."
+      },
+      "version": "1.0.1",
+      "author": "OrcaBox",
+      "minAppVersion": "1.4.3",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.text-image-filter-v1.0.1.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.text-image-filter-v1.0.1.zip",
+      "releaseNotes": {
+        "zh": "更新文本筛图应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Text Photo Filter with a dedicated app icon matching the OrcaBox plugin icon family."
+      },
+      "sha256": "ae99a58a84d8db6519c2f6f3cd44d84dfcd890b60854b23384591b7b79aa9056",
+      "sizeBytes": 108410
     },
     {
       "id": "com.orcabox.video-qc",
@@ -142,17 +198,17 @@
         "zh": "对单个或多个视频执行信号级检测与 AI 视觉识别，报告黑帧、冻结、静音、削波、花屏等质量问题，以独立面板窗口运行",
         "en": "Run signal-level detection and AI visual inspection on one or more videos and report black frames, freezes, silence, clipping, corruption and other quality issues, in a standalone panel window"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "OrcaBox",
       "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.1.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.1.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.2.zip",
       "releaseNotes": {
-        "zh": "修复选中视频后打开视频质检不显示队列的问题（补齐右键菜单入口与首开传参同步），并将「从资产库添加」重构为支持来源目录树、置顶目录、关键词检索与缩略图预览的双栏视频选择器。",
-        "en": "Fix selected videos not appearing when opening Video QC (registering the asset context menu and reading initial query asset IDs), and upgrade the library picker to a two-pane browser with a collapsible source-folder tree, pinned folders, search, and video thumbnails."
+        "zh": "更新视频质检应用图标，与 OrcaBox 插件图标视觉风格统一。",
+        "en": "Update Video QC with a dedicated app icon matching the OrcaBox plugin icon family."
       },
-      "sha256": "a5f170ea9c36fc50c1dd550dea2028539434ecf750262fa670cc919d23b1f6dc",
-      "sizeBytes": 121084
+      "sha256": "b0b9822c92a617d7d57da38e4d2d305bd64f0d8f8a2c38582c89db74ec991fc1",
+      "sizeBytes": 121758
     }
   ]
 }
