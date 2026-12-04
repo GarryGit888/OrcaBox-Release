@@ -35,7 +35,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 - 端末内 AI による画像分析、スマートタグ、カラー検索と、任意の外部 API 接続。
 - 安定した Lottie ライブプレビュー、音声波形、連続再生。
 - プラグイン管理、ブラウザー収集、変換ツール、DaVinci Resolve 連携。
-- Apple Silicon、Intel Mac、Windows x64 に対応。1.4.4 は macOS 両アーキテクチャと Windows x64 で公開済みです。
+- Apple Silicon、Intel Mac、Windows x64 に対応。1.4.5 は macOS 両アーキテクチャと Windows x64 で公開済みです。
 
 ## 最近のハイライト
 

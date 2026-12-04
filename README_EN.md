@@ -35,7 +35,7 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 - On-device AI for visual analysis, smart tags, semantic retrieval, and subtitle generation, with optional user-configured remote APIs.
 - Live Lottie previews, persistent Live Photo motion, and continuous audio waveforms.
 - Plugin Center with workflow-scoped capabilities: network video downloading, Pinterest visual search, song recognition, web capture, and DaVinci Resolve / Lightroom / Bridge integrations.
-- Desktop support for Apple Silicon, Intel Mac, and Windows x64. The 1.4.4 packages are available for Apple Silicon, Intel Mac, and Windows x64.
+- Desktop support for Apple Silicon, Intel Mac, and Windows x64. The 1.4.5 packages are available for Apple Silicon, Intel Mac, and Windows x64.
 
 ## Recent Releases Highlights
 
