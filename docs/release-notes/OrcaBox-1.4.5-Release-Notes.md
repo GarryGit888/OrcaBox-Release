@@ -59,7 +59,7 @@
 - Apple Silicon 与 Intel macOS 1.4.5 DMG、ZIP 更新包及 blockmap 均已本地生成（2026-12-03 打包，构建基线 `f9b55e1e`）。Electron 使用 43.4.1；包内 `better-sqlite3`、媒体运行时和 ONNX 依赖通过对应架构检查；发行就绪检查与双架构 `latest-mac.yml` 校验（版本、架构 ZIP 引用、大小与 SHA-512、blockmap）通过，两份 DMG 均 `hdiutil verify` 有效。
 - 在真实资产库副本上，两个 macOS 架构的安装包均实际启动并打开资料库，素材卡片与缩略图正常渲染。
 - 此前 12-02 验证轮（同为 1.4.5 代码）已验证：对一张真实照片执行远程视觉标签分析，`deepseek-flash` 返回的 8 个候选标签写入隔离库的 `ai_analysis` 表；按现有设置，仍需用户在审核界面采纳。隔离库副本中完成一次云端图片生成，返回 1254 × 1254 PNG，原库数据库保持只读。
-- 本轮生成的 macOS 构建未签名、未经公证，当前主机无有效 Developer ID。Windows 1.4.5 安装包本轮未发布：发行页挂 1.4.4 Windows 资产与对应 `latest.yml` 占位，Windows 端继续使用 1.4.4，不会弹「更新失败」；Windows 1.4.5 打包完成后在同一发行页补齐并替换更新源（替换 `latest.yml` 时需覆盖上传）。
+- 本轮生成的 macOS 构建未签名、未经公证，当前主机无有效 Developer ID。Windows x64 NSIS 安装器、Portable 和更新 blockmap 已完成打包并发布；安装器未签名。发行结构检查通过，打包应用在含 5,925 项素材的资料库副本中启动并渲染素材卡片；使用 1.4.4 安装器进行单 Range 差量重建，结果的 SHA-512 与 1.4.5 安装器一致。隔离资料目录中的 1.4.4 打包程序已通过本地测试源发现 1.4.5 并完成差量下载，下载文件的 SHA-512 与安装器一致；安装和重启步骤仍待 Windows 实机验收。
 - **官方使用指南**：已同步更新 `website/docs.html`：新增「AI 智能能力首页」「以图搜图」小节，补写布尔搜索语法、文档与演示文稿预览工具栏、文件夹颜色、音频预览队列条、合集刷新与网页书签面板，并按新版设置面板修正 AI 相关设置的入口路径。
 
 ## 获取更新
@@ -71,6 +71,6 @@
 | --- | --- |
 | macOS Apple Silicon | [DMG 人工安装](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-arm64.dmg) / [ZIP 应用内更新载荷](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-arm64-mac.zip) |
 | macOS Intel | [DMG 人工安装](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-x64.dmg) / [ZIP 应用内更新载荷](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-x64-mac.zip) |
-| Windows x64 | 本轮暂未发布 1.4.5 安装包，Windows 端继续使用 1.4.4；Windows 1.4.5 打包完成后将在同一发行页补齐。 |
+| Windows x64 | [安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Setup.exe) / [免安装版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Portable.exe) |
 
 macOS ZIP 仅供 electron-updater 按架构执行应用内更新，不作为常规手动安装包；Windows Portable 属于单独的手动下载版本，不是更新器载荷。

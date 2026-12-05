@@ -8,7 +8,12 @@
       "date": "2026-11-30",
       "tag": "v1.4.5",
       "title": "OrcaBox 1.4.5",
-      "summary": "本版本围绕 新增功能、优化改进、问题修复 持续完善素材管理、媒体预览与跨平台使用体验。",
+      "summary": "OrcaBox 1.4.5 已发布 macOS（Apple Silicon / Intel）与 Windows x64 版本，持续完善素材管理、媒体预览与跨平台使用体验。",
+      "summaryI18n": {
+        "en": "OrcaBox 1.4.5 is available for macOS (Apple Silicon / Intel) and Windows x64, with improvements to asset management, media preview, and cross-platform workflows.",
+        "ja": "OrcaBox 1.4.5 は macOS（Apple Silicon / Intel）と Windows x64 向けに公開され、素材管理、メディアプレビュー、クロスプラットフォームの操作性を改善しました。",
+        "ko": "OrcaBox 1.4.5는 macOS(Apple Silicon / Intel) 및 Windows x64용으로 출시되었으며, 에셋 관리와 미디어 미리보기, 크로스 플랫폼 사용성을 개선했습니다."
+      },
       "generatedFrom": {
         "baseRef": "530e0a48",
         "branch": "main",
