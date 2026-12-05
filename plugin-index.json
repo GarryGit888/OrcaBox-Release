@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T04:44:51.450Z",
+  "generatedAt": "2026-12-05T07:59:52.314Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-watermark",
@@ -31,16 +31,20 @@
         "en": "Image Batch Crop"
       },
       "description": {
-        "zh": "在独立面板中把多张图片统一裁剪成同一比例，可用 AI 视觉模型定位每张图的主角中心，输出无损原图副本",
-        "en": "Batch-crop multiple images to one ratio in a standalone panel, with AI vision to locate each photo's subject center"
+        "zh": "批量裁剪图片，可从素材库选择或添加外部图片，并用 AI 视觉模型定位主角中心",
+        "en": "Batch-crop images selected from the library or added externally, with AI subject-center detection"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "OrcaBox",
-      "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-batch-crop-v1.0.0.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.image-batch-crop-v1.0.0.zip",
-      "sha256": "ebb01dc34ffc6aed108c2a25170ad4233fcf87eef0133241de2a93513444c5b1",
-      "sizeBytes": 112755
+      "minAppVersion": "1.4.6",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.image-batch-crop-v1.0.1.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.image-batch-crop-v1.0.1.zip",
+      "releaseNotes": {
+        "zh": "新增库内图片搜索多选、外部图片文件选择和拖拽导入。外部图片复制到资产库专用导入目录，原文件保持不变。",
+        "en": "Added searchable multi-select for library images plus external file selection and drag-and-drop. External images are copied into a dedicated library import folder; source files remain unchanged."
+      },
+      "sha256": "0551161efcfdf701173219f229bed106ba684c8a94919ccdcdaaf8c34d9630cb",
+      "sizeBytes": 118466
     },
     {
       "id": "com.orcabox.image-compare",
