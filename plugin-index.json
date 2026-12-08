@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T07:59:52.314Z",
+  "generatedAt": "2026-12-08T08:37:23.967Z",
   "plugins": [
+    {
+      "id": "com.orcabox.batch-stickers",
+      "name": {
+        "zh": "批量贴纸",
+        "en": "Batch Stickers"
+      },
+      "description": {
+        "zh": "为多张图片批量添加可爱 Emoji、OpenMoji 开源矢量、像素萌物、手绘插画与自定义贴纸，支持独立窗口、位置缩放旋转、模切描边、柔和投影与批量导出。",
+        "en": "Batch decorate photos with cute emojis, OpenMoji open-source vectors, pixel art, kawaii stickers, and custom images—with standalone window, die-cut stroke, drop shadow, and batch export."
+      },
+      "version": "1.0.2",
+      "author": "OrcaBox",
+      "minAppVersion": "1.4.5",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-stickers-v1.0.2.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.batch-stickers-v1.0.2.zip",
+      "releaseNotes": {
+        "zh": "v1.0.2：支持在素材库多选图片后直接点击工具栏或右键打开插件时自动带入全部选中图片，修复初始导入列表在切换图片时的重复加载问题，并内置 OpenMoji 开源矢量与像素萌物贴纸包。",
+        "en": "v1.0.2: Automatically imports all multi-selected library images when opened via toolbar or context menu, prevents duplicate re-seeding on image switch, and includes OpenMoji vector & pixel sticker packs."
+      },
+      "sha256": "af17ee6a27851a25a2ac95177812ee45a10421f722ee61521a841ea9b854c9f5",
+      "sizeBytes": 179078
+    },
     {
       "id": "com.orcabox.batch-watermark",
       "name": {
