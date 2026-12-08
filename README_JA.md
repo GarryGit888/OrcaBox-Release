@@ -4,13 +4,13 @@
 <p align="center">元ファイルを移動せず、複数のディスクやプロジェクトフォルダーに散らばった素材を検索・プレビュー・再利用できるライブラリにまとめます。</p>
 
 <p align="center">
-  <a href="./README.md"><img src="https://img.shields.io/badge/简体中文-2B2F38?style=for-the-badge&labelColor=15171C" alt="简体中文"></a>
-  <a href="./README_EN.md"><img src="https://img.shields.io/badge/English-2B2F38?style=for-the-badge&labelColor=15171C" alt="English"></a>
+  <a href="./README_ZH.md"><img src="https://img.shields.io/badge/简体中文-2B2F38?style=for-the-badge&labelColor=15171C" alt="简体中文"></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-2B2F38?style=for-the-badge&labelColor=15171C" alt="English"></a>
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-7C6FF7?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.4.5-7C6FF7?style=flat-square" alt="Version 1.4.5"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.4.5-Release-Notes.JA.md">リリースノート</a> · <a href="https://x.com/Garrykaix">X（Twitter）</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.4.5-Release-Notes.JA.md">リリースノート</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">
@@ -92,6 +92,22 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 <p><img src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron"> <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"></p>
 
 **この公開リリースリポジトリには OrcaBox の非公開ソースコードは含まれません。** インストーラー情報、公開文書、Web サイト、製品画像のみを掲載しています。問題報告は、バージョン、OS、CPU、再現手順、必要な画像やログを添えて [GitHub Issues](https://github.com/GarryGit888/OrcaBox-Release/issues) へお寄せください。
+
+## 開発者について
+
+<table>
+  <tr>
+    <td width="120" align="center" valign="top"><img src="./assets/garry-avatar.webp" width="96" alt="GarryKai"></td>
+    <td valign="top">
+      <strong>GarryKai</strong><br>
+      <sub>OrcaBox 開発者</sub><br><br>
+      映像編集者・映像ワークフロー研究者・Vibe Coder。素材管理の開発と効率的なワークフローの研究に取り組んでいます。<br><br>
+      <a href="https://x.com/Garrykaix"><img src="https://img.shields.io/badge/X-@Garrykaix-111318?style=flat-square&logo=x" alt="X"></a>
+      <a href="https://www.xiaohongshu.com/user/profile/600255b20000000001004b60"><img src="https://img.shields.io/badge/Xiaohongshu-GarryKai-FF2442?style=flat-square" alt="Xiaohongshu"></a>
+      <a href="https://space.bilibili.com/11074718"><img src="https://img.shields.io/badge/Bilibili-GarryKai-00A1D6?style=flat-square&logo=bilibili&logoColor=white" alt="Bilibili"></a>
+    </td>
+  </tr>
+</table>
 
 ---
 <p align="center">Copyright 2024-2026 OrcaBox. All rights reserved.</p>

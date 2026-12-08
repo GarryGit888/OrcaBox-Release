@@ -4,13 +4,13 @@
 <p align="center">원본 파일을 옮기지 않고 여러 디스크와 프로젝트 폴더에 흩어진 에셋을 검색, 미리보기, 재사용할 수 있는 라이브러리로 정리합니다.</p>
 
 <p align="center">
-  <a href="./README.md"><img src="https://img.shields.io/badge/简体中文-2B2F38?style=for-the-badge&labelColor=15171C" alt="简体中文"></a>
-  <a href="./README_EN.md"><img src="https://img.shields.io/badge/English-2B2F38?style=for-the-badge&labelColor=15171C" alt="English"></a>
+  <a href="./README_ZH.md"><img src="https://img.shields.io/badge/简体中文-2B2F38?style=for-the-badge&labelColor=15171C" alt="简体中文"></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-2B2F38?style=for-the-badge&labelColor=15171C" alt="English"></a>
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-2B2F38?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-7C6FF7?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.4.5-7C6FF7?style=flat-square" alt="Version 1.4.5"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.5-Release-Notes.KO.md">릴리스 노트</a> · <a href="https://x.com/Garrykaix">X(트위터)</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.5-Release-Notes.KO.md">릴리스 노트</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 로컬 에셋 라이브러리">
@@ -92,6 +92,22 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 <p><img src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron"> <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"></p>
 
 **이 공개 릴리스 저장소에는 OrcaBox의 비공개 소스 코드가 포함되지 않습니다.** 설치 파일 정보, 공개 문서, 웹사이트와 제품 이미지 자료만 제공합니다. 문제를 제보할 때는 버전, 운영체제와 CPU, 재현 단계, 필요한 이미지 또는 로그를 [GitHub Issues](https://github.com/GarryGit888/OrcaBox-Release/issues)에 첨부해 주세요.
+
+## 개발자 소개
+
+<table>
+  <tr>
+    <td width="120" align="center" valign="top"><img src="./assets/garry-avatar.webp" width="96" alt="GarryKai"></td>
+    <td valign="top">
+      <strong>GarryKai</strong><br>
+      <sub>OrcaBox 개발자</sub><br><br>
+      영상 편집자·영상 워크플로 연구자·Vibe Coder. 에셋 관리 개발과 효율적인 워크플로 연구에 집중합니다.<br><br>
+      <a href="https://x.com/Garrykaix"><img src="https://img.shields.io/badge/X-@Garrykaix-111318?style=flat-square&logo=x" alt="X"></a>
+      <a href="https://www.xiaohongshu.com/user/profile/600255b20000000001004b60"><img src="https://img.shields.io/badge/Xiaohongshu-GarryKai-FF2442?style=flat-square" alt="Xiaohongshu"></a>
+      <a href="https://space.bilibili.com/11074718"><img src="https://img.shields.io/badge/Bilibili-GarryKai-00A1D6?style=flat-square&logo=bilibili&logoColor=white" alt="Bilibili"></a>
+    </td>
+  </tr>
+</table>
 
 ---
 <p align="center">Copyright 2024-2026 OrcaBox. All rights reserved.</p>
