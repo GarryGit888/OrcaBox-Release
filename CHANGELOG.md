@@ -1,5 +1,14 @@
 # Release Notes
 
+## 1.4.7 - 2026-12-11
+
+- 修复 SVG Emoji 触发闪退：Markdown、Office 与其他 SVG 缩略图包含 Emoji 变体选择符时，Sharp/libvips 的 Pango 字体回退可能触发 `EXC_BREAKPOINT (SIGTRAP)` 并终止 OrcaBox。
+- 保护原始文档内容：生成 Markdown 缩略图时只清理预览副本中的字体变体选择符，不修改用户原始文档。
+- 修复素材重复卡片：资源库刷新、目录切换或临时占位结果交接时，同一个素材会重复进入网格或列表并触发 React duplicate key；现在会在展示层稳定去重。
+- 修复后台索引目录错误：内容身份哈希任务不再把失效目录路径当作普通文件读取，也不会反复产生 `EISDIR`；目录路径会标记为缺失，并在下一次扫描时恢复。
+- macOS 提供 Apple Silicon 与 Intel 两份 DMG；对应架构的 ZIP 保留为应用自动更新载荷。当前包未签名，首次打开可能需要在“隐私与安全性”中确认。
+- 本期不发布 Windows 安装包；Windows 版本将在独立 Windows 环境构建和验收后另行发布。
+
 ## 1.4.6 - 2026-12-11
 
 - macOS 提供 Apple Silicon 与 Intel 两份 DMG；对应架构的 ZIP 保留为应用自动更新载荷。当前包未签名，首次打开可能需要在“隐私与安全性”中确认。

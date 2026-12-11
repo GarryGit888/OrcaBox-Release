@@ -54,13 +54,12 @@ $:
               "OrcaBox-${version}-x64.dmg.blockmap" \
               "OrcaBox-${version}-x64-mac.zip" \
               "OrcaBox-${version}-x64-mac.zip.blockmap" \
-              "OrcaBox-${version}-win-x64-Setup.exe" \
-              "OrcaBox-${version}-win-x64-Setup.exe.blockmap" \
-              "OrcaBox-${version}-win-x64-Portable.exe" \
-              "latest.yml" \
               "latest-mac.yml" \
               "OrcaBox-${version}-Release-Notes.md" \
-              "OrcaBox-Chrome-Extension-${version}.zip"; do
+              "OrcaBox-${version}-User-Update-Log.md" \
+              "OrcaBox-${version}-macOS-Build-Record.md" \
+              "OrcaBox-Chrome-Extension-${version}.zip" \
+              "OrcaBox-${version}-Offline-Video-Review.zip"; do
               fetch "${asset}"
             done
             notes="OrcaBox-${version}-Release-Notes.md"

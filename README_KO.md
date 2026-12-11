@@ -9,8 +9,8 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-2B2F38?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-7C6FF7?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/Release-v1.4.6-7C6FF7?style=flat-square" alt="Version 1.4.6"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.6">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.6">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.6-Release-Notes.KO.md">릴리스 노트</a></p>
+<p align="center"><img src="https://img.shields.io/badge/Release-v1.4.7-7C6FF7?style=flat-square" alt="Version 1.4.7"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.7">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.7">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.4.7-Release-Notes.KO.md">릴리스 노트</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 로컬 에셋 라이브러리">
@@ -35,11 +35,11 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 - 온디바이스 AI 기반 시각 분석, 스마트 태그와 색상 검색, 선택형 원격 API 연결.
 - 안정적인 Lottie 라이브 미리보기, 오디오 파형과 연속 재생.
 - 플러그인 관리, 브라우저 수집, 변환 도구와 DaVinci Resolve 연동.
-- Apple Silicon, Intel Mac, Windows x64를 지원합니다. 1.4.6 패키지는 macOS 두 아키텍처와 Windows x64 모두 출시되었습니다.
+- Apple Silicon, Intel Mac, Windows x64를 지원합니다. 1.4.7은 macOS 두 아키텍처용으로 출시하며 Windows 버전은 Windows 환경에서 별도로 빌드하고 검증합니다.
 
 ## 최근 주요 업데이트
 
-아래 기능은 v1.4.6에 정식 출시되었습니다. 자세한 내용은 [릴리스 노트](./docs/release-notes/OrcaBox-1.4.6-Release-Notes.KO.md)를 참고하세요.
+v1.4.7은 macOS 안정성 수정 릴리스입니다. 기존 주요 기능과 함께 SVG 미리보기 충돌, 중복 카드, 백그라운드 인덱스 디렉터리 오류를 수정했습니다. 자세한 내용은 [릴리스 노트](./docs/release-notes/OrcaBox-1.4.7-Release-Notes.KO.md)를 참고하세요.
 
 - **네트워크 영상 다운로더** — 독립 패널에 YouTube / Bilibili / 더우인(抖音) / 샤오홍슈 / Instagram 링크를 한꺼번에 붙여넣어 다운로드합니다. 카드별 해상도 선택이 가능하고, 다운로드한 파일은 자동으로 라이브러리에 들어옵니다. 엔진 자동 설치, 이어받기, 4K 다운로드 지원.
 - **샤오홍슈 노트 일괄 가져오기** — 노트 링크 하나로 노트의 모든 이미지와 Live Photo를 한 번에 가져옵니다. 로그인 후에는 워터마크 없는 원본 이미지를 저장합니다.
@@ -82,9 +82,10 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 | 플랫폼 | 다운로드 |
 | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-arm64.dmg) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-x64.dmg) |
-| Windows x64 | [설치 프로그램](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-win-x64-Setup.exe) / [포터블](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-win-x64-Portable.exe) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64.dmg) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64.dmg) |
+
+이번 릴리스에는 Windows 패키지가 포함되지 않습니다. Windows 버전은 Windows 환경에서 빌드와 검증을 마친 뒤 별도로 공개합니다.
 
 ## 개발 언어와 기술 스택
 

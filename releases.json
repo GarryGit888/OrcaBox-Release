@@ -1,7 +1,100 @@
 {
-  "updatedAt": "2026-12-05",
-  "current": "1.4.6",
+  "updatedAt": "2026-12-11",
+  "current": "1.4.7",
   "releases": [
+    {
+      "version": "1.4.7",
+      "displayVersion": "1.4.7",
+      "date": "2026-12-11",
+      "tag": "v1.4.7",
+      "title": "OrcaBox 1.4.7",
+      "summary": "本版本修复特殊 SVG 缩略图引发的原生闪退、素材重复卡片和后台内容身份补全读取目录错误，提升文档预览、素材网格与索引稳定性。",
+      "summaryI18n": {
+        "en": "Fixes native crashes from special SVG thumbnails, duplicate asset cards, and background index directory errors, improving document preview, asset grid, and indexing stability.",
+        "ja": "特殊な SVG サムネイルによるネイティブクラッシュ、重複カード、バックグラウンド索引のディレクトリエラーを修正し、文書プレビュー、素材グリッド、索引の安定性を改善しました。",
+        "ko": "특수 SVG 썸네일의 네이티브 충돌, 중복 에셋 카드, 백그라운드 인덱스 디렉터리 오류를 수정하여 문서 미리보기, 에셋 그리드, 인덱스 안정성을 개선했습니다."
+      },
+      "generatedFrom": {
+        "baseRef": "78c0b68f",
+        "branch": "1.4.7",
+        "commitCount": 3,
+        "changedFileCount": 18
+      },
+      "categories": {
+        "features": [],
+        "improvements": [
+          {
+            "text": "隔离特殊 SVG 缩略图处理并稳定素材网格与后台索引流程",
+            "commit": "502c9fd",
+            "date": "2026-12-11"
+          }
+        ],
+        "fixes": [
+          {
+            "text": "修复 Markdown、Office 与其他 SVG 缩略图中的 Emoji 变体选择符触发 libvips/Pango 原生闪退",
+            "commit": "a54b119",
+            "date": "2026-12-11"
+          },
+          {
+            "text": "修复资源库刷新、目录切换或占位结果交接时同一素材重复进入网格并触发 React duplicate key",
+            "commit": "502c9fd",
+            "date": "2026-12-11"
+          },
+          {
+            "text": "修复内容身份哈希任务把失效目录路径当作普通文件读取并反复产生 EISDIR",
+            "commit": "502c9fd",
+            "date": "2026-12-11"
+          }
+        ],
+        "engineering": [
+          {
+            "text": "新增 SVG 预览崩溃、素材网格去重与目录内容哈希回归测试",
+            "commit": "502c9fd",
+            "date": "2026-12-11"
+          },
+          {
+            "text": "同步 1.4.7 新增功能记录、界面示意与发行说明",
+            "commit": "502c9fd",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "changedAreas": [
+        {
+          "area": "src",
+          "count": 13
+        },
+        {
+          "area": "doc",
+          "count": 1
+        },
+        {
+          "area": "docs",
+          "count": 1
+        },
+        {
+          "area": "extensions",
+          "count": 1
+        },
+        {
+          "area": "package-lock.json",
+          "count": 1
+        },
+        {
+          "area": "package.json",
+          "count": 1
+        }
+      ],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.7",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.7",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64-mac.zip",
+        "browserExtension": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/v1.4.7/OrcaBox-Chrome-Extension-1.4.7.zip"
+      }
+    },
     {
       "version": "1.4.6",
       "displayVersion": "1.4.6",
