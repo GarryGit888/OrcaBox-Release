@@ -654,6 +654,10 @@
             <button class="lang-option" type="button" role="menuitem" data-lang="en">🇺🇸 English</button>
             <button class="lang-option" type="button" role="menuitem" data-lang="ja">🇯🇵 日本語</button>
             <button class="lang-option" type="button" role="menuitem" data-lang="ko">🇰🇷 한국어</button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="es">🇪🇸 Español</button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="fr">🇫🇷 Français</button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="de">🇩🇪 Deutsch</button>
           </div>
         </div>
       </div>
@@ -707,7 +711,7 @@
     const langDrop = document.getElementById('langDrop')
     const langSwitch = document.querySelector('.lang-switch')
 
-    const langLabels = { zh: '中', en: 'EN', ja: '日', ko: '한' }
+    const langLabels = { zh: '中', en: 'EN', ja: '日', ko: '한', ru: 'RU', es: 'ES', fr: 'FR', de: 'DE' }
 
     const i18n = {
       zh: {
@@ -876,6 +880,9 @@
       },
     }
 
+    // 新增语言在完整译文发布前安全回退英文，避免切换后出现空白内容。
+    Object.assign(i18n, { ru: i18n.en, es: i18n.en, fr: i18n.en, de: i18n.en })
+
     const groupKeys = ['features', 'improvements', 'fixes']
     // [data key, 固定标签（与语言无关）, 是否主按钮]
     const publicLinks = [
@@ -909,6 +916,10 @@
       if (nav.startsWith('zh')) return 'zh'
       if (nav.startsWith('ja')) return 'ja'
       if (nav.startsWith('ko')) return 'ko'
+      if (nav.startsWith('ru')) return 'ru'
+      if (nav.startsWith('es')) return 'es'
+      if (nav.startsWith('fr')) return 'fr'
+      if (nav.startsWith('de')) return 'de'
       return 'en'
     }
 
@@ -1108,7 +1119,7 @@
     applyLang(currentLang)
     applyTheme(document.documentElement.dataset.theme || 'dark', false)
 
-    fetch('releases.json?v=1.4.5c', { cache: 'no-store' })
+    fetch('releases.json?v=1.4.6c', { cache: 'no-store' })
       .then((response) => response.json())
       .then((data) => {
         releasesData = Array.isArray(data.releases) ? data.releases : []

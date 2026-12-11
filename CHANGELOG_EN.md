@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.4.6 - 2026-12-11
+
+- macOS ships separate Apple Silicon and Intel DMGs; matching ZIP packages are retained as the in-app automatic updater payload. The current packages are unsigned and may require approval in Privacy & Security on first launch.
+- Windows x64 installer and portable builds are available. The installer is per-user by default and permits a custom directory. If you see "推理引擎无法启动", please report the full error text including the exit code.
+
 ## 1.4.5 - 2026-12-03
 
 - 批量 AI 标签审查：支持多选素材后统一查看、审查并采纳 AI 标签建议。

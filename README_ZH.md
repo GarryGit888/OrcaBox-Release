@@ -11,13 +11,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/当前版本-v1.4.5-7C6FF7?style=flat-square" alt="Version 1.4.5">
+  <img src="https://img.shields.io/badge/当前版本-v1.4.6-7C6FF7?style=flat-square" alt="Version 1.4.6">
   <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+">
   <img src="https://img.shields.io/badge/Windows-10%2F11_x64-111318?style=flat-square&logo=windows11" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first">
 </p>
 
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.5">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.5-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.6">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.6">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.6-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 本地素材库主界面">
@@ -42,11 +42,11 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 - **端侧 AI**：在本机进行视觉分析、智能标签、语义检索和字幕生成，也可按需连接用户配置的远端 API。
 - **动态素材体验**：Lottie / JSON 动效保持实时预览，Live 图常驻动效，音频支持波形与连续播放。
 - **插件与创作联动**：插件中心按工作流启用能力；网页采集、网络视频下载、Pinterest 识图、听歌识曲等插件即装即用；DaVinci Resolve 一键导入、Lightroom / Bridge 星级同步。
-- **跨平台桌面端**：支持 macOS Apple Silicon、macOS Intel 和 Windows x64；当前 1.4.5 已覆盖 macOS 双架构与 Windows x64。
+- **跨平台桌面端**：支持 macOS Apple Silicon、macOS Intel 和 Windows x64；当前 1.4.6 已覆盖 macOS 双架构与 Windows x64。
 
 ## 近期重磅更新
 
-以下产品能力持续支持 macOS 与 Windows；1.4.5 已覆盖 macOS 双架构与 Windows x64，完整变更见 [更新说明](./docs/release-notes/OrcaBox-1.4.5-Release-Notes.md)。
+以下产品能力持续支持 macOS 与 Windows；1.4.6 已覆盖 macOS 双架构与 Windows x64，完整变更见 [更新说明](./docs/release-notes/OrcaBox-1.4.6-Release-Notes.md)。
 
 **网络素材采集**
 
@@ -125,13 +125,13 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 3. 等待本地索引完成，通过搜索、筛选、标签和合集开始整理。
 4. 按需启用 AI、浏览器采集、网络视频下载、Pinterest 识图或剪辑软件联动功能。
 
-## 下载 OrcaBox 1.4.5
+## 下载 OrcaBox 1.4.6
 
 | 平台 | 主下载 | 备用下载 |
 | --- | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5) |
-| Windows x64 | [安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Setup.exe) / [免安装版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.5/OrcaBox-1.4.5-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.5) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.6) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.6) |
+| Windows x64 | [安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-win-x64-Setup.exe) / [免安装版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.6/OrcaBox-1.4.6-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.6) |
 
 > macOS 当前提供未签名测试包，首次启动时可能需要在“系统设置 - 隐私与安全性”中确认打开。请从上方官方发行页下载，并核对发行页中的校验信息。
 
