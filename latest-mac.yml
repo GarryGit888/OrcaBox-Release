@@ -1,0 +1,35 @@
+version: 1.4.7
+files:
+  - url: OrcaBox-1.4.7-arm64-mac.zip
+    sha512: c4kNc4LgTxN8PkpFlGyaIpq/UraWm7WxzlVDmnS3QY90bGpFRTB4cbJSTABDNYTmHK5p2D/b2vIYXNqRpknuGA==
+    size: 299235146
+  - url: OrcaBox-1.4.7-arm64.dmg
+    sha512: T+kzuRdIY/y+GdeHwnEsXVu26emXO4LUa6GxbZ6zuv6q5Ds3NZIo+vnH/Pfhl1yWfXz6y/jK/u2NbcxT18vrBg==
+    size: 309001251
+  - url: OrcaBox-1.4.7-x64-mac.zip
+    sha512: ovARow9vQm44y55V6BrGvqmm0QVwN3oRAEo2cwDrlsCqlbsc3pihDkDDWmFuWDnRzrk6n+eiGQTtTqVCqX/xvA==
+    size: 283647759
+  - url: OrcaBox-1.4.7-x64.dmg
+    sha512: 7993bItL0cDpv5vM6sSgJRAZ+j3EYfgufQPEbG0fT7zdu67Mc7vqc+yAxlAj7Gwo9tPuPzbEVsqzhpz9MXVj6g==
+    size: 293355727
+releaseDate: '2026-12-11T13:54:38.791Z'
+releaseNotes: |-
+  # OrcaBox 1.4.7 发行说明
+
+  发布日期：2026-12-11
+
+  > 本版本修复 macOS 上特殊字符 SVG 缩略图触发 libvips/Pango 原生崩溃、资源库重复素材卡片和后台内容身份补全读取目录错误的问题，提升文档预览、素材网格与后台索引稳定性。本期仅发布 macOS 双架构安装包。
+
+  ## 问题修复
+
+  - **修复 SVG Emoji 触发闪退**：Markdown、Office 与其他 SVG 缩略图包含 Emoji 变体选择符时，Sharp/libvips 的 Pango 字体回退可能触发 `EXC_BREAKPOINT (SIGTRAP)` 并终止 OrcaBox。现在 SVG 栅格化在隔离任务中完成，拖拽图标先转换为安全的 PNG/WebP 中间结果，单个异常文件不会再终止主进程。
+  - **保护原始文档内容**：生成 Markdown 缩略图时只清理预览副本中的字体变体选择符，不修改用户原始文档。
+  - **修复素材重复卡片**：资源库刷新、目录切换或临时占位结果交接时，同一个素材会重复进入网格或列表并触发 React duplicate key；现在会在展示层稳定去重。
+  - **修复后台索引目录错误**：内容身份哈希任务不再把失效目录路径当作普通文件读取，也不会反复产生 `EISDIR`；目录路径会标记为缺失，并在下一次扫描时恢复。
+
+  ## 工程与文档
+
+  - 新增 SVG 预览崩溃回归测试，覆盖 `⚠️`、SVG 标记识别与 Markdown 缩略图清理。
+  - 新增素材网格去重回归测试。
+  - 新增目录路径内容哈希保护回归测试。
+  - 新增 1.4.7「新增功能」记录与界面示意。
