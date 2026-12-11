@@ -1,0 +1,80 @@
+name: Mirror macOS release from CNB
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version without the v prefix
+        required: true
+        type: string
+      confirm:
+        description: Type mirror to confirm
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    if: ${{ inputs.confirm == 'mirror' }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      RELEASE_REPOSITORY: ${{ github.repository }}
+      CNB_RELEASE_BASE: https://cnb.cool/garrykai/orcabox-release/-/releases/download
+
+    steps:
+      - name: Download macOS packages from CNB
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          assets=(
+            "OrcaBox-${VERSION}-arm64.dmg"
+            "OrcaBox-${VERSION}-arm64-mac.zip"
+            "OrcaBox-${VERSION}-x64.dmg"
+            "OrcaBox-${VERSION}-x64-mac.zip"
+          )
+          for asset in "${assets[@]}"; do
+            curl --fail --location --retry 5 --retry-all-errors \
+              --continue-at - \
+              --output "assets/${asset}" \
+              "${CNB_RELEASE_BASE}/v${VERSION}/${asset}"
+          done
+
+      - name: Verify downloaded package hashes
+        run: |
+          set -euo pipefail
+          expected="$(mktemp)"
+          curl --fail --location --retry 5 --retry-all-errors \
+            --output "${expected}" \
+            "${CNB_RELEASE_BASE}/v${VERSION}/SHA256SUMS-${VERSION}-macos.txt"
+          cd assets
+          grep -E "  OrcaBox-${VERSION}-(arm64|x64)(-mac)?\\.(dmg|zip)$" "${expected}" \
+            | sha256sum --check --strict
+
+      - name: Upload packages to GitHub Release
+        run: |
+          set -euo pipefail
+          for asset in assets/*; do
+            gh release upload "v${VERSION}" "${asset}" \
+              --repo "${RELEASE_REPOSITORY}" \
+              --clobber
+          done
+
+      - name: Verify GitHub Release package set
+        run: |
+          set -euo pipefail
+          gh release view "v${VERSION}" \
+            --repo "${RELEASE_REPOSITORY}" \
+            --json tagName,isDraft,assets > release.json
+          jq -e '.tagName == "v'"${VERSION}"'"' release.json >/dev/null
+          jq -e '.isDraft == true' release.json >/dev/null
+          for asset in assets/*; do
+            name="$(basename "${asset}")"
+            expected="$(stat -c '%s' "${asset}")"
+            actual="$(jq -er --arg name "${name}" '.assets[] | select(.name == $name) | .size' release.json)"
+            test "${actual}" = "${expected}"
+          done
