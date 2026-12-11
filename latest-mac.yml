@@ -1,15 +1,15 @@
 version: 1.4.7
 files:
-  - url: OrcaBox-1.4.7-arm64-mac.zip
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64-mac.zip
     sha512: c4kNc4LgTxN8PkpFlGyaIpq/UraWm7WxzlVDmnS3QY90bGpFRTB4cbJSTABDNYTmHK5p2D/b2vIYXNqRpknuGA==
     size: 299235146
-  - url: OrcaBox-1.4.7-arm64.dmg
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64.dmg
     sha512: T+kzuRdIY/y+GdeHwnEsXVu26emXO4LUa6GxbZ6zuv6q5Ds3NZIo+vnH/Pfhl1yWfXz6y/jK/u2NbcxT18vrBg==
     size: 309001251
-  - url: OrcaBox-1.4.7-x64-mac.zip
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64-mac.zip
     sha512: ovARow9vQm44y55V6BrGvqmm0QVwN3oRAEo2cwDrlsCqlbsc3pihDkDDWmFuWDnRzrk6n+eiGQTtTqVCqX/xvA==
     size: 283647759
-  - url: OrcaBox-1.4.7-x64.dmg
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64.dmg
     sha512: 7993bItL0cDpv5vM6sSgJRAZ+j3EYfgufQPEbG0fT7zdu67Mc7vqc+yAxlAj7Gwo9tPuPzbEVsqzhpz9MXVj6g==
     size: 293355727
 releaseDate: '2026-12-11T13:54:38.791Z'
