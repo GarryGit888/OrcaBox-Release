@@ -41,11 +41,11 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 - **端侧 AI**：在本机进行视觉分析、智能标签、语义检索和字幕生成，也可按需连接用户配置的远端 API。
 - **动态素材体验**：Lottie / JSON 动效保持实时预览，Live 图常驻动效，音频支持波形与连续播放。
 - **插件与创作联动**：插件中心按工作流启用能力；网页采集、网络视频下载、Pinterest 识图、听歌识曲等插件即装即用；DaVinci Resolve 一键导入、Lightroom / Bridge 星级同步。
-- **跨平台桌面端**：支持 macOS Apple Silicon、macOS Intel 和 Windows x64；1.4.7 本期发布 macOS 双架构，Windows 版本将在独立 Windows 环境构建和验收后另行发布。
+- **跨平台桌面端**：支持 macOS Apple Silicon、macOS Intel 和 Windows x64。
 
 ## 近期重磅更新
 
-1.4.7 是 macOS 稳定性修复版本，完整变更见 [更新说明](./docs/release-notes/OrcaBox-1.4.7-Release-Notes.md)。
+1.4.8 新增 Agent 生图、悬浮设置和 DPX 静帧预览。详见 [更新说明](./docs/release-notes/OrcaBox-1.4.8-Release-Notes.md)。
 
 **网络素材采集**
 
@@ -124,14 +124,13 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 3. 等待本地索引完成，通过搜索、筛选、标签和合集开始整理。
 4. 按需启用 AI、浏览器采集、网络视频下载、Pinterest 识图或剪辑软件联动功能。
 
-## 下载 OrcaBox 1.4.7
+## 下载 OrcaBox 1.4.8
 
 | 平台 | 主下载 | 备用下载 |
 | --- | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.7) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.7) |
-
-> 本期仅提供 macOS 安装包；Windows 版本将在独立 Windows 环境构建和验收后另行发布。macOS 当前为未签名测试包，首次启动时可能需要在“系统设置 - 隐私与安全性”中确认打开。请从上方官方发行页下载，并核对发行页中的校验信息。
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
+| Windows x64 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
 
 ## 技术语言与桌面技术栈
 

@@ -35,7 +35,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 - 端末内 AI による画像分析、スマートタグ、カラー検索と、任意の外部 API 接続。
 - 安定した Lottie ライブプレビュー、音声波形、連続再生。
 - プラグイン管理、ブラウザー収集、変換ツール、DaVinci Resolve 連携。
-- Apple Silicon、Intel Mac、Windows x64 に対応します。1.4.7 は macOS 両アーキテクチャ向けを公開し、Windows 版は Windows 環境で別途ビルド・検証します。
+- Apple Silicon、Intel Mac、Windows x64 に対応します。
 
 ## 最近のハイライト
 
@@ -85,7 +85,7 @@ v1.4.8 は macOS の安定性修正リリースです。既存の主要機能に
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64.dmg) |
 
-今回のリリースには Windows パッケージは含まれません。Windows 版は Windows 環境でビルドと検証を行った後、別途公開します。
+Windows x64 1.4.8 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe) を利用できます。
 
 ## 使用言語と技術スタック
 

@@ -115,6 +115,8 @@
         }
       ],
       "links": {
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe",
         "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8",
         "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8",
         "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg",

@@ -35,11 +35,11 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 - On-device AI for visual analysis, smart tags, semantic retrieval, and subtitle generation, with optional user-configured remote APIs.
 - Live Lottie previews, persistent Live Photo motion, and continuous audio waveforms.
 - Plugin Center with workflow-scoped capabilities: network video downloading, Pinterest visual search, song recognition, web capture, and DaVinci Resolve / Lightroom / Bridge integrations.
-- Desktop support for Apple Silicon, Intel Mac, and Windows x64. Version 1.4.8 ships Apple Silicon and Intel Mac packages; the Windows build is prepared separately in a Windows environment.
+- Desktop support for Apple Silicon, Intel Mac, and Windows x64.
 
 ## Recent Releases Highlights
 
-OrcaBox 1.4.8 is a macOS stability release for Apple Silicon and Intel Macs. It fixes SVG preview crashes, duplicate asset cards, and background index directory errors. Windows packages are not part of this release and will be published separately after a Windows build and acceptance pass. See the [release notes](./docs/release-notes/OrcaBox-1.4.8-Release-Notes.md) for full details.
+OrcaBox 1.4.8 adds Agent image generation, floating settings, and DPX still previews. See the [release notes](./docs/release-notes/OrcaBox-1.4.8-Release-Notes.EN.md).
 
 **Web asset capture**
 
@@ -123,8 +123,7 @@ Capabilities vary by format, operating system, and local media runtime. Video pr
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
-
-> This release provides macOS packages only. Windows packages will be published separately after the Windows build and acceptance pass. Current macOS packages are unsigned test builds. On first launch, macOS may require approval in System Settings > Privacy & Security. Download only from the official release pages above and verify checksums when available.
+| Windows x64 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
 
 ## Languages and Desktop Stack
 

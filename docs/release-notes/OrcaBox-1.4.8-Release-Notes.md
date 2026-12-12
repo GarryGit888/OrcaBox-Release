@@ -36,10 +36,11 @@
 | --- | --- |
 | macOS Apple Silicon | [DMG 手动安装](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg) / [ZIP 应用内更新载荷](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64-mac.zip) |
 | macOS Intel | [DMG 手动安装](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64.dmg) / [ZIP 应用内更新载荷](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64-mac.zip) |
+| Windows x64 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe) / [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe) |
 
 ## 平台说明
 
-- 本次公开发行仅提供 macOS Apple Silicon 与 Intel 安装包。Windows x64 安装器和 Portable 包虽已构建并完成基础启动检查，但交互式安装向导和应用内重启安装尚未验收，因此不列入本次公开下载，也不附 Windows 更新清单。
+- Windows x64 的 NSIS 安装器按当前用户安装并支持自定义目录。已安装版可从「帮助与支持 → 检查更新」获取更新，Portable 版可手动替换。两种 Windows 包均未进行 Authenticode 签名，可在发行页核对 SHA-256。
 - 尚未在旧版 macOS 客户端上完成应用内升级的端到端验收；实际安装包和更新 feed 校验结果以构建记录为准。
 - 可通过「帮助与支持」提交反馈，请附上系统版本、OrcaBox 版本与复现步骤。
 

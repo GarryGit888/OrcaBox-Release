@@ -19,7 +19,7 @@ Release date: 2026-12-12
 ## Platform notes
 
 - macOS ships separate Apple Silicon and Intel DMGs; matching ZIP packages are retained as the in-app automatic updater payload. The current packages are unsigned and may require approval in Privacy & Security on first launch.
-- Windows packages are not part of this release. A Windows build will be published separately after it is built and accepted in a Windows environment.
+- Windows x64 is available as a per-user NSIS installer and a Portable build. Installed copies update from Help & Support → Check for updates. Portable copies update by manual replacement.
 
 | Platform | Download |
 | --- | --- |
