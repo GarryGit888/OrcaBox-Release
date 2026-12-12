@@ -1,0 +1,45 @@
+name: Promote verified Windows 1.4.8 assets
+on:
+  push:
+    branches: [codex/windows-148-release-assets]
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify draft assets and publish Windows downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir assets
+          cd assets
+          draft=479657218
+          gh api "repos/$GH_REPO/releases/$draft" > draft.json
+          jq -e '.draft and .tag_name == "v1.4.8-windows-pending"' draft.json >/dev/null
+          gh release view v1.4.8 --json isDraft,tagName --jq '.tagName == "v1.4.8" and (.isDraft | not)' | grep -Fx true
+          files=(SHA256SUMS-1.4.8-windows.txt latest.yml OrcaBox-1.4.8-win-x64-Setup.exe
+            OrcaBox-1.4.8-win-x64-Setup.exe.blockmap OrcaBox-1.4.8-win-x64-Portable.exe
+            OrcaBox-1.4.8-Release-Notes.md OrcaBox-1.4.8-Windows-Build-Record.md
+            OrcaBox-1.4.7-win-x64-Setup.exe.blockmap)
+          for file in "${files[@]}"; do
+            id=$(jq -er --arg f "$file" '.assets[] | select(.name == $f and .state == "uploaded") | .id' draft.json)
+            hash=$(jq -er --arg f "$file" '.assets[] | select(.name == $f) | .digest | sub("^sha256:"; "")' draft.json)
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$file"
+            printf '%s  %s\n' "$hash" "$file" | sha256sum --check
+          done
+          sha256sum --check SHA256SUMS-1.4.8-windows.txt
+          grep -Fx 'version: 1.4.8' latest.yml
+          grep -F 'OrcaBox-1.4.8-win-x64-Setup.exe' latest.yml
+          gh release upload v1.4.8 OrcaBox-1.4.8-win-x64-Setup.exe OrcaBox-1.4.8-win-x64-Setup.exe.blockmap OrcaBox-1.4.8-win-x64-Portable.exe OrcaBox-1.4.8-Windows-Build-Record.md OrcaBox-1.4.7-win-x64-Setup.exe.blockmap
+          gh release download v1.4.8 -p SHA256SUMS-1.4.8-macos.txt
+          sed -i '/  OrcaBox-1\.4\.8-Release-Notes\.md$/d' SHA256SUMS-1.4.8-macos.txt
+          sha256sum OrcaBox-1.4.8-Release-Notes.md >> SHA256SUMS-1.4.8-macos.txt
+          gh release upload v1.4.8 --clobber OrcaBox-1.4.8-Release-Notes.md SHA256SUMS-1.4.8-macos.txt
+          gh release edit v1.4.8 --notes-file OrcaBox-1.4.8-Release-Notes.md
+          gh release upload v1.4.8 SHA256SUMS-1.4.8-windows.txt latest.yml
+          gh release view v1.4.8 --json assets --jq '.assets[] | [.name,.size,.state] | @tsv'
