@@ -1,35 +1,37 @@
-version: 1.4.7
+version: 1.4.8
 files:
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64-mac.zip
-    sha512: c4kNc4LgTxN8PkpFlGyaIpq/UraWm7WxzlVDmnS3QY90bGpFRTB4cbJSTABDNYTmHK5p2D/b2vIYXNqRpknuGA==
-    size: 299235146
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-arm64.dmg
-    sha512: T+kzuRdIY/y+GdeHwnEsXVu26emXO4LUa6GxbZ6zuv6q5Ds3NZIo+vnH/Pfhl1yWfXz6y/jK/u2NbcxT18vrBg==
-    size: 309001251
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64-mac.zip
-    sha512: ovARow9vQm44y55V6BrGvqmm0QVwN3oRAEo2cwDrlsCqlbsc3pihDkDDWmFuWDnRzrk6n+eiGQTtTqVCqX/xvA==
-    size: 283647759
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.7/OrcaBox-1.4.7-x64.dmg
-    sha512: 7993bItL0cDpv5vM6sSgJRAZ+j3EYfgufQPEbG0fT7zdu67Mc7vqc+yAxlAj7Gwo9tPuPzbEVsqzhpz9MXVj6g==
-    size: 293355727
-releaseDate: '2026-12-11T13:54:38.791Z'
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64-mac.zip
+    sha512: 6DeLKyl0120v9qU2S09tXaa0tvRRDf/bANg1sOfHXQEiwvmSAeeEFgGLM+bIuC98bl0fB6DjMkogu/Oj9/Dw3g==
+    size: 298368842
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-arm64.dmg
+    sha512: pzAQAGCH0cvXi2QxIBJO0GfwLfnEeYHtGx5G8+PMfz37h3txipxYZTbiTA14zcJ5vbvCLooXlx2Fk0/FeBg1yw==
+    size: 308037878
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64-mac.zip
+    sha512: qoIXvORFjvzQuTh0YtrgZvYaoosuIrb7n0kAXHBXUqw0aRdgGZDA5e0bWvr9BbrhHbbXT0a0gzfOI2QfH0quGQ==
+    size: 283670759
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-x64.dmg
+    sha512: 7aP16SO7FQBr3UrJ6kl0SI/oqWMD7pEs5xSrDK0hdFOQsw+uOrrL3CAISGFJ3nFTiGdaW+wVdX/q46DcM0kSjw==
+    size: 293331463
+releaseDate: '2026-12-12T17:19:53.522Z'
 releaseNotes: |-
-  # OrcaBox 1.4.7 发行说明
+  # OrcaBox 1.4.8 发行说明
 
-  发布日期：2026-12-11
+  发布日期：2026-12-13
 
-  > 本版本修复 macOS 上特殊字符 SVG 缩略图触发 libvips/Pango 原生崩溃、资源库重复素材卡片和后台内容身份补全读取目录错误的问题，提升文档预览、素材网格与后台索引稳定性。本期仅发布 macOS 双架构安装包。
+  > 新增素材 Agent 图片生成和保存，改进设置与来源目录操作，并修复 DPX 静帧预览中的比例和 SDR 色彩问题。
+
+  ## 新增功能
+
+  - **素材 Agent 图片生成**：为远程端点启用图片生成能力后，可在素材 Agent 中描述画面并生成图片。回复中的「保存到素材库」会把结果加入 AI 素材库，不会覆盖原图片。提示词和附带的参考图会发送到所选模型服务，费用与数据处理方式取决于服务商和账户方案。
+  - **DPX 静帧预览**：读取 DPX 方向和像素比例元数据，网格与预览按对应画幅显示素材。
+
+  ## 优化改进
+
+  - **设置浮层**：设置现在显示在主窗口上方，可在左侧导航切换分区，按 Esc 或点击背景关闭。macOS 与 Windows 共用此交互。
+  - **嵌套来源目录移回根层**：将嵌套文件夹拖至所属来源根节点，可把它和其中内容移回根层；资产库会同步更新索引路径。
 
   ## 问题修复
 
-  - **修复 SVG Emoji 触发闪退**：Markdown、Office 与其他 SVG 缩略图包含 Emoji 变体选择符时，Sharp/libvips 的 Pango 字体回退可能触发 `EXC_BREAKPOINT (SIGTRAP)` 并终止 OrcaBox。现在 SVG 栅格化在隔离任务中完成，拖拽图标先转换为安全的 PNG/WebP 中间结果，单个异常文件不会再终止主进程。
-  - **保护原始文档内容**：生成 Markdown 缩略图时只清理预览副本中的字体变体选择符，不修改用户原始文档。
-  - **修复素材重复卡片**：资源库刷新、目录切换或临时占位结果交接时，同一个素材会重复进入网格或列表并触发 React duplicate key；现在会在展示层稳定去重。
-  - **修复后台索引目录错误**：内容身份哈希任务不再把失效目录路径当作普通文件读取，也不会反复产生 `EISDIR`；目录路径会标记为缺失，并在下一次扫描时恢复。
-
-  ## 工程与文档
-
-  - 新增 SVG 预览崩溃回归测试，覆盖 `⚠️`、SVG 标记识别与 Markdown 缩略图清理。
-  - 新增素材网格去重回归测试。
-  - 新增目录路径内容哈希保护回归测试。
-  - 新增 1.4.7「新增功能」记录与界面示意。
+  - 修复 DaVinci Resolve 导出的 DPX 静帧预览比例和 SDR 色彩不正确的问题。缩略图与预览写入缓存，保留 DPX 原文件。
+  - 修复 Agent 图片生成结果未正常显示和保存的问题。
+  - 修复主题切换面板的色块样本显示与加载问题。
