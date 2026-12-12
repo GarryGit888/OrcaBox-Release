@@ -72,6 +72,53 @@
         "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-sonar.webp",
         "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp"
       }
+    },
+    {
+      "id": "support-orcabox-github-star",
+      "kind": "tip",
+      "priority": 45,
+      "minAppVersion": "1.4.6",
+      "badge": {
+        "zh": "支持 OrcaBox",
+        "en": "Support OrcaBox"
+      },
+      "copy": {
+        "zh": "喜欢 OrcaBox？去 GitHub 免费点颗 Star ⭐",
+        "en": "Enjoying OrcaBox? Give it a free star on GitHub ⭐"
+      },
+      "primaryLabel": {
+        "zh": "去 GitHub 点 Star",
+        "en": "Star on GitHub"
+      },
+      "primaryAction": {
+        "type": "open-markdown-sheet",
+        "title": {
+          "zh": "谢谢你支持 OrcaBox",
+          "en": "Thanks for supporting OrcaBox"
+        },
+        "markdown": {
+          "zh": "打开 GitHub 仓库后，点一下右上角的 Star 就完成啦。完全免费，也能帮更多创作者发现 OrcaBox。",
+          "en": "Open the GitHub repository and click Star in the upper-right corner. It is free and helps more creators discover OrcaBox."
+        },
+        "ctaLabel": {
+          "zh": "打开 OrcaBox 仓库",
+          "en": "Open OrcaBox repository"
+        },
+        "ctaUrl": "https://github.com/GarryGit888/OrcaBox-Release"
+      },
+      "secondaryLabel": {
+        "zh": "收起",
+        "en": "Dismiss"
+      },
+      "secondaryAction": {
+        "type": "dismiss"
+      },
+      "visual": {
+        "art": "sonar-dive-orca",
+        "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-star.webp",
+        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-star.webp"
+      }
     }
-  ]
+  ],
+  "generatedAt": "2026-12-12T07:55:23.356Z"
 }
