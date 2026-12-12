@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "cards": [
+    {
+      "id": "tip-agent-official-docs",
+      "kind": "tip",
+      "priority": 50,
+      "minAppVersion": "1.4.6",
+      "badge": {
+        "zh": "使用小技巧",
+        "en": "Quick Tip"
+      },
+      "copy": {
+        "zh": "把 OrcaBox 官方文档发给 Agent。想知道有哪些功能、某个功能怎么用，直接问它。",
+        "en": "Share the OrcaBox guide with your Agent. Ask what OrcaBox can do or how to use a feature."
+      },
+      "primaryLabel": {
+        "zh": "看看怎么问",
+        "en": "How to Ask"
+      },
+      "primaryAction": {
+        "type": "open-markdown-sheet",
+        "title": {
+          "zh": "让 Agent 帮你读 OrcaBox 文档",
+          "en": "Ask Your Agent About OrcaBox"
+        },
+        "subtitle": {
+          "zh": "了解功能、找操作入口、核对使用条件",
+          "en": "Explore features, find controls, and check requirements"
+        },
+        "markdown": {
+          "zh": "官方使用指南会随版本更新。把指南链接发给你平时用的 Agent，再告诉它你想完成什么。",
+          "en": "The official guide is updated with new versions. Share the guide with the Agent you normally use, then tell it what you want to do."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "发给 Agent",
+              "en": "Share the guide"
+            },
+            "body": {
+              "zh": "打开官方文档，把网址粘贴到支持读网页的 Agent 对话里。若它读不到网页，可以贴上相关章节。",
+              "en": "Open the official guide and paste its URL into an Agent that can read web pages. If it can't open the page, paste the relevant section."
+            }
+          },
+          {
+            "title": {
+              "zh": "告诉它你想做什么",
+              "en": "Tell it what you want to do"
+            },
+            "body": {
+              "zh": "请阅读这份 OrcaBox 官方文档：https://garrygit888.github.io/OrcaBox-Release/docs.html\n我想用一句话找出素材库里的海边日落视频。请告诉我从哪里进入、怎么操作，以及需要开启哪些设置。请附上对应的文档章节。",
+              "en": "Please read the official OrcaBox guide: https://garrygit888.github.io/OrcaBox-Release/docs.html\nI want to find videos of sunsets by the sea in my library with a single sentence. Where do I start, what are the steps, and which settings should I enable? Please cite the relevant section."
+            }
+          }
+        ],
+        "ctaLabel": {
+          "zh": "打开官方文档",
+          "en": "Open Official Guide"
+        },
+        "ctaUrl": "https://garrygit888.github.io/OrcaBox-Release/docs.html"
+      },
+      "secondaryLabel": {
+        "zh": "先收起",
+        "en": "Dismiss"
+      },
+      "secondaryAction": {
+        "type": "dismiss"
+      },
+      "visual": {
+        "art": "sonar-dive-orca",
+        "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-sonar.webp",
+        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp"
+      }
+    }
+  ]
+}
