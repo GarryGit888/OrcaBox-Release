@@ -8,7 +8,7 @@
       "date": "2026-12-13",
       "tag": "v1.4.9",
       "title": "OrcaBox 1.4.9",
-      "summary": "首次启动八步配置与建库引导、潮汐蓝双语 macOS 安装界面、左右侧栏默认宽度统一，以及素材 Agent 对话与生图模型切换修复。",
+      "summary": "首次启动八步配置与建库引导、潮汐蓝双语安装界面、左右侧栏默认宽度统一，以及素材 Agent 对话与生图模型切换修复。",
       "generatedFrom": {
         "baseRef": "3d6d11e9",
         "branch": "1.4.9",
@@ -25,7 +25,7 @@
         ],
         "improvements": [
           {
-            "text": "更新 macOS 安装体验，提供潮汐蓝双语 DMG 与离线安装帮助",
+            "text": "更新 macOS 安装体验，提供潮汐蓝双语 DMG、离线安装帮助与 Windows NSIS 安装向导",
             "commit": "95b1119",
             "date": "2026-12-13"
           }
@@ -56,10 +56,12 @@
         "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-x64.dmg",
         "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-arm64-mac.zip",
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Portable.exe",
         "browserExtension": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/v1.4.9/OrcaBox-Chrome-Extension-1.4.9.zip"
       },
       "summaryI18n": {
-        "en": "An eight-step first-run setup, bilingual Tide-inspired macOS installer, balanced default sidebars, and a fix for switching Asset Agent chat and image-generation models."
+        "en": "An eight-step first-run setup, bilingual Tide-inspired macOS and Windows installers, balanced default sidebars, and a fix for switching Asset Agent chat and image-generation models."
       }
     },
     {

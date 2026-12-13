@@ -254,9 +254,9 @@
           <span class="section-index">02 / 开始使用</span><h2>下载与安装</h2>
           <h3 id="install-download">选择安装包</h3>
           <ol>
-            <li>在<a href="index.html#download">官网下载区</a>选择适合设备的安装包：macOS 1.4.9 Apple Silicon / Intel，或 Windows 1.4.8 x64 安装器 / 免安装版。</li>
+            <li>在<a href="index.html#download">官网下载区</a>选择适合设备的安装包：macOS 1.4.9 Apple Silicon / Intel，或 Windows 1.4.9 x64 安装器 / 免安装版。</li>
             <li>从 CNB 主下载源获取文件；遇到下载问题可使用 GitHub 备用源。</li>
-            <li>macOS：打开 DMG，将 OrcaBox 拖入「应用程序」，推出磁盘映像后从「应用程序」启动。DMG 中的「安装帮助 · Install Help」提供双语离线指引。Windows：运行安装向导，可保留当前用户默认目录或选择有写入权限的其他目录；无法安装时可使用 Portable 版本。</li>
+            <li>macOS：打开 DMG，将 OrcaBox 拖入「应用程序」，推出磁盘映像后从「应用程序」启动。DMG 中的「安装帮助 · Install Help」提供双语离线指引。Windows：运行支持简体中文和英文的 NSIS 安装向导，可保留当前用户默认目录或选择有写入权限的其他目录；无法安装时可使用 Portable 版本。</li>
             <li>如果 macOS 提示应用已损坏，请先从<a href="index.html#download">官方发布页</a>重新下载并核对该版本公布的 SHA-256。仅对来源和校验值均可信的测试包，打开 DMG 中的「安装帮助 · Install Help」，按说明复制命令到终端。此操作不会修复损坏文件，也不能替代开发者签名与公证。</li>
             <li>安装并启动 OrcaBox。首次使用按下一节建立资产库；已有资产库则选择“打开已有资产库”。</li>
           </ol>
@@ -266,7 +266,7 @@
         <section class="doc-section" id="start" data-search="新建 创建 资产库 来源 文件夹 扫描 索引">
           <span class="section-index">03 / 开始使用</span><h2>首次建立资产库</h2>
           <h3 id="start-create">创建独立资产库</h3>
-          <p>在 macOS 首次打开 OrcaBox 1.4.9，点「开始快速配置」可选择主题和高亮色，体验 AI 搜索、素材 Agent、插件和快捷键，再选素材来源。外观设置会保存，快捷键试改仅在引导中生效。演示使用本地样例；实际创作生图需另行配置远程图片 API，可能产生费用。需要保存自定义键位时，从「帮助与支持」打开快捷键面板。</p>
+          <p>在 macOS 或 Windows 首次打开 OrcaBox 1.4.9，点「开始快速配置」可选择主题和高亮色，体验 AI 搜索、素材 Agent、插件和快捷键，再选素材来源。外观设置会保存，快捷键试改仅在引导中生效。演示使用本地样例；实际创作生图需另行配置远程图片 API，可能产生费用。需要保存自定义键位时，从「帮助与支持」打开快捷键面板。</p>
           <p>也可以点「直接创建资产库」。填写库名并选择父文件夹，确认后 OrcaBox 会新建独立子目录存放索引、缩略图和缓存。请与原始素材目录分开存放。已有资产库可直接打开，选择包含 <code>data/library.db</code> 的目录。在侧栏或恢复页面新建库时，选择一个独立空文件夹作为库目录。</p>
           <p>创建成功后，OrcaBox 会为新库目录设置默认鲸盒文件夹图标（macOS 使用 Finder 图标元数据，Windows 使用隐藏的 <code>desktop.ini</code> 与图标文件）；打开已有资产库不会改动它的系统文件夹图标。Windows 上如目录已有自定义图标配置会予以保留。此设置只涉及资产库目录，不修改来源文件夹或原始素材。</p>
           <p>建库后可添加本地文件夹，或按所选类型连接 Eagle、Billfish 资源库。选择原资源库根目录，检查识别结果后确认导入，OrcaBox 会在本地索引支持的文件，原文件保留在原处。也可稍后从侧栏添加。</p>

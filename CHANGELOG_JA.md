@@ -3,7 +3,7 @@
 ## 1.4.9 - 2026-12-13
 
 - macOS 1.4.9 · 初回起動時にテーマを選び、素材エージェントとショートカットを試してライブラリを作成できます。macOS 用 DMG に中英の案内とオフラインヘルプを追加し、モデル切り替えの問題を修正しました。
-- Windows x64 · [1.4.8](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8)
+- Windows x64 · [1.4.9](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.9)
 
 ## 1.4.8 - 2026-12-13
 

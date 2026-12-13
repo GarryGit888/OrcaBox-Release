@@ -3,7 +3,7 @@
 ## 1.4.9 - 2026-12-13
 
 - macOS 1.4.9 · 첫 실행 시 테마를 선택하고 에셋 에이전트와 단축키를 체험한 후 라이브러리를 만드세요. macOS DMG에 중국어와 영어 설치 안내 및 오프라인 도움말을 추가하고 모델 전환 문제를 수정했습니다.
-- Windows x64 · [1.4.8](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8)
+- Windows x64 · [1.4.9](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.9)
 
 ## 1.4.8 - 2026-12-13
 

@@ -3,7 +3,7 @@
 ## 1.4.9 - 2026-12-13
 
 - macOS 1.4.9 · 首次启动可选择主题、体验素材 Agent 和快捷键并创建资产库。macOS 安装包新增双语拖放指引与离线帮助，修复了素材 Agent 模型切换问题。
-- Windows x64 · [1.4.8](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8)
+- Windows x64 · [1.4.9](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.9)
 
 ## 1.4.8 - 2026-12-13
 

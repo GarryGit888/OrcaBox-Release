@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/当前版本-v1.4.7-7C6FF7?style=flat-square" alt="Version 1.4.7">
+  <img src="https://img.shields.io/badge/当前版本-v1.4.9-7C6FF7?style=flat-square" alt="Version 1.4.9">
   <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+">
   <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first">
 </p>
 
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.7">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.7">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.7-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">产品官网</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.9">CNB 下载</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.9">GitHub 下载</a> · <a href="./docs/release-notes/OrcaBox-1.4.9-Release-Notes.md">更新说明</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">问题反馈</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 本地素材库主界面">
@@ -45,7 +45,7 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 近期重磅更新
 
-[macOS 1.4.9](./docs/release-notes/OrcaBox-1.4.9-Release-Notes.md) · 首次启动可选择主题、体验素材 Agent 和快捷键并创建资产库。macOS 安装包新增双语拖放指引与离线帮助，修复了素材 Agent 模型切换问题。
+[OrcaBox 1.4.9](./docs/release-notes/OrcaBox-1.4.9-Release-Notes.md) · 首次启动可选择主题、体验素材 Agent 和快捷键并创建资产库。macOS 安装包新增双语拖放指引与离线帮助，修复了素材 Agent 模型切换问题。
 
 **网络素材采集**
 
@@ -130,7 +130,7 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.9) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.9) |
-| Windows x64 1.4.8 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.8/OrcaBox-1.4.8-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.8) |
+| Windows x64 1.4.9 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.9) |
 
 ## 技术语言与桌面技术栈
 

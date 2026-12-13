@@ -13,6 +13,7 @@
 
 ## 优化改进
 
+- **Windows 潮汐蓝 NSIS 安装器**：安装向导提供简体中文和英文，默认仅为当前用户安装，支持选择安装目录。另提供 Portable 便携版。
 - **左右侧栏默认宽度统一**：新建资产库默认使用 300 像素的左侧栏和右侧栏。既有用户保存过的尺寸继续沿用。
 - **macOS 潮汐蓝 DMG**：增加中英文拖放指引和离线双语帮助页。针对「应用已损坏」的可信未签名测试包说明提供单应用临时 ad-hoc 重签名、签名检查和隔离属性处理命令。正式签名版本不能运行此命令，因为它会替换发行者签名。命令不能修复损坏文件，也不能替代 Developer ID 签名和公证。
 
@@ -27,7 +28,8 @@
 
 ## Windows 安装包
 
-- Windows x64 当前版本为 [1.4.8](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8)，提供 NSIS 安装器与 Portable 便携版。
+- Windows x64 提供当前用户 NSIS 安装器与 Portable 便携版。安装版支持应用内更新，便携版需手动替换。
+- Windows 安装器与便携版未使用 Authenticode 签名。请从官方发行页下载并核对随包提供的 SHA-256。
 
 ## 获取更新
 
@@ -39,8 +41,9 @@
 | --- | --- | --- |
 | macOS Apple Silicon | [arm64 DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-arm64.dmg) | [arm64 ZIP](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-arm64-mac.zip) |
 | macOS Intel | [x64 DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-x64.dmg) | [x64 ZIP](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-x64-mac.zip) |
+| Windows x64 | [NSIS Setup](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Setup.exe) / [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Portable.exe) | NSIS Setup + blockmap |
 
 ## 平台说明
 
-- 此次 1.4.9 面向 macOS。更新清单按架构选择 ZIP，下载并验证后请点击重启安装。
+- macOS 按芯片架构下载 ZIP 更新，Windows 安装版下载 NSIS 更新。载荷验证完成后，在应用内选择「立即重启」安装。
 - 可通过应用内「帮助与支持」提交反馈，请附上系统版本、OrcaBox 版本与复现步骤。
