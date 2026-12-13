@@ -2,6 +2,117 @@
   "schemaVersion": 1,
   "cards": [
     {
+      "id": "tip-ai-search-asset-agent-create",
+      "kind": "tip",
+      "priority": 60,
+      "minAppVersion": "1.4.8",
+      "badge": {
+        "zh": "使用技巧",
+        "en": "Quick Tip"
+      },
+      "copy": {
+        "zh": "AI 智能搜索和素材 Agent 上线！「创作」模式支持生图。",
+        "en": "AI Smart Search and Asset Agent are here! Generate images in Create mode."
+      },
+      "primaryLabel": {
+        "zh": "查看教程",
+        "en": "View Guide"
+      },
+      "primaryAction": {
+        "type": "open-markdown-sheet",
+        "title": {
+          "zh": "AI 智能搜索和素材 Agent 上线！",
+          "en": "AI Smart Search and Asset Agent are here!"
+        },
+        "subtitle": {
+          "zh": "一句话找素材、打开 Agent、配置 API 并生成图片",
+          "en": "Find assets by description, open Agent, and set up image generation"
+        },
+        "markdown": {
+          "zh": "库内视觉语义搜索使用本地模型。Agent 的云端对话、看图和生图使用你配置的模型 API。",
+          "en": "Visual search runs on a local model. Agent uses the model APIs you configure for cloud chat, image understanding, and image generation."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "打开 AI 智能搜索",
+              "en": "Turn on AI Smart Search"
+            },
+            "body": {
+              "zh": "打开「设置 → AI 智能」，启用 AI 功能，在「以文搜图与文字识别」点「获取」。模型就绪后，在素材区顶部点击搜索框左侧的搜索范围菜单，选择「AI 智能搜索」，试试搜索「海边日落视频」。结果覆盖已建立索引的素材，覆盖量可在菜单内查看。",
+              "en": "Go to Settings → AI, enable AI features, then click Get next to Text-to-Image Search & OCR. When the model is ready, open the scope menu at the left of the search box and choose AI Smart Search. Try “sunset videos by the sea.” The menu shows how much of your library has been indexed."
+            }
+          },
+          {
+            "title": {
+              "zh": "打开素材 Agent",
+              "en": "Open Asset Agent"
+            },
+            "body": {
+              "zh": "点击素材区顶部搜索框旁的「素材 Agent」按钮，或按 ⌘J（macOS）/ Ctrl+J（Windows）。打开后，在输入区的模型菜单里选一个可用的对话模型；想让 Agent 看图，就选支持视觉输入的模型。",
+              "en": "Click Asset Agent next to the search box, or press ⌘J (macOS) or Ctrl+J (Windows). Choose a chat model in the composer’s model menu. To ask about an image, choose a model that supports vision."
+            }
+          },
+          {
+            "title": {
+              "zh": "配置 API · 地址、密钥和模型",
+              "en": "Set up the API URL, key, and model"
+            },
+            "body": {
+              "zh": "进入「设置 → AI 智能 → 进阶与更多设置 → 连接云端大模型」，开启「允许远程模型 API」，在「远程端点」点击「添加端点」。官方服务选对应预设，中转站选「自定义 OpenAI 兼容」并按服务选择中转预设。填写端点名称、服务商的 Base URL、直接 API Key，以及账户有权限的完整模型 ID。也可点「从上游获取模型」后勾选。使用环境变量时，在「高级配置」填写变量名，直接 API Key 留空。",
+              "en": "Go to Settings → AI → Advanced & More → Cloud Models & API. Turn on Allow remote model APIs, then click Add endpoint under Remote endpoints. Select the vendor preset, or choose Custom OpenAI-compatible and the relevant relay preset. Enter an endpoint name, the provider’s Base URL, your API key, and the exact model ID your account can use. You can also fetch and select upstream models. To use an environment variable, put its name in Advanced configuration and leave Direct API key blank."
+            }
+          },
+          {
+            "title": {
+              "zh": "配置 API · 对话、看图与生图",
+              "en": "Configure chat, vision, and image generation"
+            },
+            "body": {
+              "zh": "以 OpenAI 官方为例，Base URL 填 https://api.openai.com/v1，使用 OpenAI-compatible 协议，模型列表路径为 /models。对话和看图可选账户支持的 gpt-4.1-mini，LLM 路径为 /chat/completions。生图可单独建一个端点，模型名称填账户支持的生图 ID（如 gpt-image-1），确认端点标有「AI 生图」，生图路径填 /images/generations。中转站以其文档为准，按需修改请求协议和路径；接口格式有差异时，「高级配置」可填写请求模板和结果路径（例如 data.0.url）。",
+              "en": "For example, with OpenAI official, use https://api.openai.com/v1, the OpenAI-compatible protocol, and /models for model discovery. For chat and vision, choose an available model such as gpt-4.1-mini and use /chat/completions. For image generation, you can add a separate endpoint with a supported image model ID such as gpt-image-1. Confirm its Image generation capability and use /images/generations. For relays, follow the provider’s protocol and paths. Advanced configuration accepts a request template and a response media path (for example, data.0.url) when the API uses a different format."
+            }
+          },
+          {
+            "title": {
+              "zh": "保存并测试端点",
+              "en": "Save and test the endpoints"
+            },
+            "body": {
+              "zh": "点击「保存模型」，确认端点已启用。重新编辑该端点，点击「测试端点」检查连接，再回到 Agent 实测一次对话或生图。遇到 401 查密钥，403 查账户或模型权限，404 查 Base URL、接口路径和模型 ID。",
+              "en": "Click Save model and make sure the endpoint is enabled. Open it for editing and click Test endpoint to check the connection, then try a chat or image request in Agent. For 401, check the key. For 403, check account and model access. For 404, check the Base URL, path, and model ID."
+            }
+          },
+          {
+            "title": {
+              "zh": "在创作模式生成图片",
+              "en": "Generate an image in Create mode"
+            },
+            "body": {
+              "zh": "在 Agent 输入区点「创作」，确认模型菜单里选中的是服务商实际支持的生图模型。输入「生成一张蓝紫色夜海与虎鲸的海报，画面不要文字」，也可选中或粘贴一张参考图。选好生图模型后，也可输入「/生图」加画面描述。结果会显示在回复里，点「保存到素材库」可加入 AI 素材库。提示词和参考图会发给所选服务，费用以服务商为准。",
+              "en": "Click Create in the composer and confirm that the selected model actually generates images. Try “Create a poster of an orca in a blue-violet sea at night, without lettering.” You can select or paste a reference image. With an image model selected, you can also type /create followed by your prompt. The image appears in the reply. Click Save to Library to add it to your AI library. Your selected provider receives the prompt and reference images, and its rates apply."
+            }
+          }
+        ],
+        "ctaLabel": {
+          "zh": "查看官方 API 指南",
+          "en": "Open API Guide"
+        },
+        "ctaUrl": "https://garrygit888.github.io/OrcaBox-Release/docs.html#ai-remote-presets"
+      },
+      "secondaryLabel": {
+        "zh": "先收起",
+        "en": "Dismiss"
+      },
+      "secondaryAction": {
+        "type": "dismiss"
+      },
+      "visual": {
+        "art": "aurora-breach-orca",
+        "peekTint": "rgba(70, 59, 135, 0.78)"
+      }
+    },
+    {
       "id": "tip-agent-official-docs",
       "kind": "tip",
       "priority": 50,
