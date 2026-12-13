@@ -62,14 +62,24 @@ $:
               "OrcaBox-${version}-Offline-Video-Review.zip"; do
               fetch "${asset}"
             done
-            notes="OrcaBox-${version}-Release-Notes.md"
+            if [ "$version" = '1.4.9' ]; then
+              fetch latest.yml
+              fetch OrcaBox-1.4.8-win-x64-Setup.exe
+              fetch OrcaBox-1.4.8-win-x64-Setup.exe.blockmap
+              fetch OrcaBox-1.4.7-win-x64-Setup.exe.blockmap
+              fetch SHA256SUMS-1.4.9-macos.txt
+              (cd release-assets && sha256sum -c SHA256SUMS-1.4.9-macos.txt)
+            fi
+            notes="release-assets/OrcaBox-${version}-Release-Notes.md"
             test -s "${notes}"
-            grep -Fq "OrcaBox ${version}" "${notes}"
-            cp "${notes}" release-assets/RELEASE_NOTES.md
+            grep -Fq "# OrcaBox ${version} 发行说明" "${notes}"
+            grep -Fq '## 获取更新' "${notes}"
+            test "$(grep -c '^## ' "${notes}")" -ge 3
+            cp "${notes}" RELEASE_NOTES.md
         - name: Create CNB release
           type: git:release
           options:
-            descriptionFromFile: release-assets/RELEASE_NOTES.md
+            descriptionFromFile: RELEASE_NOTES.md
             preRelease: false
             latest: true
         - name: Upload release assets

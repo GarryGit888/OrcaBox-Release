@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.4.9 - 2026-12-13
+
+- macOS 1.4.9 · Choose a theme, try Asset Agent and shortcuts, and create your first library. The macOS DMG includes bilingual instructions and offline help. Switching between chat and image models is fixed.
+- Windows x64 · [1.4.8](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.4.8)
+
 ## 1.4.8 - 2026-12-13
 
 - 素材 Agent 图片生成：为远程端点启用图片生成能力后，可在素材 Agent 中描述画面并生成图片。
