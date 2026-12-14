@@ -6,10 +6,6 @@
 - macOS 提供 Apple Silicon 与 Intel 两份 DMG；对应架构的 ZIP 保留为应用自动更新载荷。当前包未签名，首次打开可能需要在“隐私与安全性”中确认。
 - Windows x64 提供 NSIS 安装器和 Portable 便携版。安装器支持应用内更新，Portable 需要手动替换。Windows 安装包未使用 Authenticode 签名。
 
-
-ZIP 保留为应用自动更新载荷。当前包未签名，首次打开可能需要在“隐私与安全性”中确认。
-- 本期不发布 Windows 1.5.0 安装包；Windows 版本将在独立 Windows 环境构建和验收后另行发布。现有 Windows 1.4.9 安装器、Portable 和更新清单保持可用。
-
 ## 1.4.9 - 2026-12-13
 
 - macOS 1.4.9 · 首次启动可选择主题、体验素材 Agent 和快捷键并创建资产库。macOS 安装包新增双语拖放指引与离线帮助，修复了素材 Agent 模型切换问题。

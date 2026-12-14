@@ -6,10 +6,6 @@
 - macOS ships separate Apple Silicon and Intel DMGs; matching ZIP packages are retained as the in-app automatic updater payload. The current packages are unsigned and may require approval in Privacy & Security on first launch.
 - Windows x64 provides an NSIS installer and a Portable build. The installer supports in-app updates. Portable users replace the application manually. The Windows packages are unsigned.
 
-
-ZIP packages are retained as the in-app automatic updater payload. The current packages are unsigned and may require approval in Privacy & Security on first launch.
-- Windows 1.5.0 packages are not part of this release. A Windows build will be published separately after it is built and accepted in a Windows environment. The existing Windows 1.4.9 installer, Portable build, and update feed remain available.
-
 ## 1.4.9 - 2026-12-13
 
 - macOS 1.4.9 · Choose a theme, try Asset Agent and shortcuts, and create your first library. The macOS DMG includes bilingual instructions and offline help. Switching between chat and image models is fixed.
