@@ -85,7 +85,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg) |
 
-Windows x64 1.4.9 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Portable.exe) を利用できます。
+Windows x64 1.5.0 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) を利用できます。
 
 ## 使用言語と技術スタック
 

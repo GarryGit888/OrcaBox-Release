@@ -123,7 +123,7 @@ Capabilities vary by format, operating system, and local media runtime. Video pr
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
-| Windows x64 1.4.9 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.4.9/OrcaBox-1.4.9-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.4.9) |
+| Windows x64 1.5.0 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 
 ## Languages and Desktop Stack
 

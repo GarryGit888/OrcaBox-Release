@@ -23,7 +23,10 @@
 
 ## Windows 安装包
 
-- 本次发布提供 macOS 版本。Windows 1.5.0 将在 Windows 电脑打包和验收后另行发布，现有 Windows 下载与更新通道保持原版本。
+- Windows x64 提供 NSIS 安装器和 Portable 便携版。安装版支持应用内更新，便携版需手动替换。
+- Windows 安装包未使用 Authenticode 签名。
+- [Windows x64 NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe)
+- [Windows x64 Portable 版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe)
 
 ## 获取更新
 

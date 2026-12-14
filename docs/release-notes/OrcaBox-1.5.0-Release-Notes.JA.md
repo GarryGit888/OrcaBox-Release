@@ -9,14 +9,14 @@
 ## ダウンロードとインストール
 
 - CNB を主なダウンロード先とし、GitHub Release を予備のダウンロード先として提供します。
-- 今回のリリースでは macOS Apple Silicon 用と Intel 用のパッケージを提供します。Windows は 1.4.9 のインストーラーと更新チャネルを引き続き提供します。
+- 今回のリリースでは macOS Apple Silicon、Intel と Windows x64 のパッケージを提供します。
 - [CNB](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.0)
 - [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0)
 
 ## プラットフォームについて
 
 - macOS では Apple Silicon 用と Intel 用の DMG を提供します。対応する ZIP はアプリ内自動更新の載荷として保持します。現在のパッケージは未署名のため、初回起動時に「プライバシーとセキュリティ」で許可が必要になる場合があります。
-- 今回のリリースには Windows 1.5.0 パッケージは含まれません。Windows 版は Windows 環境でビルドと検証を行った後、別途公開します。既存の Windows 1.4.9 インストーラー、Portable、更新フィードは引き続き利用できます。
+- Windows x64 では NSIS インストーラーと Portable 版を提供します。インストーラーはアプリ内更新に対応し、Portable 版は手動で置き換えてください。Windows パッケージは署名されていません。
 
 | Platform | Download |
 | --- | --- |

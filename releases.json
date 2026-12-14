@@ -8,7 +8,7 @@
       "date": "2026-12-14",
       "tag": "v1.5.0",
       "title": "OrcaBox 1.5",
-      "summary": "本版本围绕 新增功能、优化改进、问题修复 持续完善素材管理、媒体预览与跨平台使用体验。",
+      "summary": "macOS Apple Silicon / Intel 与 Windows x64 现已发布，提供素材路径恢复、大库性能优化和首次启动修复。",
       "generatedFrom": {
         "baseRef": "1.4.9",
         "branch": "1.5.0",
@@ -126,6 +126,8 @@
         "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg",
         "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64-mac.zip",
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe",
         "browserExtension": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/v1.5.0/OrcaBox-Chrome-Extension-1.5.0.zip"
       }
     },

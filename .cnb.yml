@@ -62,6 +62,11 @@ $:
               "OrcaBox-Chrome-Extension-${version}.zip" \
               "OrcaBox-${version}-Offline-Video-Review.zip" \
               "latest.yml" \
+              "OrcaBox-1.5.0-win-x64-Setup.exe" \
+              "OrcaBox-1.5.0-win-x64-Setup.exe.blockmap" \
+              "OrcaBox-1.5.0-win-x64-Portable.exe" \
+              "OrcaBox-1.5.0-Windows-Build-Record.md" \
+              "SHA256SUMS-1.5.0-windows.txt" \
               "OrcaBox-1.4.9-win-x64-Setup.exe" \
               "OrcaBox-1.4.9-win-x64-Setup.exe.blockmap" \
               "OrcaBox-1.4.9-win-x64-Portable.exe" \
