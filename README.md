@@ -39,7 +39,7 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 
 ## Recent Releases Highlights
 
-[OrcaBox 1.5.0](./docs/release-notes/OrcaBox-1.5.0-Release-Notes.md) · Choose a theme, try Asset Agent and shortcuts, and create your first library. The macOS DMG includes bilingual instructions and offline help. Switching between chat and image models is fixed.
+[OrcaBox 1.5.0](./docs/release-notes/OrcaBox-1.5.0-Release-Notes.md) · Choose a theme, try Asset Agent and shortcuts, and create your first library. The macOS DMG includes bilingual instructions and offline help. Switching between chat and image models is fixed. Windows x64 1.5.0 is available as an NSIS installer with in-app updates and as a Portable build.
 
 **Web asset capture**
 
