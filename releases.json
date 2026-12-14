@@ -1,7 +1,134 @@
 {
-  "updatedAt": "2026-12-13",
-  "current": "1.4.9",
+  "updatedAt": "2026-12-14",
+  "current": "1.5.0",
   "releases": [
+    {
+      "version": "1.5.0",
+      "displayVersion": "1.5",
+      "date": "2026-12-14",
+      "tag": "v1.5.0",
+      "title": "OrcaBox 1.5",
+      "summary": "本版本围绕 新增功能、优化改进、问题修复 持续完善素材管理、媒体预览与跨平台使用体验。",
+      "generatedFrom": {
+        "baseRef": "1.4.9",
+        "branch": "1.5.0",
+        "commitCount": 12,
+        "changedFileCount": 55
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "补充 1.5.0 更新说明与新增功能记录",
+            "commit": "ab61229",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "智能识别本地删除与移动，支持检测新路径并一键重连",
+            "commit": "b5637e3",
+            "date": "2026-12-14"
+          }
+        ],
+        "improvements": [
+          {
+            "text": "调整图片预览切换表现",
+            "commit": "aae0f2c",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "优化素材卡片名称与详情排布",
+            "commit": "8549edf",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "优化大库健康查询和全选性能",
+            "commit": "8159957",
+            "date": "2026-12-14"
+          }
+        ],
+        "fixes": [
+          {
+            "text": "修复首次启动配置与建库异常恢复",
+            "commit": "afb796e",
+            "date": "2026-12-14"
+          }
+        ],
+        "engineering": [
+          {
+            "text": "明确 1.5.0 Windows 发布安排",
+            "commit": "43ee239",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "同步浏览器扩展版本至 1.5.0",
+            "commit": "c66d5c3",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "更新 OrcaBox 版本至 1.5.0",
+            "commit": "16979e6",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "收紧素材卡片无名称时的底部留白",
+            "commit": "84be746",
+            "date": "2026-12-14"
+          },
+          {
+            "text": "补记 OrcaBox 1.4.9 Windows 公开发布验证",
+            "commit": "69d1c96",
+            "date": "2026-12-13"
+          },
+          {
+            "text": "记录 OrcaBox 1.4.9 Windows 构建与升级验收",
+            "commit": "f9e5676",
+            "date": "2026-12-13"
+          }
+        ]
+      },
+      "changedAreas": [
+        {
+          "area": "src",
+          "count": 43
+        },
+        {
+          "area": "doc",
+          "count": 3
+        },
+        {
+          "area": "website",
+          "count": 3
+        },
+        {
+          "area": "native",
+          "count": 2
+        },
+        {
+          "area": "docs",
+          "count": 1
+        },
+        {
+          "area": "extensions",
+          "count": 1
+        },
+        {
+          "area": "package-lock.json",
+          "count": 1
+        },
+        {
+          "area": "package.json",
+          "count": 1
+        }
+      ],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.0",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64-mac.zip",
+        "browserExtension": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/v1.5.0/OrcaBox-Chrome-Extension-1.5.0.zip"
+      }
+    },
     {
       "version": "1.4.9",
       "displayVersion": "1.4.9",

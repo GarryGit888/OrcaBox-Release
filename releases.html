@@ -1119,7 +1119,7 @@
     applyLang(currentLang)
     applyTheme(document.documentElement.dataset.theme || 'dark', false)
 
-    fetch('releases.json?v=1.4.9c', { cache: 'no-store' })
+    fetch('releases.json?v=1.5.0c', { cache: 'no-store' })
       .then((response) => response.json())
       .then((data) => {
         releasesData = Array.isArray(data.releases) ? data.releases : []
