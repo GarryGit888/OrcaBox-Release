@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T08:57:24.382Z",
+  "generatedAt": "2026-12-16T02:12:38.328Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-stickers",
@@ -12,17 +12,17 @@
         "zh": "为多张图片批量添加可爱 Emoji、OpenMoji 开源矢量、像素萌物、手绘插画与自定义贴纸，支持独立窗口、位置缩放旋转、模切描边、柔和投影与批量导出。",
         "en": "Batch decorate photos with cute emojis, OpenMoji open-source vectors, pixel art, kawaii stickers, and custom images—with standalone window, die-cut stroke, drop shadow, and batch export."
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-stickers-v1.0.3.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.batch-stickers-v1.0.3.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-stickers-v1.0.4.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.batch-stickers-v1.0.4.zip",
       "releaseNotes": {
-        "zh": "v1.0.3：每张图片的贴纸位置、缩放和效果独立调整，不再锁定成同一套排版。右侧分类改为图标标签并对齐控件。批量入库改为可逐级展开的来源目录。",
-        "en": "v1.0.3: Sticker position, scale, and effects are adjusted per image instead of one locked layout. Category tabs use icons and the sidebar controls are aligned. Saving to the library uses an expandable source-folder tree."
+        "zh": "入库保存的来源目录树同步 OrcaBox 主侧栏排列顺序（含置顶、手动拖拽顺序与自定义名称）。",
+        "en": "Aligned the save-to-library source folder tree with OrcaBox's sidebar ordering, including pinned folders, manual drag order, and custom labels."
       },
-      "sha256": "eadca63e51407c4571fd559b81813516008715600ac625e3da9fe7abe8756877",
-      "sizeBytes": 183898
+      "sha256": "ee6012d9d8171cf84ea47c930828c9a273db57e6f1d10b44c817f93e272d0a7f",
+      "sizeBytes": 184512
     },
     {
       "id": "com.orcabox.batch-watermark",
@@ -34,17 +34,17 @@
         "zh": "为多张图片批量添加文字或图片水印，支持 Lightroom 风格长期预设、九宫格锚点、平铺模式与本地全分辨率导出。",
         "en": "Batch watermark photos with editable text or saved logo graphics, Lightroom-style presets, 9-point anchors, tiling, and local full-resolution export."
       },
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": "OrcaBox",
       "minAppVersion": "1.4.5",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.5.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.batch-watermark-v1.0.5.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.batch-watermark-v1.0.6.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.batch-watermark-v1.0.6.zip",
       "releaseNotes": {
-        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
-        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
+        "zh": "入库保存的来源目录树同步 OrcaBox 主侧栏排列顺序（含置顶、手动拖拽顺序与自定义名称）。",
+        "en": "Aligned the save-to-library source folder tree with OrcaBox's sidebar ordering, including pinned folders, manual drag order, and custom labels."
       },
-      "sha256": "56ed4c58f498e82363f57741f48ec554bca670b537402794b15406588022e9fb",
-      "sizeBytes": 169148
+      "sha256": "37dba8c262b82d6ff30bc6833357ac019b8c56d0a082f8891da0f8f94078add4",
+      "sizeBytes": 169997
     },
     {
       "id": "com.orcabox.image-batch-crop",
@@ -100,17 +100,17 @@
         "zh": "将多张图片拼成网格拼图或纵横长图，并自定义画布样式与导出质量。",
         "en": "Combine images into grid collages or long strips with customizable canvas styling and export quality."
       },
-      "version": "1.0.23",
+      "version": "1.0.24",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.23.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.jigsaw-v1.0.23.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.24.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.jigsaw-v1.0.24.zip",
       "releaseNotes": {
-        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
-        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
+        "zh": "新增居中资源库导入素材弹窗（支持文件夹树、搜索、构图/格式/收藏筛选及真实比例瀑布流），并使左侧来源目录与 OrcaBox 主侧栏顺序保持一致。",
+        "en": "Added a centered asset library import modal with folder tree, search, orientation/format/favorite filters, and true-ratio masonry layout; aligned source folder ordering with OrcaBox's sidebar."
       },
-      "sha256": "88e075ab0b8b72c60c76954ec6da4362e4ac75c13e76049e6178e6b7f6ab1ff0",
-      "sizeBytes": 131276
+      "sha256": "0ad5974273fc8d08ee5155558e5920e8eee6f303b7a378cde630be3f8a856163",
+      "sizeBytes": 144975
     },
     {
       "id": "com.orcabox.media-copywriting",
@@ -144,17 +144,17 @@
         "zh": "通过桌面链接或移动端分享链接下载常见平台的视频或音频，以独立面板窗口运行",
         "en": "Download video or audio from common platforms using desktop or mobile share links, in a standalone panel window"
       },
-      "version": "0.3.2",
+      "version": "0.3.3",
       "author": "OrcaBox",
       "minAppVersion": "1.3.6",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.network-video-downloader-v0.3.2.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.network-video-downloader-v0.3.2.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.network-video-downloader-v0.3.3.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.network-video-downloader-v0.3.3.zip",
       "releaseNotes": {
-        "zh": "裁剪应用图标外圈透明留白，使图标更饱满地填充展示框。",
-        "en": "Trim outer transparent margin from the app icon so it fills icon frames cleanly."
+        "zh": "稳固“最佳可用”默认最高分辨率与选项持久化一致性；优化 YouTube 及多平台视频探测缓存、多路并发分片下载与封面加载速度；来源目录选择树同步 OrcaBox 主侧栏排列顺序。",
+        "en": "Harden “Best available” highest-resolution selection and strict option persistence; speed up YouTube and multi-platform probing, concurrent fragment downloads, and thumbnail loading; align the source folder tree with OrcaBox's sidebar order."
       },
-      "sha256": "b7234e96b17439be10d1ddea47659801498e6863a34d66de7e63d98a054df2c0",
-      "sizeBytes": 115142
+      "sha256": "81d7a7168bbc685b97dfb0dcf5b79a9a99f44d548a996747b4b28b5adfde24d3",
+      "sizeBytes": 118387
     },
     {
       "id": "com.orcabox.photo-adjust",
@@ -232,17 +232,17 @@
         "zh": "对单个或多个视频执行信号级检测与 AI 视觉识别，报告黑帧、冻结、静音、削波、花屏等质量问题，以独立面板窗口运行",
         "en": "Run signal-level detection and AI visual inspection on one or more videos and report black frames, freezes, silence, clipping, corruption and other quality issues, in a standalone panel window"
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "OrcaBox",
       "minAppVersion": "1.4.2",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.3.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.4/com.orcabox.video-qc-v1.0.3.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.video-qc-v1.0.4.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.video-qc-v1.0.4.zip",
       "releaseNotes": {
-        "zh": "更新视频质检满框应用图标，消除外圈透明留白。",
-        "en": "Update Video QC with a full-bleed app icon with no outer transparent margin."
+        "zh": "资产库视频选择器的左侧来源目录同步 OrcaBox 主侧栏排列顺序（含置顶、手动拖拽顺序与自定义名称）。",
+        "en": "Aligned the library video picker's source folder tree with OrcaBox's sidebar ordering, including pinned folders, manual drag order, and custom labels."
       },
-      "sha256": "004ffe101e9ef7b2abb6cc9016af3a4aa205ae69b823a8c0e730887b3203f035",
-      "sizeBytes": 121748
+      "sha256": "de6df247accc8a81a5bec91211fd9af781a16fc1093a2bdfdacdae22785a464c",
+      "sizeBytes": 122167
     }
   ]
 }
