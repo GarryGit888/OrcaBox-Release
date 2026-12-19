@@ -85,6 +85,8 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 插件与扩展
 
+第三方开发者可以查看 [OrcaBox 1.5.0 插件开发指南](./docs/plugin-developer-guide-1.5.0.md)，了解如何用一句话创建插件、可用能力和权限要求。
+
 OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括：
 
 | 插件 | 能做什么 |
@@ -131,6 +133,8 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 | Windows x64 1.5.0 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
+
+也可以使用 [macOS 和 Windows x64 一行安装命令](./install/README.md)。
 
 ## 技术语言与桌面技术栈
 

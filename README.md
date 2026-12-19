@@ -79,6 +79,8 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 
 ## Plugins & Extensions
 
+Third-party developers can consult the [OrcaBox 1.5.0 plugin developer guide](./docs/plugin-developer-guide-1.5.0.md) for natural-language plugin creation, supported capabilities, and permissions. The guide is currently in Chinese.
+
 OrcaBox ships with a Plugin Center where capabilities are enabled around your workflow. Built-in plugins include:
 
 | Plugin | What it does |
@@ -124,6 +126,8 @@ Capabilities vary by format, operating system, and local media runtime. Video pr
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
 | Windows x64 1.5.0 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
+
+See the [one-line installation commands](./install/README.md) for macOS and Windows x64 (instructions currently in Chinese).
 
 ## Languages and Desktop Stack
 
