@@ -12,7 +12,7 @@ case "$(uname -s):$machine" in
   *) echo "仅支持 macOS Apple Silicon 或 Intel。" >&2; exit 1 ;;
 esac
 filename="OrcaBox-${version}-${arch}.dmg"
-url="https://cnb.cool/garrykai/orcabox-release/-/releases/download/v${version}/${filename}"
+url="https://github.com/GarryGit888/OrcaBox-Release/releases/download/v${version}/${filename}"
 if [[ "${1:-}" == "--plan" ]]; then
   printf 'version=%s\narchitecture=%s\nurl=%s\nsha256=%s\n' "$version" "$arch" "$url" "$expected"
   exit 0
