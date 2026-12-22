@@ -9,8 +9,8 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-7C6FF7?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/Release-v1.5.0-7C6FF7?style=flat-square" alt="Version 1.5.0"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.0">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.5.0-Release-Notes.JA.md">リリースノート</a></p>
+<p align="center"><img src="https://img.shields.io/badge/Release-v1.5.1-7C6FF7?style=flat-square" alt="Version 1.5.1"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md">リリースノート</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">
@@ -39,7 +39,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 
 ## 最近のハイライト
 
-[OrcaBox 1.5.0](./docs/release-notes/OrcaBox-1.5.0-Release-Notes.JA.md) · 初回起動時にテーマを選び、素材エージェントとショートカットを試してライブラリを作成できます。macOS 用 DMG に中英の案内とオフラインヘルプを追加し、モデル切り替えの問題を修正しました。Windows x64 1.5.0 は NSIS インストーラーと Portable 版を提供し、インストーラー版はアプリ内更新に対応します。
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS 1.5.1 はブラウザ収集、MCP、AI キャンバスと素材管理を改善。Windows は 1.5.0 を提供し、1.5.1 は後日公開します。
 
 - **ネット動画ダウンロード** — 独立パネルに YouTube / Bilibili / 抖音（Douyin）/ 小紅書 / Instagram のリンクをまとめて貼り付けてダウンロード。解像度をカードごとに選択でき、ダウンロードしたファイルは自動でライブラリに追加されます。エンジンは自動インストール、中断からの再開と 4K ダウンロードに対応。
 - **小紅書ノート一括取り込み** — ノートのリンクを貼るだけで、全画像と Live Photo を一度に取り込み。ログイン後はウォーターマークなしの元画像を保存できます。
@@ -82,8 +82,8 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 
 | プラットフォーム | ダウンロード |
 | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-arm64.dmg) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-x64.dmg) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg) |
 
 Windows x64 1.5.0 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) を利用できます。
 

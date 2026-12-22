@@ -1,0 +1,2594 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrcaBox · 图片预览 AI OCR 与翻译交互原型</title>
+  <style>
+    @property --aurora-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --primary: #6d5aff;
+      --cyan: #22d3ee;
+      --sky: #38bdf8;
+      --violet: #a78bfa;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+      --glass-bg: linear-gradient(160deg, rgba(28, 31, 42, 0.72), rgba(14, 16, 24, 0.64));
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        0 6px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --fg: rgba(255, 255, 255, 0.94);
+      --fg-muted: rgba(255, 255, 255, 0.62);
+      --fg-subtle: rgba(255, 255, 255, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #09090b;
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* ── Stage Window ───────────────────────────────────────────────── */
+    .stage-window {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+
+    /* ── Top Chrome Bar (matches screenshot) ────────────────────────── */
+    .top-bar {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 44px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: linear-gradient(180deg, rgba(8, 8, 12, 0.52) 0%, rgba(8, 8, 12, 0) 100%);
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .traffic-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .traffic-dot.red { background: #ff5f57; }
+    .traffic-dot.yellow { background: #febc2e; }
+    .traffic-dot.green { background: #28c840; }
+
+    .asset-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: -0.01em;
+    }
+
+    /* Prototype Controls Pill (subtle, top-center) */
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(15, 17, 24, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      font-size: 11px;
+    }
+
+    .proto-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(109, 90, 255, 0.22);
+      color: #d6d0ff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .proto-btn, .proto-select {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.84);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+      font-family: inherit;
+    }
+
+    .proto-btn:hover, .proto-select:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .proto-select option {
+      background: #14161e;
+      color: #fff;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(16, 17, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .top-icon-btn {
+      width: 22px;
+      height: 22px;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .top-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .top-sep {
+      width: 1px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 2px;
+    }
+
+    /* ── Preview Canvas & Faithful Recreated Figma Image ────────────── */
+    .preview-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #7434e8 0%, #6928df 52%, #5e20d4 100%);
+      overflow: hidden;
+    }
+
+    .preview-canvas.ocr-region-cursor {
+      cursor: crosshair;
+    }
+
+    /* Mockup window inside the previewed image (matches screenshot 1:1) */
+    .preview-image-art {
+      position: absolute;
+      left: 11.4%;
+      top: 10.4%;
+      right: -2%;
+      bottom: -3%;
+      border-radius: 22px 0 0 0;
+      background: #0d0e10;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 36px 90px rgba(18, 6, 48, 0.56);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-topbar {
+      height: 68px;
+      background: #17181a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .art-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .art-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .art-dots span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .art-nav-arrows {
+      display: flex;
+      gap: 22px;
+      color: rgba(255, 255, 255, 0.36);
+      font-size: 20px;
+    }
+
+    .art-topbar-input {
+      width: 240px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .art-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: 0;
+    }
+
+    .art-sidebar {
+      background: #090a0b;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .art-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .art-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .art-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f5f5f7;
+      display: grid;
+      place-items: center;
+    }
+    .art-logo::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 3px solid #090a0b;
+    }
+
+    .art-brand-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f4f4f6;
+      letter-spacing: -0.02em;
+    }
+
+    .art-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .art-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .art-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .art-nav-item.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .art-main {
+      background: #0a0b0d;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-main-header {
+      height: 82px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      padding: 0 36px;
+    }
+
+    .art-search-box {
+      width: 230px;
+      height: 44px;
+      border-radius: 999px;
+      background: #141518;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px 0 16px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 15px;
+    }
+
+    .art-kbd {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .art-content {
+      padding: 58px 80px 40px 136px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .art-page-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #f3f4f6;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .art-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(230px, 260px));
+      gap: 22px;
+      margin-top: 6px;
+    }
+
+    .art-card {
+      border-radius: 20px;
+      background: #121316;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 20px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .art-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .art-card-check {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .art-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .art-app-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin: 22px 0 8px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .art-app-badge.an {
+      background: linear-gradient(160deg, #0b1374, #070a4a);
+      color: #7ea0ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .art-app-badge.apple {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #1b222c;
+      color: #ffffff;
+    }
+
+    .art-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f4f4f6;
+      letter-spacing: -0.01em;
+    }
+
+    .art-card-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    /* ── Global OCR Highlight Chips on Image ────────────────────────── */
+    .global-ocr-boxes {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-fluid);
+    }
+
+    .global-ocr-boxes.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ocr-block-pin {
+      position: absolute;
+      border-radius: 8px;
+      border: 1px solid rgba(109, 90, 255, 0.55);
+      background: rgba(109, 90, 255, 0.13);
+      box-shadow: 0 0 18px rgba(109, 90, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .ocr-block-pin:hover,
+    .ocr-block-pin.selected {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: rgba(34, 211, 238, 0.9);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.32);
+    }
+
+    /* ── AI Search-Style Aurora Wave & Edge Glow Overlay ────────────── */
+    .aurora-wave-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 38;
+      pointer-events: none;
+    }
+
+    .aurora-rim-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 37;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow:
+        inset 0 0 0 2px rgba(109, 90, 255, 0.55),
+        inset 0 0 42px rgba(109, 90, 255, 0.28),
+        inset 0 0 88px rgba(34, 211, 238, 0.18);
+      transition: opacity 420ms var(--ease-fluid);
+    }
+
+    .aurora-rim-flash.active {
+      opacity: 1;
+    }
+
+    /* ── Dimmed Scrim + Cutout Selection Layer (Region OCR) ─────────── */
+    .ocr-scrim-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-fluid);
+    }
+
+    .ocr-scrim-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ocr-scrim-layer.region-mode {
+      cursor: crosshair;
+    }
+
+    .ocr-scrim-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Subtle floating hint when waiting for drag */
+    .ocr-guide-pill {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 18, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-fluid), transform 260ms var(--ease-fluid);
+    }
+
+    .ocr-guide-pill.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .ocr-guide-kbd {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    /* Marquee Selection Box */
+    .selection-box {
+      position: absolute;
+      z-index: 30;
+      display: none;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .selection-box.visible {
+      display: block;
+    }
+
+    .selection-box::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--aurora-angle),
+        rgba(109, 90, 255, 0.92),
+        rgba(34, 211, 238, 0.95) 35%,
+        rgba(224, 242, 254, 0.98) 52%,
+        rgba(167, 139, 250, 0.9) 75%,
+        rgba(109, 90, 255, 0.92)
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: aurora-spin 3.8s linear infinite;
+    }
+
+    .selection-box::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 14px;
+      box-shadow:
+        0 0 24px rgba(109, 90, 255, 0.34),
+        0 0 12px rgba(34, 211, 238, 0.24);
+      pointer-events: none;
+    }
+
+    .selection-corner {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(109, 90, 255, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .selection-corner.nw { top: -4.5px; left: -4.5px; }
+    .selection-corner.ne { top: -4.5px; right: -4.5px; }
+    .selection-corner.sw { bottom: -4.5px; left: -4.5px; }
+    .selection-corner.se { bottom: -4.5px; right: -4.5px; }
+
+    .selection-size-badge {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(12, 14, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    /* Scanning laser sweep inside selection or full canvas */
+    .scan-beam {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+    .scan-beam.scanning {
+      opacity: 1;
+    }
+    .scan-beam::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 44%;
+      top: -45%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(109, 90, 255, 0.24) 68%,
+        rgba(34, 211, 238, 0.52) 96%,
+        rgba(255, 255, 255, 0.95) 100%
+      );
+      animation: ocr-scan-pass 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ocr-scan-pass {
+      0% { top: -45%; }
+      100% { top: 105%; }
+    }
+
+    @keyframes aurora-spin {
+      to { --aurora-angle: 360deg; }
+    }
+
+    /* ── Bottom-Left AI OCR Dock (Delayed Entrance + Two Mode Tabs) ─── */
+    .ocr-dock {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.94);
+      pointer-events: none;
+      transition:
+        opacity 420ms var(--ease-fluid),
+        transform 460ms var(--ease-spring);
+    }
+
+    .ocr-dock.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Primary AI OCR Trigger Pill */
+    .ocr-trigger-wrap {
+      position: relative;
+      border-radius: 999px;
+      padding: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 180ms var(--ease-fluid), box-shadow 260ms var(--ease-fluid);
+    }
+
+    .ocr-trigger-wrap:hover {
+      transform: translateY(-1px);
+    }
+
+    .ocr-trigger-wrap.active {
+      background: conic-gradient(
+        from var(--aurora-angle),
+        rgba(109, 90, 255, 0.95),
+        rgba(34, 211, 238, 0.95) 36%,
+        rgba(224, 242, 254, 0.98) 54%,
+        rgba(167, 139, 250, 0.92) 78%,
+        rgba(109, 90, 255, 0.95)
+      );
+      animation: aurora-spin 3.2s linear infinite;
+      box-shadow:
+        0 0 26px rgba(109, 90, 255, 0.42),
+        0 0 14px rgba(34, 211, 238, 0.28),
+        0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .ocr-trigger-btn {
+      position: relative;
+      height: 36px;
+      padding: 0 13px 0 11px;
+      border: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, #141416 74%, transparent);
+      backdrop-filter: blur(34px) saturate(140%) brightness(1.02);
+      -webkit-backdrop-filter: blur(34px) saturate(140%) brightness(1.02);
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .ocr-trigger-wrap.active .ocr-trigger-btn {
+      background: color-mix(in srgb, #141416 84%, transparent);
+      color: #ffffff;
+    }
+
+    .ocr-ai-icon {
+      width: 16px;
+      height: 16px;
+      color: #c4b5fd;
+      transition: transform 280ms var(--ease-spring), color 200ms ease;
+    }
+
+    .ocr-trigger-wrap.active .ocr-ai-icon {
+      color: #7dd3fc;
+      transform: scale(1.08);
+    }
+
+    /* Expanding Mode Tabs (matches OrcaBox [data-preview-glass-toolbar='true']) */
+    .ocr-mode-tabs {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 36px;
+      padding: 3px;
+      border-radius: 999px;
+      background: color-mix(in srgb, #141416 68%, transparent);
+      border: 1px solid rgba(214, 220, 238, 0.18);
+      backdrop-filter: blur(34px) saturate(140%) brightness(1.02);
+      -webkit-backdrop-filter: blur(34px) saturate(140%) brightness(1.02);
+      box-shadow:
+        0 18px 40px rgba(4, 5, 20, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateX(-14px) scale(0.92);
+      pointer-events: none;
+      transform-origin: left center;
+      transition:
+        opacity 240ms var(--ease-fluid),
+        transform 320ms var(--ease-spring);
+    }
+
+    .ocr-mode-tabs::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 58% 46% at 0% 0%, rgba(238, 244, 252, 0.32) 0%, rgba(224, 232, 244, 0.12) 46%, transparent 78%),
+        radial-gradient(ellipse 58% 46% at 100% 100%, rgba(224, 236, 248, 0.28) 0%, rgba(204, 218, 232, 0.1) 46%, transparent 78%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.76;
+    }
+
+    .ocr-mode-tabs.open {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .ocr-mode-tab {
+      position: relative;
+      height: 28px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms ease, background 180ms var(--ease-fluid);
+    }
+
+    .ocr-mode-tab:hover {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .ocr-mode-tab.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .ocr-mode-tab svg {
+      width: 13.5px;
+      height: 13.5px;
+    }
+
+    /* ── Bottom Center Glass Toolbar (matches screenshot) ───────────── */
+    .bottom-toolbar {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(24, 26, 33, 0.72), rgba(14, 15, 20, 0.68));
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(30px) saturate(145%);
+      -webkit-backdrop-filter: blur(30px) saturate(145%);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: opacity 240ms ease, transform 240ms var(--ease-fluid);
+    }
+
+    .bottom-toolbar.dimmed {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .tb-btn {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .tb-zoom {
+      min-width: 46px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      font-variant-numeric: tabular-nums;
+    }
+    .tb-sep {
+      width: 1px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 4px;
+    }
+
+    /* ── Bottom Right Minimap (matches screenshot) ──────────────────── */
+    .minimap {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      width: 62px;
+      height: 46px;
+      padding: 2px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: opacity 240ms ease;
+    }
+    .minimap.dimmed {
+      opacity: 0.32;
+    }
+    .minimap-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #6d34e4 0%, #16181f 42%, #111216 100%);
+      position: relative;
+    }
+    .minimap-viewport {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 34px;
+      height: 24px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ── OrcaBox Frosted Glass Floating OCR & Translation Popover ─────
+       Matches [data-modal-glass-surface='true'] in src/renderer/globals.css */
+    .liquid-bubble {
+      position: absolute;
+      isolation: isolate;
+      z-index: 58;
+      width: 380px;
+      max-width: calc(100vw - 32px);
+      border-radius: 16px;
+      background: color-mix(in srgb, #141416 84%, transparent);
+      border: 1px solid rgba(222, 229, 242, 0.18);
+      backdrop-filter: blur(34px) saturate(138%) brightness(1.025);
+      -webkit-backdrop-filter: blur(34px) saturate(138%) brightness(1.025);
+      box-shadow:
+        0 32px 72px rgba(4, 5, 20, 0.48),
+        0 10px 26px rgba(4, 5, 20, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+      transition:
+        opacity 200ms var(--ease-fluid),
+        transform 240ms var(--ease-fluid);
+      overflow: visible;
+    }
+
+    /* Restrained cool-white diagonal corner reflections (OrcaBox glass family) */
+    .liquid-bubble::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse 54% 38% at 0% 0%,
+          rgba(246, 249, 255, 0.36) 0%,
+          rgba(224, 232, 244, 0.14) 48%,
+          transparent 80%
+        ),
+        radial-gradient(
+          ellipse 54% 38% at 100% 100%,
+          rgba(213, 228, 244, 0.32) 0%,
+          rgba(196, 213, 232, 0.12) 48%,
+          transparent 80%
+        );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.78;
+    }
+
+    .liquid-bubble > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .liquid-bubble.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: grab;
+    }
+
+    .bubble-header:active {
+      cursor: grabbing;
+    }
+
+    .bubble-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bubble-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .bubble-engine-chip {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+    }
+
+    .bubble-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bubble-icon-btn {
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.64);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .bubble-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .bubble-body {
+      padding: 14px 16px;
+      max-height: 300px;
+      overflow-y: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .bubble-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .bubble-body::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    /* Loading shimmer skeleton */
+    .ocr-skeleton {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 4px 0;
+    }
+
+    .skeleton-line {
+      height: 11px;
+      border-radius: 6px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.07) 20%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.07) 80%
+      );
+      background-size: 220% 100%;
+      animation: shimmer 1.3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
+    }
+
+    .ocr-text-content {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.93);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Translation Section inside Bubble */
+    .translate-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: none;
+      animation: fade-slide-in 240ms var(--ease-fluid);
+    }
+
+    .translate-block.visible {
+      display: block;
+    }
+
+    @keyframes fade-slide-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .translate-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 500;
+    }
+
+    .translate-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(235, 244, 255, 0.96);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Bubble Footer Actions */
+    .bubble-footer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glass-action-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    .glass-action-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .glass-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-action-btn.primary {
+      background: rgba(109, 90, 255, 0.22);
+      border-color: rgba(109, 90, 255, 0.42);
+      color: #edeaff;
+      box-shadow: none;
+    }
+
+    .glass-action-btn.primary:hover {
+      background: rgba(109, 90, 255, 0.32);
+      border-color: rgba(109, 90, 255, 0.56);
+      color: #ffffff;
+    }
+
+    .lang-pill-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 11.5px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .lang-pill-btn.visible {
+      display: inline-flex;
+    }
+
+    .lang-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    /* ── Language Picker Popover (matches [data-context-menu-surface='true']) ─ */
+    .lang-popover {
+      position: absolute;
+      isolation: isolate;
+      left: 0;
+      bottom: calc(100% + 10px);
+      width: 210px;
+      padding: 6px;
+      border-radius: 14px;
+      background: color-mix(in srgb, #141416 84%, transparent);
+      border: 1px solid rgba(222, 229, 242, 0.17);
+      backdrop-filter: blur(24px) saturate(132%) brightness(1.02);
+      -webkit-backdrop-filter: blur(24px) saturate(132%) brightness(1.02);
+      box-shadow:
+        0 18px 36px rgba(4, 5, 20, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      opacity: 0;
+      transform: translateY(4px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 140ms var(--ease-fluid), transform 160ms var(--ease-fluid);
+      z-index: 70;
+    }
+
+    .lang-popover::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 56% 42% at 0% 0%, rgba(245, 248, 255, 0.32) 0%, rgba(224, 232, 244, 0.12) 45%, transparent 76%),
+        radial-gradient(ellipse 56% 42% at 100% 100%, rgba(213, 227, 242, 0.26) 0%, rgba(196, 212, 230, 0.09) 45%, transparent 76%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.72;
+    }
+
+    .lang-popover > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .lang-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .lang-popover-title {
+      padding: 4px 9px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.48);
+      letter-spacing: 0.03em;
+    }
+
+    .lang-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.84);
+      padding: 7px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .lang-option.active {
+      background: rgba(109, 90, 255, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .lang-default-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.66);
+      font-weight: 500;
+    }
+
+    /* Toast feedback */
+    .toast-pill {
+      position: absolute;
+      top: 56px;
+      right: 18px;
+      z-index: 80;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(18, 21, 30, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(22px);
+      font-size: 12px;
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 220ms var(--ease-fluid);
+    }
+
+    .toast-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-window" id="stageWindow">
+    <!-- Top Chrome Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="traffic-lights">
+          <span class="traffic-dot red"></span>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+        </div>
+        <span class="asset-title">001-Constructor-X-for-Figma</span>
+      </div>
+
+      <!-- Prototype Interactive Controller -->
+      <div class="proto-controls" aria-label="原型演示控制栏">
+        <span class="proto-tag">交互原型</span>
+        <button class="proto-btn" id="replayEntranceBtn" type="button" title="重放图片预览后左下角延迟浮现">重放延迟浮现</button>
+        <select class="proto-select" id="appLocaleSelect" title="模拟 OrcaBox 当前应用语言（翻译默认跟随）">
+          <option value="zh" selected>应用语言：简体中文</option>
+          <option value="en">应用语言：English</option>
+          <option value="ja">应用语言：日本語</option>
+        </select>
+        <select class="proto-select" id="engineSelect" title="模拟 AI 执行通道">
+          <option value="local" selected>引擎：本地模型 (Qwen2.5-VL)</option>
+          <option value="api">引擎：远程 API (OpenAI / Gemini)</option>
+        </select>
+        <button class="proto-btn" id="soundToggleBtn" type="button">音效：开</button>
+      </div>
+
+      <div class="top-right">
+        <div class="top-pill">
+          <button class="top-icon-btn" type="button" aria-label="上一张">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="top-sep"></span>
+          <button class="top-icon-btn" type="button" aria-label="下一张">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="top-pill">
+          <button class="top-icon-btn" type="button" aria-label="收藏">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+          <button class="top-icon-btn" type="button" aria-label="目录">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          </button>
+          <button class="top-icon-btn" type="button" aria-label="外部打开">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </button>
+          <button class="top-icon-btn" type="button" aria-label="更多">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+        <div class="top-pill">
+          <button class="top-icon-btn" type="button" aria-label="信息">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
+          <button class="top-icon-btn" type="button" aria-label="全屏">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+          <button class="top-icon-btn" type="button" aria-label="关闭">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Preview Image Canvas -->
+    <main class="preview-canvas" id="previewCanvas">
+      <div class="preview-image-art" id="previewImageArt">
+        <div class="art-topbar">
+          <div class="art-topbar-left">
+            <div class="art-dots">
+              <span style="background:#ef6258"></span>
+              <span style="background:#f3bd4f"></span>
+              <span style="background:#56c257"></span>
+            </div>
+            <div class="art-nav-arrows">
+              <span>&#8249;</span>
+              <span>&#8250;</span>
+            </div>
+          </div>
+          <div class="art-topbar-input"></div>
+        </div>
+
+        <div class="art-body">
+          <aside class="art-sidebar" data-ocr-zone="sidebar">
+            <div class="art-brand">
+              <div class="art-brand-left">
+                <div class="art-logo"></div>
+                <div class="art-brand-name">New Project</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"><path d="M4 5v14"/><path d="m14 7-5 5 5 5"/></svg>
+            </div>
+
+            <div class="art-section-header">
+              <span>Navigate</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+            </div>
+
+            <nav class="art-nav-list">
+              <div class="art-nav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+                <span>Dashboard</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="4" height="5" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/><rect x="10" y="17" width="5" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg>
+                <span>Projects</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><path d="M5 4h10l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>
+                <span>Notes</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><path d="M17.5 19H9a5 5 0 0 1-.8-9.94A6 6 0 0 1 19.7 11a4 4 0 0 1-2.2 8Z"/></svg>
+                <span>Files</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1Z"/></svg>
+                <span>Chats</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+                <span>Mail</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 19a4.5 4.5 0 0 1 5-4.4"/></svg>
+                <span>Users</span>
+              </div>
+              <div class="art-nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.72"><rect x="3" y="5" width="18" height="16" rx="2.5"/></svg>
+                <span>Calendar</span>
+              </div>
+            </nav>
+          </aside>
+
+          <section class="art-main">
+            <div class="art-main-header">
+              <div class="art-search-box" data-ocr-zone="search">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span>Search ...</span>
+                </div>
+                <span class="art-kbd">⌘K</span>
+              </div>
+            </div>
+
+            <div class="art-content">
+              <div class="art-page-title" data-ocr-zone="companies">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,0.68)"><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4Zm2 0h4V5h-4v1Z"/></svg>
+                <span>Companies</span>
+              </div>
+
+              <div class="art-cards">
+                <article class="art-card" data-ocr-zone="pixel">
+                  <div class="art-card-top">
+                    <div class="art-card-check">
+                      <span class="art-checkbox"></span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <span style="letter-spacing:2px;">•••</span>
+                  </div>
+                  <div class="art-app-badge an">An</div>
+                  <div class="art-card-title">Pixel Innovations</div>
+                  <div class="art-card-sub">Innovations</div>
+                </article>
+
+                <article class="art-card" data-ocr-zone="creative">
+                  <div class="art-card-top">
+                    <div class="art-card-check">
+                      <span class="art-checkbox"></span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <span style="letter-spacing:2px;">•••</span>
+                  </div>
+                  <div class="art-app-badge apple">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/></svg>
+                  </div>
+                  <div class="art-card-title">Creative Solutions</div>
+                  <div class="art-card-sub">Creative Solutions</div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Full-canvas scan sweep for Global OCR -->
+      <div class="scan-beam" id="globalScanBeam" style="z-index: 34;"></div>
+
+      <!-- Dimmed Scrim + Cutout SVG Mask -->
+      <div class="ocr-scrim-layer" id="ocrScrimLayer">
+        <svg class="ocr-scrim-svg" id="ocrScrimSvg" preserveAspectRatio="none">
+          <defs>
+            <mask id="ocrCutoutMask">
+              <rect x="0" y="0" width="100%" height="100%" fill="white" />
+              <rect id="ocrCutoutRect" x="0" y="0" width="0" height="0" rx="10" ry="10" fill="black" />
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="100%" height="100%" fill="rgba(4, 6, 12, 0.56)" mask="url(#ocrCutoutMask)" />
+        </svg>
+      </div>
+
+      <!-- Interactive Global OCR Text Block Pins -->
+      <div class="global-ocr-boxes" id="globalOcrBoxes"></div>
+
+      <!-- Marquee Selection Box -->
+      <div class="selection-box" id="selectionBox">
+        <div class="scan-beam" id="regionScanBeam"></div>
+        <span class="selection-corner nw"></span>
+        <span class="selection-corner ne"></span>
+        <span class="selection-corner sw"></span>
+        <span class="selection-corner se"></span>
+        <span class="selection-size-badge" id="selectionSizeBadge">0 × 0</span>
+      </div>
+
+      <!-- Guide Pill -->
+      <div class="ocr-guide-pill" id="ocrGuidePill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></svg>
+        <span id="ocrGuideText">拖动框选需要识别的区域</span>
+        <span class="ocr-guide-kbd">Esc 退出</span>
+      </div>
+
+      <!-- AI Search-Style Aurora Wave & Rim Glow -->
+      <canvas class="aurora-wave-canvas" id="auroraCanvas"></canvas>
+      <div class="aurora-rim-flash" id="auroraRimFlash"></div>
+
+      <!-- Liquid Glass Floating OCR & Translation Bubble -->
+      <section class="liquid-bubble" id="liquidBubble" role="dialog" aria-label="AI OCR 与翻译结果">
+        <div class="bubble-header" id="bubbleDragHandle">
+          <div class="bubble-title-group">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+            </svg>
+            <span class="bubble-title" id="bubbleTitle">局部 OCR 识别</span>
+            <span class="bubble-engine-chip" id="bubbleEngineChip">本地模型</span>
+          </div>
+          <div class="bubble-header-actions">
+            <button class="bubble-icon-btn" id="reselectBtn" type="button" title="重新框选">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
+            <button class="bubble-icon-btn" id="closeBubbleBtn" type="button" title="关闭弹窗">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bubble-body">
+          <div id="ocrLoadingState" class="ocr-skeleton" style="display:none;">
+            <div class="skeleton-line" style="width:88%"></div>
+            <div class="skeleton-line" style="width:66%"></div>
+            <div class="skeleton-line" style="width:76%"></div>
+          </div>
+
+          <div id="ocrTextOutput" class="ocr-text-content"></div>
+
+          <div class="translate-block" id="translateBlock">
+            <div class="translate-meta">
+              <span id="translateMetaLabel">译文 · 简体中文</span>
+              <button class="bubble-icon-btn" id="copyTranslationBtn" type="button" title="复制译文" style="width:22px;height:22px;">
+                <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+            <div id="translateLoadingState" class="ocr-skeleton" style="display:none;">
+              <div class="skeleton-line" style="width:82%"></div>
+              <div class="skeleton-line" style="width:58%"></div>
+            </div>
+            <div id="translateTextOutput" class="translate-text"></div>
+          </div>
+        </div>
+
+        <div class="bubble-footer">
+          <div class="footer-left">
+            <button class="glass-action-btn primary" id="translateActionBtn" type="button">
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span id="translateBtnLabel">翻译</span>
+            </button>
+
+            <button class="lang-pill-btn" id="langPickerTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="selectedLangLabel">简体中文</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <!-- Language Selection Popover -->
+            <div class="lang-popover" id="langPopover" role="listbox" aria-label="选择目标翻译语言">
+              <div class="lang-popover-title">目标语言</div>
+              <div id="langOptionsList"></div>
+            </div>
+          </div>
+
+          <div class="footer-right">
+            <button class="glass-action-btn" id="copyOcrBtn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>复制</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom-Left AI OCR Dock (Delayed Entrance + Two Mode Tabs) -->
+      <div class="ocr-dock" id="ocrDock">
+        <div class="ocr-trigger-wrap" id="ocrTriggerWrap">
+          <button class="ocr-trigger-btn" id="ocrTriggerBtn" type="button" aria-pressed="false" title="开启 AI 智能 OCR 识别">
+            <svg class="ocr-ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.7 4.6L18.3 9.3l-4.6 1.7L12 15.6l-1.7-4.6-4.6-1.7 4.6-1.7L12 3z"/>
+              <path d="M18.5 15l.8 2.2L21.5 18l-2.2.8-.8 2.2-.8-2.2L15.5 18l2.2-.8.8-2.2z"/>
+            </svg>
+            <span>OCR</span>
+          </button>
+        </div>
+
+        <div class="ocr-mode-tabs" id="ocrModeTabs" role="tablist" aria-label="OCR 识别范围">
+          <button class="ocr-mode-tab active" id="modeRegionTab" type="button" role="tab" aria-selected="true" data-mode="region">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/>
+              <rect x="8" y="8" width="8" height="8" rx="1.5"/>
+            </svg>
+            <span>局部识别</span>
+          </button>
+          <button class="ocr-mode-tab" id="modeGlobalTab" type="button" role="tab" aria-selected="false" data-mode="global">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <path d="M7 9h10"/><path d="M7 13h7"/><path d="M7 17h4"/>
+            </svg>
+            <span>全局识别</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Existing Bottom Center Preview Toolbar -->
+      <div class="bottom-toolbar" id="bottomToolbar">
+        <button class="tb-btn" type="button" aria-label="缩小"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/></svg></button>
+        <span class="tb-zoom">163%</span>
+        <button class="tb-btn" type="button" aria-label="放大"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb-btn" type="button" aria-label="适应屏幕"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 12h16"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="实际大小"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb-btn" type="button" aria-label="旋转"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="裁剪"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="AI 擦除"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb-btn" type="button" aria-label="文本"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="模糊"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m18.4 5.6-2.1 2.1"/><path d="m7.7 16.3-2.1 2.1"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="马赛克"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></button>
+        <button class="tb-btn" type="button" aria-label="前后对比"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb-btn" type="button" aria-label="重置"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg></button>
+      </div>
+
+      <!-- Existing Bottom Right Minimap -->
+      <div class="minimap" id="minimap" aria-label="缩放导航器">
+        <div class="minimap-inner">
+          <div class="minimap-viewport"></div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast-pill" id="toastPill"></div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // ── Supported Languages (matches OrcaBox i18n locales) ──────────
+      const LANGUAGES = [
+        { code: 'zh', label: '简体中文', native: '简体中文' },
+        { code: 'en', label: 'English', native: 'English' },
+        { code: 'ja', label: '日本語', native: '日本語' },
+        { code: 'ko', label: '한국어', native: '한국어' },
+        { code: 'fr', label: 'Français', native: 'Français' },
+        { code: 'de', label: 'Deutsch', native: 'Deutsch' },
+        { code: 'es', label: 'Español', native: 'Español' },
+        { code: 'ru', label: 'Русский', native: 'Русский' },
+      ];
+
+      // ── Region OCR Mock Corpus mapped to actual visual zones ────────
+      const ZONE_DATA = {
+        sidebar: {
+          title: '侧边栏导航区',
+          ocr: 'New Project\nNavigate\nDashboard\nProjects\nNotes\nFiles\nChats\nMail\nUsers\nCalendar',
+          translations: {
+            zh: '新建项目\n导航\n仪表盘\n项目\n笔记\n文件\n聊天\n邮件\n用户\n日历',
+            en: 'New Project\nNavigate\nDashboard\nProjects\nNotes\nFiles\nChats\nMail\nUsers\nCalendar',
+            ja: '新規プロジェクト\nナビゲート\nダッシュボード\nプロジェクト\nノート\nファイル\nチャット\nメール\nユーザー\nカレンダー',
+            ko: '새 프로젝트\n탐색\n대시보드\n프로젝트\n노트\n파일\n채팅\n메일\n사용자\n캘린더',
+            fr: 'Nouveau projet\nNaviguer\nTableau de bord\nProjets\nNotes\nFichiers\nDiscussions\nCourrier\nUtilisateurs\nCalendrier',
+            de: 'Neues Projekt\nNavigieren\nDashboard\nProjekte\nNotizen\nDateien\nChats\nE-Mail\nBenutzer\nKalender',
+            es: 'Nuevo proyecto\nNavegar\nPanel\nProyectos\nNotas\nArchivos\nChats\nCorreo\nUsuarios\nCalendario',
+            ru: 'Новый проект\nНавигация\nПанель\nПроекты\nЗаметки\nФайлы\nЧаты\nПочта\nПользователи\nКалендарь',
+          },
+        },
+        search: {
+          title: '顶部搜索栏',
+          ocr: 'Search ... ⌘K',
+          translations: {
+            zh: '搜索 ... ⌘K',
+            en: 'Search ... ⌘K',
+            ja: '検索 ... ⌘K',
+            ko: '검색 ... ⌘K',
+            fr: 'Rechercher ... ⌘K',
+            de: 'Suchen ... ⌘K',
+            es: 'Buscar ... ⌘K',
+            ru: 'Поиск ... ⌘K',
+          },
+        },
+        companies: {
+          title: '页面标题',
+          ocr: 'Companies',
+          translations: {
+            zh: '企业列表',
+            en: 'Companies',
+            ja: '企業一覧',
+            ko: '기업 목록',
+            fr: 'Entreprises',
+            de: 'Unternehmen',
+            es: 'Empresas',
+            ru: 'Компании',
+          },
+        },
+        pixel: {
+          title: '卡片 · Pixel Innovations',
+          ocr: 'An\nPixel Innovations\nInnovations',
+          translations: {
+            zh: 'An\n像素创新（Pixel Innovations）\n创新业务',
+            en: 'An\nPixel Innovations\nInnovations',
+            ja: 'An\nピクセル・イノベーションズ\nイノベーション',
+            ko: 'An\n픽셀 이노베이션스\n이노베이션',
+            fr: 'An\nPixel Innovations\nInnovations',
+            de: 'An\nPixel Innovations\nInnovationen',
+            es: 'An\nPixel Innovations\nInnovaciones',
+            ru: 'An\nPixel Innovations\nИнновации',
+          },
+        },
+        creative: {
+          title: '卡片 · Creative Solutions',
+          ocr: 'Creative Solutions\nCreative Solutions',
+          translations: {
+            zh: '创意解决方案（Creative Solutions）\n创意解决方案',
+            en: 'Creative Solutions\nCreative Solutions',
+            ja: 'クリエイティブ・ソリューションズ\nクリエイティブ・ソリューションズ',
+            ko: '크리에이티브 솔루션스\n크리에이티브 솔루션스',
+            fr: 'Solutions Créatives\nSolutions Créatives',
+            de: 'Kreative Lösungen\nKreative Lösungen',
+            es: 'Soluciones Creativas\nSoluciones Creativas',
+            ru: 'Креативные решения\nКреативные решения',
+          },
+        },
+        global: {
+          title: '全图文本识别',
+          ocr: 'New Project · Navigate\nDashboard / Projects / Notes / Files / Chats / Mail / Users / Calendar\n\nSearch ... ⌘K\n\nCompanies\n• An — Pixel Innovations\n• Creative Solutions',
+          translations: {
+            zh: '新建项目 · 导航\n仪表盘 / 项目 / 笔记 / 文件 / 聊天 / 邮件 / 用户 / 日历\n\n搜索 ... ⌘K\n\n企业列表\n• An — 像素创新（Pixel Innovations）\n• 创意解决方案（Creative Solutions）',
+            en: 'New Project · Navigate\nDashboard / Projects / Notes / Files / Chats / Mail / Users / Calendar\n\nSearch ... ⌘K\n\nCompanies\n• An — Pixel Innovations\n• Creative Solutions',
+            ja: '新規プロジェクト · ナビゲート\nダッシュボード / プロジェクト / ノート / ファイル / チャット / メール / ユーザー / カレンダー\n\n検索 ... ⌘K\n\n企業一覧\n• An — ピクセル・イノベーションズ\n• クリエイティブ・ソリューションズ',
+            ko: '새 프로젝트 · 탐색\n대시보드 / 프로젝트 / 노트 / 파일 / 채팅 / 메일 / 사용자 / 캘린더\n\n검색 ... ⌘K\n\n기업 목록\n• An — 픽셀 이노베이션스\n• 크리에이티브 솔루션스',
+            fr: 'Nouveau projet · Naviguer\nTableau de bord / Projets / Notes / Fichiers / Discussions / Courrier / Utilisateurs / Calendrier\n\nRechercher ... ⌘K\n\nEntreprises\n• An — Pixel Innovations\n• Solutions Créatives',
+            de: 'Neues Projekt · Navigieren\nDashboard / Projekte / Notizen / Dateien / Chats / E-Mail / Benutzer / Kalender\n\nSuchen ... ⌘K\n\nUnternehmen\n• An — Pixel Innovations\n• Kreative Lösungen',
+            es: 'Nuevo proyecto · Navegar\nPanel / Proyectos / Notas / Archivos / Chats / Correo / Usuarios / Calendario\n\nBuscar ... ⌘K\n\nEmpresas\n• An — Pixel Innovations\n• Soluciones Creativas',
+            ru: 'Новый проект · Навигация\nПанель / Проекты / Заметки / Файлы / Чаты / Почта / Пользователи / Календарь\n\nПоиск ... ⌘K\n\nКомпании\n• An — Pixel Innovations\n• Креативные решения',
+          },
+        },
+      };
+
+      // ── State ────────────────────────────────────────────────────────
+      const state = {
+        ocrActive: false,
+        mode: 'region', // 'region' | 'global'
+        appLocale: 'zh',
+        targetLang: 'zh',
+        engine: 'local', // 'local' | 'api'
+        soundEnabled: true,
+        currentZoneKey: 'pixel',
+        hasTranslation: false,
+        langPopoverOpen: false,
+        isSelecting: false,
+        selectionStart: null,
+        selectionRect: null,
+        revealTimer: null,
+        ocrTimer: null,
+        translateTimer: null,
+      };
+
+      // ── DOM Refs ─────────────────────────────────────────────────────
+      const previewCanvas = document.getElementById('previewCanvas');
+      const ocrDock = document.getElementById('ocrDock');
+      const ocrTriggerWrap = document.getElementById('ocrTriggerWrap');
+      const ocrTriggerBtn = document.getElementById('ocrTriggerBtn');
+      const ocrModeTabs = document.getElementById('ocrModeTabs');
+      const modeRegionTab = document.getElementById('modeRegionTab');
+      const modeGlobalTab = document.getElementById('modeGlobalTab');
+      const ocrScrimLayer = document.getElementById('ocrScrimLayer');
+      const ocrCutoutRect = document.getElementById('ocrCutoutRect');
+      const selectionBox = document.getElementById('selectionBox');
+      const selectionSizeBadge = document.getElementById('selectionSizeBadge');
+      const regionScanBeam = document.getElementById('regionScanBeam');
+      const globalScanBeam = document.getElementById('globalScanBeam');
+      const globalOcrBoxes = document.getElementById('globalOcrBoxes');
+      const ocrGuidePill = document.getElementById('ocrGuidePill');
+      const ocrGuideText = document.getElementById('ocrGuideText');
+      const auroraCanvas = document.getElementById('auroraCanvas');
+      const auroraRimFlash = document.getElementById('auroraRimFlash');
+      const bottomToolbar = document.getElementById('bottomToolbar');
+      const minimap = document.getElementById('minimap');
+      const liquidBubble = document.getElementById('liquidBubble');
+      const bubbleDragHandle = document.getElementById('bubbleDragHandle');
+      const bubbleTitle = document.getElementById('bubbleTitle');
+      const bubbleEngineChip = document.getElementById('bubbleEngineChip');
+      const ocrLoadingState = document.getElementById('ocrLoadingState');
+      const ocrTextOutput = document.getElementById('ocrTextOutput');
+      const translateBlock = document.getElementById('translateBlock');
+      const translateMetaLabel = document.getElementById('translateMetaLabel');
+      const translateLoadingState = document.getElementById('translateLoadingState');
+      const translateTextOutput = document.getElementById('translateTextOutput');
+      const translateActionBtn = document.getElementById('translateActionBtn');
+      const translateBtnLabel = document.getElementById('translateBtnLabel');
+      const langPickerTrigger = document.getElementById('langPickerTrigger');
+      const selectedLangLabel = document.getElementById('selectedLangLabel');
+      const langPopover = document.getElementById('langPopover');
+      const langOptionsList = document.getElementById('langOptionsList');
+      const copyOcrBtn = document.getElementById('copyOcrBtn');
+      const copyTranslationBtn = document.getElementById('copyTranslationBtn');
+      const reselectBtn = document.getElementById('reselectBtn');
+      const closeBubbleBtn = document.getElementById('closeBubbleBtn');
+      const replayEntranceBtn = document.getElementById('replayEntranceBtn');
+      const appLocaleSelect = document.getElementById('appLocaleSelect');
+      const engineSelect = document.getElementById('engineSelect');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const toastPill = document.getElementById('toastPill');
+
+      // ── Web Audio "Aurora Swell" (mirrors OrcaBox ai-search-feedback.ts) ──
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!state.soundEnabled) return null;
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        if (!audioCtx || audioCtx.state === 'closed') audioCtx = new Ctor();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playAuroraSwell() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.42, now);
+        master.connect(ctx.destination);
+        [329.63, 493.88, 659.25, 987.77].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq * 0.992, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.006, now + 0.9);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(600, now);
+          filter.frequency.exponentialRampToValueAtTime(3200, now + 0.32);
+          filter.frequency.exponentialRampToValueAtTime(900, now + 1.15);
+          const peak = 0.2 / (idx * 0.55 + 1);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.18 + idx * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(master);
+          osc.start(now);
+          osc.stop(now + 1.25);
+        });
+      }
+
+      function playDismissTone() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+
+      // ── Aurora Wave Canvas Effect (AI Search Dome Aurora from Bottom-Left) ──
+      let waveRaf = null;
+      function triggerAuroraWave() {
+        const rect = previewCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        auroraCanvas.width = rect.width * dpr;
+        auroraCanvas.height = rect.height * dpr;
+        auroraCanvas.style.width = rect.width + 'px';
+        auroraCanvas.style.height = rect.height + 'px';
+        const ctx = auroraCanvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const triggerRect = ocrTriggerBtn.getBoundingClientRect();
+        const originX = triggerRect.left + triggerRect.width / 2 - rect.left;
+        const originY = triggerRect.top + triggerRect.height / 2 - rect.top;
+        const maxRadius = Math.hypot(rect.width, rect.height) * 1.12;
+
+        // Floating light motes matching AiSearchWaveOverlay particle feel
+        const particles = Array.from({ length: 42 }, () => {
+          const angle = -Math.PI * 0.04 - Math.random() * Math.PI * 0.48;
+          const speed = 180 + Math.random() * 520;
+          return {
+            angle,
+            speed,
+            size: 1.2 + Math.random() * 2.2,
+            hue: Math.random() > 0.45 ? '109, 90, 255' : '34, 211, 238',
+            delay: Math.random() * 140,
+          };
+        });
+
+        auroraRimFlash.classList.add('active');
+        setTimeout(() => auroraRimFlash.classList.remove('active'), 1150);
+
+        const start = performance.now();
+        const duration = 1450;
+
+        if (waveRaf) cancelAnimationFrame(waveRaf);
+        function frame(now) {
+          const elapsed = now - start;
+          const t = Math.min(elapsed / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          ctx.clearRect(0, 0, rect.width, rect.height);
+
+          const radius = 24 + ease * maxRadius;
+          const alpha = (1 - t) * (1 - t * 0.35);
+
+          // Main spectral aurora wave ring
+          const grad = ctx.createRadialGradient(
+            originX, originY, Math.max(0, radius - 160),
+            originX, originY, radius + 36
+          );
+          grad.addColorStop(0, 'rgba(109, 90, 255, 0)');
+          grad.addColorStop(0.45, `rgba(109, 90, 255, ${0.26 * alpha})`);
+          grad.addColorStop(0.76, `rgba(56, 189, 248, ${0.34 * alpha})`);
+          grad.addColorStop(0.91, `rgba(224, 242, 254, ${0.52 * alpha})`);
+          grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(originX, originY, radius + 36, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp hairline wavefront
+          ctx.save();
+          ctx.strokeStyle = `rgba(224, 242, 254, ${0.55 * alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(originX, originY, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Particles riding the aurora swell
+          particles.forEach((p) => {
+            const pt = Math.max(0, (elapsed - p.delay) / (duration - p.delay));
+            if (pt <= 0 || pt >= 1) return;
+            const dist = 24 + (1 - Math.pow(1 - pt, 2.5)) * p.speed;
+            const px = originX + Math.cos(p.angle) * dist;
+            const py = originY + Math.sin(p.angle) * dist;
+            const pAlpha = Math.sin(pt * Math.PI) * 0.85;
+            ctx.fillStyle = `rgba(${p.hue}, ${pAlpha})`;
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          if (t < 1) {
+            waveRaf = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, rect.width, rect.height);
+            waveRaf = null;
+          }
+        }
+        waveRaf = requestAnimationFrame(frame);
+      }
+
+      // ── Toast Helper ─────────────────────────────────────────────────
+      let toastTimer = null;
+      function showToast(msg) {
+        toastPill.textContent = msg;
+        toastPill.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastPill.classList.remove('visible'), 2000);
+      }
+
+      // ── Delayed Entrance of Bottom-Left OCR Icon ─────────────────────
+      function scheduleDelayedEntrance() {
+        exitOcrMode(true);
+        ocrDock.classList.remove('revealed');
+        clearTimeout(state.revealTimer);
+        showToast('图片预览已打开，1.2 秒后左下角自动浮现 AI OCR 入口…');
+        state.revealTimer = setTimeout(() => {
+          ocrDock.classList.add('revealed');
+        }, 1200);
+      }
+
+      // ── Language Options Rendering ───────────────────────────────────
+      function getLangLabel(code) {
+        return LANGUAGES.find((l) => l.code === code)?.label || code;
+      }
+
+      function renderLanguageOptions() {
+        langOptionsList.innerHTML = '';
+        LANGUAGES.forEach((lang) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lang-option' + (lang.code === state.targetLang ? ' active' : '');
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', String(lang.code === state.targetLang));
+          const isAppDefault = lang.code === state.appLocale;
+          btn.innerHTML = `
+            <span>${lang.label}</span>
+            ${isAppDefault ? '<span class="lang-default-badge">应用默认</span>' : (lang.code === state.targetLang ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '')}
+          `;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.targetLang = lang.code;
+            selectedLangLabel.textContent = lang.label;
+            closeLangPopover();
+            renderLanguageOptions();
+            runTranslation();
+          });
+          langOptionsList.appendChild(btn);
+        });
+      }
+
+      function openLangPopover() {
+        state.langPopoverOpen = true;
+        langPopover.classList.add('open');
+        langPickerTrigger.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeLangPopover() {
+        state.langPopoverOpen = false;
+        langPopover.classList.remove('open');
+        langPickerTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      // ── OCR Mode Activation / Switching ──────────────────────────────
+      function enterOcrMode() {
+        state.ocrActive = true;
+        state.mode = 'region'; // 默认局部识别
+        ocrTriggerWrap.classList.add('active');
+        ocrTriggerBtn.setAttribute('aria-pressed', 'true');
+        ocrModeTabs.classList.add('open');
+        bottomToolbar.classList.add('dimmed');
+        minimap.classList.add('dimmed');
+
+        triggerAuroraWave();
+        playAuroraSwell();
+        setOcrMode('region');
+      }
+
+      function exitOcrMode(silent = false) {
+        if (state.ocrActive && !silent) playDismissTone();
+        state.ocrActive = false;
+        state.isSelecting = false;
+        state.selectionRect = null;
+        clearTimeout(state.ocrTimer);
+        clearTimeout(state.translateTimer);
+
+        ocrTriggerWrap.classList.remove('active');
+        ocrTriggerBtn.setAttribute('aria-pressed', 'false');
+        ocrModeTabs.classList.remove('open');
+        ocrScrimLayer.classList.remove('active', 'region-mode');
+        previewCanvas.classList.remove('ocr-region-cursor');
+        ocrGuidePill.classList.remove('visible');
+        selectionBox.classList.remove('visible');
+        regionScanBeam.classList.remove('scanning');
+        globalScanBeam.classList.remove('scanning');
+        globalOcrBoxes.classList.remove('visible');
+        globalOcrBoxes.innerHTML = '';
+        bottomToolbar.classList.remove('dimmed');
+        minimap.classList.remove('dimmed');
+        resetCutout();
+        hideBubble();
+      }
+
+      function setOcrMode(mode) {
+        state.mode = mode;
+        modeRegionTab.classList.toggle('active', mode === 'region');
+        modeRegionTab.setAttribute('aria-selected', String(mode === 'region'));
+        modeGlobalTab.classList.toggle('active', mode === 'global');
+        modeGlobalTab.setAttribute('aria-selected', String(mode === 'global'));
+
+        clearTimeout(state.ocrTimer);
+        hideBubble();
+        resetCutout();
+        selectionBox.classList.remove('visible');
+        regionScanBeam.classList.remove('scanning');
+        globalScanBeam.classList.remove('scanning');
+
+        if (mode === 'region') {
+          globalOcrBoxes.classList.remove('visible');
+          globalOcrBoxes.innerHTML = '';
+          ocrScrimLayer.classList.add('active', 'region-mode');
+          previewCanvas.classList.add('ocr-region-cursor');
+          ocrGuideText.textContent = '拖动鼠标框选需要识别的区域';
+          ocrGuidePill.classList.add('visible');
+        } else {
+          ocrScrimLayer.classList.add('active');
+          ocrScrimLayer.classList.remove('region-mode');
+          previewCanvas.classList.remove('ocr-region-cursor');
+          ocrGuideText.textContent = '正在全局扫描画面文字…';
+          ocrGuidePill.classList.add('visible');
+          runGlobalOcr();
+        }
+      }
+
+      function resetCutout() {
+        ocrCutoutRect.setAttribute('x', '0');
+        ocrCutoutRect.setAttribute('y', '0');
+        ocrCutoutRect.setAttribute('width', '0');
+        ocrCutoutRect.setAttribute('height', '0');
+      }
+
+      function updateCutout(r) {
+        ocrCutoutRect.setAttribute('x', String(r.left));
+        ocrCutoutRect.setAttribute('y', String(r.top));
+        ocrCutoutRect.setAttribute('width', String(r.width));
+        ocrCutoutRect.setAttribute('height', String(r.height));
+
+        selectionBox.style.left = r.left + 'px';
+        selectionBox.style.top = r.top + 'px';
+        selectionBox.style.width = r.width + 'px';
+        selectionBox.style.height = r.height + 'px';
+        selectionBox.classList.add('visible');
+        selectionSizeBadge.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+      }
+
+      // ── Region Selection Drag Interaction ────────────────────────────
+      ocrScrimLayer.addEventListener('pointerdown', (e) => {
+        if (!state.ocrActive || state.mode !== 'region' || e.button !== 0) return;
+        hideBubble();
+        closeLangPopover();
+        const canvasRect = previewCanvas.getBoundingClientRect();
+        const x = e.clientX - canvasRect.left;
+        const y = e.clientY - canvasRect.top;
+        state.isSelecting = true;
+        state.selectionStart = { x, y };
+        state.selectionRect = { left: x, top: y, width: 0, height: 0 };
+        ocrGuidePill.classList.remove('visible');
+        regionScanBeam.classList.remove('scanning');
+        ocrScrimLayer.setPointerCapture(e.pointerId);
+      });
+
+      ocrScrimLayer.addEventListener('pointermove', (e) => {
+        if (!state.isSelecting || !state.selectionStart) return;
+        const canvasRect = previewCanvas.getBoundingClientRect();
+        const cx = Math.max(0, Math.min(canvasRect.width, e.clientX - canvasRect.left));
+        const cy = Math.max(0, Math.min(canvasRect.height, e.clientY - canvasRect.top));
+        const left = Math.min(state.selectionStart.x, cx);
+        const top = Math.min(state.selectionStart.y, cy);
+        const width = Math.abs(cx - state.selectionStart.x);
+        const height = Math.abs(cy - state.selectionStart.y);
+        state.selectionRect = { left, top, width, height };
+        updateCutout(state.selectionRect);
+      });
+
+      function finishSelection(e) {
+        if (!state.isSelecting) return;
+        state.isSelecting = false;
+        try { ocrScrimLayer.releasePointerCapture(e.pointerId); } catch {}
+        const r = state.selectionRect;
+        if (!r || r.width < 18 || r.height < 18) {
+          selectionBox.classList.remove('visible');
+          resetCutout();
+          ocrGuidePill.classList.add('visible');
+          return;
+        }
+        const zoneKey = detectBestZone(r);
+        runRegionOcr(zoneKey, r);
+      }
+
+      ocrScrimLayer.addEventListener('pointerup', finishSelection);
+      ocrScrimLayer.addEventListener('pointercancel', finishSelection);
+
+      function detectBestZone(selRect) {
+        const canvasRect = previewCanvas.getBoundingClientRect();
+        const zones = Array.from(document.querySelectorAll('[data-ocr-zone]'));
+        let bestKey = 'pixel';
+        let bestArea = 0;
+
+        zones.forEach((el) => {
+          const zr = el.getBoundingClientRect();
+          const left = zr.left - canvasRect.left;
+          const top = zr.top - canvasRect.top;
+          const right = left + zr.width;
+          const bottom = top + zr.height;
+
+          const ix = Math.max(0, Math.min(selRect.left + selRect.width, right) - Math.max(selRect.left, left));
+          const iy = Math.max(0, Math.min(selRect.top + selRect.height, bottom) - Math.max(selRect.top, top));
+          const area = ix * iy;
+          if (area > bestArea) {
+            bestArea = area;
+            bestKey = el.dataset.ocrZone;
+          }
+        });
+        return bestKey;
+      }
+
+      // ── Bubble Positioning (Smart Viewport Clamping) ─────────────────
+      function positionBubbleNear(anchorRect) {
+        const cw = previewCanvas.clientWidth;
+        const ch = previewCanvas.clientHeight;
+        const bw = 380;
+        const bh = 250;
+        const gap = 16;
+
+        let left = anchorRect.left + anchorRect.width + gap;
+        if (left + bw > cw - 20) {
+          left = anchorRect.left - bw - gap;
+        }
+        if (left < 20) {
+          left = Math.max(20, Math.min(cw - bw - 20, anchorRect.left + (anchorRect.width - bw) / 2));
+        }
+
+        let top = anchorRect.top;
+        if (top + bh > ch - 76) {
+          top = Math.max(60, ch - bh - 76);
+        }
+        if (top < 60) top = 60;
+
+        liquidBubble.style.left = left + 'px';
+        liquidBubble.style.top = top + 'px';
+      }
+
+      function showBubbleShell(title) {
+        state.hasTranslation = false;
+        closeLangPopover();
+        bubbleTitle.textContent = title;
+        bubbleEngineChip.textContent = state.engine === 'local' ? '本地模型 · Qwen2.5-VL' : '云端 API · Vision';
+        ocrLoadingState.style.display = 'flex';
+        ocrTextOutput.style.display = 'none';
+        ocrTextOutput.textContent = '';
+        translateBlock.classList.remove('visible');
+        langPickerTrigger.classList.remove('visible');
+        translateBtnLabel.textContent = '翻译';
+        liquidBubble.classList.add('visible');
+      }
+
+      function hideBubble() {
+        liquidBubble.classList.remove('visible');
+        closeLangPopover();
+      }
+
+      // ── Run Region OCR ───────────────────────────────────────────────
+      function runRegionOcr(zoneKey, rect) {
+        state.currentZoneKey = zoneKey;
+        const zone = ZONE_DATA[zoneKey] || ZONE_DATA.pixel;
+        regionScanBeam.classList.add('scanning');
+        positionBubbleNear(rect);
+        showBubbleShell(`局部 OCR · ${zone.title}`);
+
+        const delay = state.engine === 'local' ? 620 : 880;
+        clearTimeout(state.ocrTimer);
+        state.ocrTimer = setTimeout(() => {
+          regionScanBeam.classList.remove('scanning');
+          ocrLoadingState.style.display = 'none';
+          ocrTextOutput.style.display = 'block';
+          ocrTextOutput.textContent = zone.ocr;
+        }, delay);
+      }
+
+      // ── Run Global OCR ───────────────────────────────────────────────
+      function runGlobalOcr() {
+        state.currentZoneKey = 'global';
+        globalScanBeam.classList.add('scanning');
+        const cw = previewCanvas.clientWidth;
+        const ch = previewCanvas.clientHeight;
+        positionBubbleNear({ left: cw - 410, top: 88, width: 10, height: 10 });
+        showBubbleShell('全局 OCR 识别');
+
+        const delay = state.engine === 'local' ? 860 : 1120;
+        clearTimeout(state.ocrTimer);
+        state.ocrTimer = setTimeout(() => {
+          globalScanBeam.classList.remove('scanning');
+          ocrGuideText.textContent = '已识别 5 处文字区块，点击任意高亮块可聚焦查看';
+          renderGlobalZonePins();
+          ocrLoadingState.style.display = 'none';
+          ocrTextOutput.style.display = 'block';
+          ocrTextOutput.textContent = ZONE_DATA.global.ocr;
+        }, delay);
+      }
+
+      function renderGlobalZonePins() {
+        globalOcrBoxes.innerHTML = '';
+        const canvasRect = previewCanvas.getBoundingClientRect();
+        document.querySelectorAll('[data-ocr-zone]').forEach((el) => {
+          const key = el.dataset.ocrZone;
+          const zr = el.getBoundingClientRect();
+          const pin = document.createElement('button');
+          pin.type = 'button';
+          pin.className = 'ocr-block-pin';
+          pin.style.left = (zr.left - canvasRect.left - 4) + 'px';
+          pin.style.top = (zr.top - canvasRect.top - 4) + 'px';
+          pin.style.width = (zr.width + 8) + 'px';
+          pin.style.height = (zr.height + 8) + 'px';
+          pin.title = `聚焦：${ZONE_DATA[key].title}`;
+          pin.addEventListener('click', () => {
+            globalOcrBoxes.querySelectorAll('.ocr-block-pin').forEach((p) => p.classList.remove('selected'));
+            pin.classList.add('selected');
+            state.currentZoneKey = key;
+            bubbleTitle.textContent = `全局 OCR · ${ZONE_DATA[key].title}`;
+            ocrTextOutput.textContent = ZONE_DATA[key].ocr;
+            if (state.hasTranslation) runTranslation();
+          });
+          globalOcrBoxes.appendChild(pin);
+        });
+        globalOcrBoxes.classList.add('visible');
+      }
+
+      // ── Translation Action + Language Picker ─────────────────────────
+      function runTranslation() {
+        const zone = ZONE_DATA[state.currentZoneKey] || ZONE_DATA.global;
+        state.hasTranslation = true;
+        translateBlock.classList.add('visible');
+        langPickerTrigger.classList.add('visible');
+        selectedLangLabel.textContent = getLangLabel(state.targetLang);
+        translateBtnLabel.textContent = '已翻译';
+        translateMetaLabel.textContent = `译文 · ${getLangLabel(state.targetLang)}${state.targetLang === state.appLocale ? '（应用默认）' : ''}`;
+        translateLoadingState.style.display = 'flex';
+        translateTextOutput.style.display = 'none';
+
+        clearTimeout(state.translateTimer);
+        state.translateTimer = setTimeout(() => {
+          translateLoadingState.style.display = 'none';
+          translateTextOutput.style.display = 'block';
+          translateTextOutput.textContent = zone.translations[state.targetLang] || zone.translations.zh;
+        }, 420);
+      }
+
+      translateActionBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!state.hasTranslation) {
+          state.targetLang = state.appLocale; // 默认使用应用语言
+          renderLanguageOptions();
+          runTranslation();
+          openLangPopover(); // 点击翻译后同步弹出语言选择框
+        } else {
+          if (state.langPopoverOpen) closeLangPopover();
+          else openLangPopover();
+        }
+      });
+
+      langPickerTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.langPopoverOpen) closeLangPopover();
+        else openLangPopover();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.langPopoverOpen && !langPopover.contains(e.target) && !langPickerTrigger.contains(e.target) && !translateActionBtn.contains(e.target)) {
+          closeLangPopover();
+        }
+      });
+
+      // ── Draggable Liquid Bubble ──────────────────────────────────────
+      let bubbleDrag = null;
+      bubbleDragHandle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        bubbleDrag = {
+          id: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: parseFloat(liquidBubble.style.left) || 100,
+          origTop: parseFloat(liquidBubble.style.top) || 100,
+        };
+        bubbleDragHandle.setPointerCapture(e.pointerId);
+      });
+      bubbleDragHandle.addEventListener('pointermove', (e) => {
+        if (!bubbleDrag || bubbleDrag.id !== e.pointerId) return;
+        const nextLeft = Math.max(12, Math.min(previewCanvas.clientWidth - liquidBubble.offsetWidth - 12, bubbleDrag.origLeft + (e.clientX - bubbleDrag.startX)));
+        const nextTop = Math.max(52, Math.min(previewCanvas.clientHeight - 90, bubbleDrag.origTop + (e.clientY - bubbleDrag.startY)));
+        liquidBubble.style.left = nextLeft + 'px';
+        liquidBubble.style.top = nextTop + 'px';
+      });
+      bubbleDragHandle.addEventListener('pointerup', (e) => {
+        if (bubbleDrag && bubbleDrag.id === e.pointerId) {
+          try { bubbleDragHandle.releasePointerCapture(e.pointerId); } catch {}
+          bubbleDrag = null;
+        }
+      });
+
+      // ── Button Wiring ────────────────────────────────────────────────
+      ocrTriggerBtn.addEventListener('click', () => {
+        if (state.ocrActive) exitOcrMode();
+        else enterOcrMode();
+      });
+
+      modeRegionTab.addEventListener('click', () => {
+        if (!state.ocrActive) enterOcrMode();
+        else if (state.mode !== 'region') setOcrMode('region');
+      });
+
+      modeGlobalTab.addEventListener('click', () => {
+        if (!state.ocrActive) {
+          enterOcrMode();
+          setOcrMode('global');
+        } else if (state.mode !== 'global') {
+          setOcrMode('global');
+        }
+      });
+
+      reselectBtn.addEventListener('click', () => {
+        if (state.mode === 'region') {
+          hideBubble();
+          selectionBox.classList.remove('visible');
+          resetCutout();
+          ocrGuidePill.classList.add('visible');
+        } else {
+          runGlobalOcr();
+        }
+      });
+
+      closeBubbleBtn.addEventListener('click', () => {
+        hideBubble();
+        if (state.mode === 'region') {
+          selectionBox.classList.remove('visible');
+          resetCutout();
+          ocrGuidePill.classList.add('visible');
+        }
+      });
+
+      copyOcrBtn.addEventListener('click', async () => {
+        const text = ocrTextOutput.textContent || '';
+        if (!text) return;
+        try { await navigator.clipboard.writeText(text); } catch {}
+        showToast('已复制 OCR 原文');
+      });
+
+      copyTranslationBtn.addEventListener('click', async () => {
+        const text = translateTextOutput.textContent || '';
+        if (!text) return;
+        try { await navigator.clipboard.writeText(text); } catch {}
+        showToast('已复制译文');
+      });
+
+      replayEntranceBtn.addEventListener('click', scheduleDelayedEntrance);
+
+      appLocaleSelect.addEventListener('change', (e) => {
+        state.appLocale = e.target.value;
+        state.targetLang = state.appLocale;
+        renderLanguageOptions();
+        selectedLangLabel.textContent = getLangLabel(state.targetLang);
+        showToast(`应用语言已切换为 ${getLangLabel(state.appLocale)}（翻译默认跟随）`);
+        if (state.hasTranslation) runTranslation();
+      });
+
+      engineSelect.addEventListener('change', (e) => {
+        state.engine = e.target.value;
+        bubbleEngineChip.textContent = state.engine === 'local' ? '本地模型 · Qwen2.5-VL' : '云端 API · Vision';
+        showToast(state.engine === 'local' ? '已切换至本地多模态模型通道' : '已切换至远程 API 通道');
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundToggleBtn.textContent = state.soundEnabled ? '音效：开' : '音效：关';
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.ocrActive) {
+          if (state.langPopoverOpen) {
+            closeLangPopover();
+          } else if (liquidBubble.classList.contains('visible') && state.mode === 'region') {
+            hideBubble();
+            selectionBox.classList.remove('visible');
+            resetCutout();
+            ocrGuidePill.classList.add('visible');
+          } else {
+            exitOcrMode();
+          }
+        }
+      });
+
+      // ── Boot ─────────────────────────────────────────────────────────
+      renderLanguageOptions();
+      scheduleDelayedEntrance();
+    })();
+  </script>
+</body>
+</html>

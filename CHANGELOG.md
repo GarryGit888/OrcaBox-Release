@@ -1,5 +1,9 @@
 # Release Notes
 
+
+## 1.5.1 - 2026-12-22
+
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.md) · macOS 1.5.1 改进浏览器收集器、MCP、AI 画布与素材管理。Windows 继续提供 1.5.0，1.5.1 将另行发布。
 ## 1.5.0 - 2026-12-14
 
 - 素材路径恢复：筛选缺失素材，在文件夹中查找移动或改名后的原文件。

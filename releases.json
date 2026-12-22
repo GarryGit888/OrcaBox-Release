@@ -1,7 +1,150 @@
 {
-  "updatedAt": "2026-12-14",
-  "current": "1.5.0",
+  "updatedAt": "2026-12-22",
+  "current": "1.5.1",
   "releases": [
+    {
+      "version": "1.5.1",
+      "displayVersion": "1.5.1",
+      "date": "2026-12-22",
+      "tag": "v1.5.1",
+      "title": "OrcaBox 1.5.1",
+      "summary": "macOS 1.5.1 提供改进的浏览器收集器、MCP、AI 画布及素材管理；Windows 1.5.1 将稍后发布。",
+      "summaryI18n": {
+        "en": "macOS 1.5.1 improves browser collection, MCP, AI Canvas and asset management. Windows 1.5.1 will follow.",
+        "ja": "macOS 1.5.1 ではブラウザ収集、MCP、AI キャンバス、素材管理を改善。Windows 1.5.1 は後日公開します。",
+        "ko": "macOS 1.5.1에서 브라우저 수집, MCP, AI 캔버스와 에셋 관리가 개선되었습니다. Windows 1.5.1은 추후 출시됩니다.",
+        "ru": "В macOS 1.5.1 улучшены сбор из браузера, MCP, AI Canvas и управление материалами. Версия для Windows выйдет позже.",
+        "es": "macOS 1.5.1 mejora la recopilación desde el navegador, MCP, el lienzo de IA y la gestión de recursos. La versión para Windows llegará más adelante.",
+        "fr": "macOS 1.5.1 améliore la collecte depuis le navigateur, MCP, le canevas IA et la gestion des ressources. La version Windows arrivera plus tard.",
+        "de": "macOS 1.5.1 verbessert das Sammeln im Browser, MCP, die KI-Leinwand und die Medienverwaltung. Die Windows-Version folgt später."
+      },
+      "generatedFrom": {
+        "baseRef": "1.5.0",
+        "branch": "1.5.1",
+        "commitCount": 79,
+        "changedFileCount": 826
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "浏览器收集器 2.0.16 支持更多社交平台并改进拖拽收集",
+            "commit": "24bfa66",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Browser collector 2.0.16 supports more social platforms and improves drag collection",
+              "ja": "ブラウザ収集ツール 2.0.16 は対応する SNS を増やし、ドラッグ収集を改善",
+              "ko": "브라우저 수집기 2.0.16에서 소셜 플랫폼 지원과 드래그 수집 개선",
+              "ru": "Сборщик браузера 2.0.16 поддерживает больше соцсетей и улучшает сбор перетаскиванием",
+              "es": "El recopilador 2.0.16 admite más redes sociales y mejora la recopilación por arrastre",
+              "fr": "Le collecteur 2.0.16 prend en charge davantage de réseaux sociaux et améliore le glisser-déposer",
+              "de": "Der Browser-Sammler 2.0.16 unterstützt weitere soziale Netzwerke und verbessert Drag-and-drop"
+            }
+          },
+          {
+            "text": "新增本地 MCP 服务与素材库智能工具",
+            "commit": "897923e",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Local MCP service and asset library tools",
+              "ja": "ローカル MCP サービスと素材ライブラリツールを追加",
+              "ko": "로컬 MCP 서비스와 에셋 라이브러리 도구 추가",
+              "ru": "Добавлены локальный сервер MCP и инструменты библиотеки",
+              "es": "Nuevo servicio MCP local y herramientas de biblioteca",
+              "fr": "Nouveau service MCP local et outils de bibliothèque",
+              "de": "Neuer lokaler MCP-Dienst und Werkzeuge für die Mediathek"
+            }
+          },
+          {
+            "text": "更新 AI 画布与素材抽屉",
+            "commit": "36962ae",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Updated AI Canvas and asset drawer",
+              "ja": "AI キャンバスと素材ドロワーを更新",
+              "ko": "AI 캔버스와 에셋 서랍 개선",
+              "ru": "Обновлены AI Canvas и панель материалов",
+              "es": "Actualización del lienzo de IA y el panel de recursos",
+              "fr": "Mise à jour du canevas IA et du tiroir de ressources",
+              "de": "KI-Leinwand und Medienablage aktualisiert"
+            }
+          }
+        ],
+        "improvements": [
+          {
+            "text": "优化素材管理、图片文字编辑与视觉搜索",
+            "commit": "fcb7ea5",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Improved asset management, image text editing and visual search",
+              "ja": "素材管理、画像内テキスト編集、ビジュアル検索を改善",
+              "ko": "에셋 관리, 이미지 텍스트 편집, 시각 검색 개선",
+              "ru": "Улучшены управление материалами, редактирование текста и визуальный поиск",
+              "es": "Mejoras en la gestión de recursos, edición de texto en imágenes y búsqueda visual",
+              "fr": "Amélioration de la gestion des ressources, du texte dans les images et de la recherche visuelle",
+              "de": "Medienverwaltung, Bildtextbearbeitung und visuelle Suche verbessert"
+            }
+          },
+          {
+            "text": "改进素材网格、预览与素材库恢复",
+            "commit": "8cecce1",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Improved asset grids, previews and library recovery",
+              "ja": "素材グリッド、プレビュー、ライブラリ復旧を改善",
+              "ko": "에셋 격자, 미리보기와 라이브러리 복구 개선",
+              "ru": "Улучшены сетка, просмотр и восстановление библиотеки",
+              "es": "Mejoras en la cuadrícula, vista previa y recuperación de biblioteca",
+              "fr": "Amélioration de la grille, des aperçus et de la récupération de bibliothèque",
+              "de": "Medienraster, Vorschau und Wiederherstellung der Mediathek verbessert"
+            }
+          }
+        ],
+        "fixes": [
+          {
+            "text": "修复素材 Agent 生成图片保存到素材库的问题",
+            "commit": "2b1e30d",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Fixed saving Asset Agent generated images to the library",
+              "ja": "素材エージェントの生成画像をライブラリに保存できない問題を修正",
+              "ko": "에셋 에이전트의 생성 이미지를 라이브러리에 저장하지 못하는 문제 수정",
+              "ru": "Исправлено сохранение созданных изображений в библиотеку",
+              "es": "Corregido el guardado en la biblioteca de imágenes generadas",
+              "fr": "Correction de l’enregistrement des images générées dans la bibliothèque",
+              "de": "Speichern generierter Bilder in der Mediathek korrigiert"
+            }
+          },
+          {
+            "text": "修复回收站操作并完善格式图标",
+            "commit": "cafd65e",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Fixed recycle bin actions and improved format icons",
+              "ja": "ごみ箱の操作を修正し、形式アイコンを改善",
+              "ko": "휴지통 작업을 수정하고 형식 아이콘 개선",
+              "ru": "Исправлены операции корзины и улучшены значки форматов",
+              "es": "Corregidas las acciones de la papelera y mejorados los iconos de formato",
+              "fr": "Correction des actions de la corbeille et amélioration des icônes de format",
+              "de": "Papierkorb-Aktionen korrigiert und Formatsymbole verbessert"
+            }
+          }
+        ],
+        "engineering": []
+      },
+      "changedAreas": [],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe",
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-Chrome-Extension-2.0.16.zip"
+      },
+      "windowsVersion": "1.5.0"
+    },
     {
       "version": "1.5.0",
       "displayVersion": "1.5",

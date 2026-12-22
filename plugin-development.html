@@ -55,7 +55,8 @@
       <ul>
         <li>注册 Inspector 面板，并读取当前选中的素材。</li>
         <li>注册工具栏动作、素材右键菜单、插件命令和快捷键。</li>
-        <li>注册自定义格式预览，并通过插件私有存储、日志和事件总线管理状态。</li>
+        <li>声明新扩展名及素材类别，按需提供元数据、静态缩略图、卡片和详情组件。见<a href="docs.html#plugins-formats">格式插件用法</a>和完整指南第 5.4 节。</li>
+        <li>通过插件私有存储、日志和事件总线管理状态。</li>
         <li>按权限调用公开素材、预览、文件选择、剪贴板、导入和用户主动下载 API。</li>
       </ul>
       <p>插件以包含 <code>plugin.json</code> 和构建后 <code>main.js</code> 的独立目录安装，通过默认导出的 <code>activate(ctx)</code> 注册能力。停用、卸载和重载时，OrcaBox 清理插件注册；插件应在 <code>deactivate(ctx)</code> 中清理自己的定时器和订阅。</p>

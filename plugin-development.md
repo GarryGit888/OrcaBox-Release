@@ -1,6 +1,6 @@
 # OrcaBox 插件开发指南
 
-本文档是 OrcaBox 第三方插件 API v1 的开发契约。插件运行在 OrcaBox 渲染进程的隔离上下文中，通过 `PluginContext` 注册 UI，通过受权限控制的 `ctx.api` 访问素材与系统能力。
+本文档是 OrcaBox 第三方插件 API v1 的开发契约。插件主入口在渲染进程中运行，通过 `PluginContext` 注册 UI，通过受权限控制的 `ctx.api` 访问素材与系统能力。格式解析脚本在单独的进程中执行。
 
 ## 1. 当前支持范围
 
@@ -9,14 +9,14 @@ API v1 支持：
 - 工具栏动作：`toolbar-action`
 - 素材右键菜单：`context-menu`，目标只能是 `asset`
 - Inspector 面板：`panel`，位置只能是 `inspector`
-- 自定义格式缩略图：`format`，配合 `registerAssetFormat`
+- 用 `format` 和 `registerAssetFormat` 扩展格式识别、元数据、缩略图、卡片和详情
 - 命令与快捷键：`registerCommand`
 - 独立插件键值存储、日志和插件内事件
 - 素材查询、素材元数据更新、缩略图/波形读取
 - 文件选择、剪贴板、明确的本地文件/URL 导入
 - 用户主动的视频导出、网络视频下载
 
-以下能力目前不属于公开 API v1：`tool`、folder 右键菜单、sidebar/window/workspace 面板、插件自定义 preview surface、thumbnail generator、直接 Node/Electron API。
+以下能力目前不属于公开 API v1：`tool`、folder 右键菜单、sidebar/window/workspace 面板、接管整个内置素材类别的预览、直接 Node/Electron API。
 
 ### 1.1 独立面板与宿主接入边界
 
@@ -211,25 +211,70 @@ export default function activate(ctx: ExternalPluginContext) {
 
 面板会收到 `assets`、`asset`、`onClose`、`onOpen`、`requestRefresh` 和 `inspector`。Inspector 面板随当前选择变化而重新渲染；插件不要保存已经失效的 Asset 对象作为唯一状态。
 
-### 5.4 自定义格式缩略图
+### 5.4 格式插件
+
+在 `plugin.json` 的顶层声明 `"permissions": ["fs-read"]` 和适用的 `platforms`，向 `capabilities` 数组添加以下对象。这个片段来自独立的色板示例。
 
 ```json
 {
   "type": "format",
-  "kind": "my-format",
-  "extensions": ["foo", ".bar"]
+  "kind": "orca-palette",
+  "assetKind": "document",
+  "extensions": [".orcapalette", ".gpl"],
+  "provider": {
+    "version": 1,
+    "entry": "palette.js",
+    "metadata": true,
+    "thumbnail": true
+  }
 }
 ```
 
-```tsx
-ctx.registerAssetFormat({
-  kind: 'my-format',
-  extensions: ['foo', '.bar'],
-  previewComponent: ({ asset }) => <div>{asset.name}</div>,
-})
+- `kind` 是插件内的格式标识。提供 `assetKind` 后，主进程才会索引新文件。可选值为 `image`、`gif`、`lottie`、`video`、`audio`、`document`、`code`、`project`、`font`、`3d-model`、`archive`。旧清单省略此字段时仅注册显示组件。
+- 扩展名允许省略开头的点，忽略大小写。去掉点后长度为 1 到 32，首字符为英文字母或数字，其余也可使用下划线或短横线。每个插件最多声明 128 个参与索引的扩展名，不可重复。内置格式优先，包含 MXF、MP4、PNG 等。
+- `provider` 可省略。若提供，须指定版本 1 和插件根目录中的普通 `.js` 文件，并至少启用 `metadata` 或 `thumbnail` 之一。入口文件的基本名称最长 64 个字符，字符规则同扩展名。不能使用子目录或符号链接。插件内不同解析脚本合计不超过 256 KiB。将脚本与 `plugin.json`、`main.js` 一起放进构建目录。
+
+#### 后台解析
+
+脚本定义同步函数 `metadata(input)` 和/或 `thumbnail(input)`。以下简例把原件前三个字节当作 RGB 值，只展示接口用法。完整色板示例在源码的 `plugins-dev/com.orcabox.palette-example/palette.js`。
+
+```js
+globalThis.metadata = (input) => input.size >= 3 ? { width: 1, height: 1 } : null
+globalThis.thumbnail = ({ bytes }) => {
+  if (bytes.length < 3) return null
+  const rgba = new Uint8Array([bytes[0], bytes[1], bytes[2], 255])
+  return { width: 1, height: 1, rgba }
+}
 ```
 
-扩展名会自动去掉开头的 `.` 并按小写匹配。插件格式缩略图必须是轻量、可重复渲染的 React 组件。
+| 类型 | 约定 |
+| --- | --- |
+| `FormatProviderInput` | `extension` 为带点的小写扩展名。原件前 1 MiB 同时提供 `bytes: Uint8Array` 和 UTF-8 解读的 `text`。`size` 为完整字节数，`truncated` 指示是否被截断。 |
+| `FormatMetadata` | 只返回可提取的正数。宽高为不超过 1,000,000 的整数，`durationMs` 为不超过 2,147,483,647 的整数，`frameRate` 最大 10,000。音视频优先采用宿主的媒体探测结果。 |
+| `FormatThumbnail` | `width`、`height` 分别为 1 到 512 的整数。`rgba` 是按行排列、每像素四字节的 `Uint8Array`。宿主负责校验、编码成静态 PNG 和缓存。 |
+
+无法解析时返回 `null`。后台脚本由独立进程在全新的 QuickJS 环境中执行，没有原件路径、文件系统、网络、Node、DOM、`ctx` 或模块导入。每次调用有 24 MiB 运行时内存、512 KiB 栈和约 800 毫秒脚本时间限制。宿主最多同时运行两个任务，队列最多等待 64 个，单个运行任务超过 4 秒会被终止。超时、取消、脚本异常和无效返回值均按未取得结果处理。
+
+#### 卡片和详情
+
+```ts
+import type { ExternalPluginContext } from '@shared/plugins/public'
+
+export default function activate(ctx: ExternalPluginContext) {
+  ctx.registerAssetFormat({
+    kind: 'orca-palette',
+    extensions: ['.orcapalette', '.gpl'],
+  })
+}
+```
+
+注册须具有 `fs-read` 并匹配清单的 `kind` 和扩展名。可在同一对象中分别传入 `previewComponent` 和 `detailComponent`，两个 React 组件均接收 `{ asset }`。未提供组件或渲染出错时，宿主尝试显示缩略图。音视频播放始终交由宿主处理，插件不能替换解码器或生成视频代理。普通 `main.js` 和组件在渲染进程中执行，后台脚本的资源隔离不适用于它们。只安装来源可信的插件。
+
+#### 安装和更新
+
+运行 `npm run build:plugin:palette-example` 后，在插件中心本地安装示例的 `dist` 目录并启用。用 `npm run package:plugin:palette-example` 生成独立 ZIP。解压后可用 `npm run validate:plugin -- --plugin=/path/to/plugin` 校验清单与入口文件。校验器不会执行插件代码。
+
+启用后新增文件走正常监听，已有目录需手动重新扫描。多个可用插件声明同一扩展名时，默认按插件 ID 升序选取，也可以通过插件详情的「默认格式插件」逐个指定。选择会跨重启保留。切换或更新后请重新扫描对应来源，刷新已索引的类别和元数据。停用或卸载后，只要原件仍在，重扫会保留索引及标注。原件实际消失时沿用来源的缺失文件处理策略。
 
 ### 5.5 命令与快捷键
 
