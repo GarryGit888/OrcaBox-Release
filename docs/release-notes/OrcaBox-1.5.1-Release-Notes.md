@@ -11,6 +11,7 @@
 
 ## 优化改进
 
+- 优化 Windows 启动时的素材列表查询、本地来源目录监听、文件图标加载与详情栏滚动；大素材库的自动 XMP 评分检查会等待应用空闲或转入后台。
 - 改进大素材库滚动、颜色筛选、视觉搜索和素材卡片缩放体验。
 - 优化图片全屏预览、侧栏、回收站及导入任务界面，完善浅色与粉色主题的显示。
 - 调整色彩管理与 LUT 面板，完善图片编辑、重复素材管理及素材库恢复流程。
@@ -25,7 +26,7 @@
 
 ## 获取更新
 
-macOS 提供 Apple Silicon 与 Intel 安装包；应用内更新使用对应架构的 ZIP 更新载荷。浏览器收集器 2.0.16 需单独下载并在 Chrome 扩展程序页面加载。Windows 1.5.1 将由 Windows 构建与验证完成后另行发布，现有 Windows 下载与更新通道继续保留。
+macOS 提供 Apple Silicon 与 Intel DMG 安装包；应用内更新使用对应架构的 ZIP 更新载荷。Windows x64 提供 NSIS 安装器与 Portable 免安装版；应用内更新使用 NSIS 安装器，Portable 需手动替换。浏览器收集器 2.0.16 需单独下载并在 Chrome 扩展程序页面加载。
 
 - [CNB 安装包发行页](https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1)
 - [GitHub 备用发行页](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1)
@@ -33,4 +34,4 @@ macOS 提供 Apple Silicon 与 Intel 安装包；应用内更新使用对应架�
 
 ## 平台说明与反馈
 
-macOS 包未使用 Apple Developer ID 签名或公证，首次打开时可能需要在系统设置的「隐私与安全性」中确认。AI 生成需配置相应服务；媒体预览能力取决于文件格式与系统运行环境。如遇问题，可通过应用内「帮助与支持」提交反馈。
+macOS 包未使用 Apple Developer ID 签名或公证，首次打开时可能需要在系统设置的「隐私与安全性」中确认。Windows 安装器未签名。AI 生成需配置相应服务；媒体预览能力取决于文件格式与系统运行环境。Adobe 评分同步可能修改图片元数据或同名 XMP 旁车，请先备份重要素材。如遇问题，可通过应用内「帮助与支持」提交反馈。

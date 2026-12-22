@@ -8,15 +8,15 @@
       "date": "2026-12-22",
       "tag": "v1.5.1",
       "title": "OrcaBox 1.5.1",
-      "summary": "macOS 1.5.1 提供改进的浏览器收集器、MCP、AI 画布及素材管理；Windows 1.5.1 将稍后发布。",
+      "summary": "1.5.1 改进大素材库浏览、网页收集和恢复体验，提供 macOS 双架构与 Windows x64 版本。",
       "summaryI18n": {
-        "en": "macOS 1.5.1 improves browser collection, MCP, AI Canvas and asset management. Windows 1.5.1 will follow.",
-        "ja": "macOS 1.5.1 ではブラウザ収集、MCP、AI キャンバス、素材管理を改善。Windows 1.5.1 は後日公開します。",
-        "ko": "macOS 1.5.1에서 브라우저 수집, MCP, AI 캔버스와 에셋 관리가 개선되었습니다. Windows 1.5.1은 추후 출시됩니다.",
-        "ru": "В macOS 1.5.1 улучшены сбор из браузера, MCP, AI Canvas и управление материалами. Версия для Windows выйдет позже.",
-        "es": "macOS 1.5.1 mejora la recopilación desde el navegador, MCP, el lienzo de IA y la gestión de recursos. La versión para Windows llegará más adelante.",
-        "fr": "macOS 1.5.1 améliore la collecte depuis le navigateur, MCP, le canevas IA et la gestion des ressources. La version Windows arrivera plus tard.",
-        "de": "macOS 1.5.1 verbessert das Sammeln im Browser, MCP, die KI-Leinwand und die Medienverwaltung. Die Windows-Version folgt später."
+        "en": "1.5.1 improves large-library browsing, web collection and recovery for macOS and Windows x64.",
+        "ja": "1.5.1 は macOS と Windows x64 で大規模ライブラリの閲覧、Web 収集、復旧を改善します。",
+        "ko": "1.5.1은 macOS와 Windows x64에서 대규모 라이브러리 탐색, 웹 수집 및 복구를 개선합니다.",
+        "ru": "1.5.1 улучшает просмотр больших библиотек, сбор из интернета и восстановление в macOS и Windows x64.",
+        "es": "1.5.1 mejora la navegación por bibliotecas grandes, la recopilación web y la recuperación en macOS y Windows x64.",
+        "fr": "1.5.1 améliore les grandes bibliothèques, la collecte web et la récupération sur macOS et Windows x64.",
+        "de": "1.5.1 verbessert große Bibliotheken, das Sammeln aus dem Web und die Wiederherstellung unter macOS und Windows x64."
       },
       "generatedFrom": {
         "baseRef": "1.5.0",
@@ -97,6 +97,20 @@
               "fr": "Amélioration de la grille, des aperçus et de la récupération de bibliothèque",
               "de": "Medienraster, Vorschau und Wiederherstellung der Mediathek verbessert"
             }
+          },
+          {
+            "text": "优化 Windows 启动、大素材库浏览、文件图标和详情栏滚动。",
+            "commit": "e7f2563",
+            "date": "2026-12-22",
+            "i18n": {
+              "en": "Improved Windows startup, large-library browsing, file icons and details scrolling.",
+              "ja": "Windows の起動、大規模ライブラリ、ファイルアイコンと詳細欄のスクロールを改善。",
+              "ko": "Windows 시작, 대규모 라이브러리, 파일 아이콘과 세부 정보 스크롤을 개선했습니다.",
+              "ru": "Улучшены запуск Windows, большие библиотеки, значки файлов и прокрутка панели.",
+              "es": "Mejoras en el inicio de Windows, bibliotecas grandes, iconos y desplazamiento de detalles.",
+              "fr": "Démarrage Windows, grandes bibliothèques, icônes et défilement des détails améliorés.",
+              "de": "Windows-Start, große Bibliotheken, Dateisymbole und Bildlauf im Detailbereich verbessert."
+            }
           }
         ],
         "fixes": [
@@ -139,11 +153,11 @@
         "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg",
         "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64-mac.zip",
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64-mac.zip",
-        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe",
-        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe",
         "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-Chrome-Extension-2.0.16.zip"
       },
-      "windowsVersion": "1.5.0"
+      "windowsVersion": "1.5.1"
     },
     {
       "version": "1.5.0",
