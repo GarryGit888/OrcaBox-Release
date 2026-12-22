@@ -10,7 +10,7 @@
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
 <p align="center"><img src="https://img.shields.io/badge/Release-v1.5.1-7C6FF7?style=flat-square" alt="Version 1.5.1"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md">リリースノート</a></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0">GitHub ダウンロード（1.5.0）</a> · <a href="./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md">リリースノート</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">

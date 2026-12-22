@@ -134,7 +134,6 @@
       "changedAreas": [],
       "links": {
         "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.1",
-        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1",
         "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg",
         "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg",
         "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64-mac.zip",

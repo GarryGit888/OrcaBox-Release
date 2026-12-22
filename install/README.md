@@ -18,6 +18,6 @@ Windows x64，在 PowerShell 执行：
 
 脚本下载并校验 Windows x64 安装程序，然后打开原有安装向导。按向导提示选择安装或更新；安装程序未签名，系统可能显示提示。当前不提供 Windows ARM 安装包。
 
-脚本分别使用 GitHub 的 macOS 1.5.1 和 Windows 1.5.0 发行附件，脚本中的 SHA-256 与对应发行构建记录核对。下载及校验失败时不会执行安装；macOS 仅清理本次安装过程中创建的临时目录。
+macOS 脚本使用 CNB 的 1.5.1 发行附件，Windows 脚本使用 GitHub 的 1.5.0 发行附件，脚本中的 SHA-256 与对应发行构建记录核对。下载及校验失败时不会执行安装；macOS 仅清理本次安装过程中创建的临时目录。
 
 当前脚本尚未在 Apple Silicon、Intel Mac 和 Windows 实机完成端到端安装验收；macOS 检测到已有安装时会停止，不会覆盖。
