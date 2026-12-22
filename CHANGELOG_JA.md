@@ -3,7 +3,7 @@
 
 ## 1.5.1 - 2026-12-22
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS 1.5.1 はブラウザ収集、MCP、AI キャンバスと素材管理を改善。Windows は 1.5.0 を提供し、1.5.1 は後日公開します。
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS と Windows 向けに公開。ブラウザ収集、素材管理、Windows の大規模ライブラリの性能を改善しました。
 ## 1.5.0 - 2026-12-14
 
 - 素材路径恢复：筛选缺失素材，在文件夹中查找移动或改名后的原文件。

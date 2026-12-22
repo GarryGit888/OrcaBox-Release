@@ -3,7 +3,7 @@
 
 ## 1.5.1 - 2026-12-22
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.KO.md) · macOS 1.5.1에서 브라우저 수집, MCP, AI 캔버스와 에셋 관리가 개선되었습니다. Windows는 1.5.0을 제공하며 1.5.1은 추후 출시됩니다.
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.KO.md) · macOS와 Windows 버전이 출시되었으며 브라우저 수집, 에셋 관리와 Windows 대규모 라이브러리 성능이 개선되었습니다.
 ## 1.5.0 - 2026-12-14
 
 - 素材路径恢复：筛选缺失素材，在文件夹中查找移动或改名后的原文件。

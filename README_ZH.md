@@ -45,7 +45,7 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 近期重磅更新
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.md) · macOS 1.5.1 改进浏览器收集器、MCP、AI 画布与素材管理。Windows 继续提供 1.5.0，1.5.1 将另行发布。
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.md) · macOS 与 Windows 版本均已发布，改进网页收集、素材管理及 Windows 大素材库性能。
 
 **网络素材采集**
 
@@ -132,7 +132,7 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
-| Windows x64 1.5.0 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
+| Windows x64 1.5.1 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
 
 也可以使用 [macOS 和 Windows x64 一行安装命令](./install/README.md)。
 

@@ -39,7 +39,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 
 ## 最近のハイライト
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS 1.5.1 はブラウザ収集、MCP、AI キャンバスと素材管理を改善。Windows は 1.5.0 を提供し、1.5.1 は後日公開します。
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS と Windows 向けに公開。ブラウザ収集、素材管理、Windows の大規模ライブラリの性能を改善しました。
 
 - **ネット動画ダウンロード** — 独立パネルに YouTube / Bilibili / 抖音（Douyin）/ 小紅書 / Instagram のリンクをまとめて貼り付けてダウンロード。解像度をカードごとに選択でき、ダウンロードしたファイルは自動でライブラリに追加されます。エンジンは自動インストール、中断からの再開と 4K ダウンロードに対応。
 - **小紅書ノート一括取り込み** — ノートのリンクを貼るだけで、全画像と Live Photo を一度に取り込み。ログイン後はウォーターマークなしの元画像を保存できます。
@@ -85,7 +85,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg) |
 
-Windows x64 1.5.0 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) を利用できます。
+Windows x64 1.5.1 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe) を利用できます。
 
 ## 使用言語と技術スタック
 

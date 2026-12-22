@@ -39,7 +39,7 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 
 ## Recent Releases Highlights
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.EN.md) · macOS 1.5.1 improves browser collection, MCP, AI Canvas and asset management. Windows 1.5.0 remains available; 1.5.1 for Windows will follow.
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.EN.md) · Available for macOS and Windows, with improvements to browser collection, asset management and Windows large-library performance.
 
 **Web asset capture**
 
@@ -125,7 +125,7 @@ Capabilities vary by format, operating system, and local media runtime. Video pr
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
-| Windows x64 1.5.0 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.0) |
+| Windows x64 1.5.1 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.1) |
 
 See the [one-line installation commands](./install/README.md) for macOS and Windows x64 (instructions currently in Chinese).
 

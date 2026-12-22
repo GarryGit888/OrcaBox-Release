@@ -39,7 +39,7 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 ## 최근 주요 업데이트
 
-[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.KO.md) · macOS 1.5.1에서 브라우저 수집, MCP, AI 캔버스와 에셋 관리가 개선되었습니다. Windows는 1.5.0을 제공하며 1.5.1은 추후 출시됩니다.
+[OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.KO.md) · macOS와 Windows 버전이 출시되었으며 브라우저 수집, 에셋 관리와 Windows 대규모 라이브러리 성능이 개선되었습니다.
 
 - **네트워크 영상 다운로더** — 독립 패널에 YouTube / Bilibili / 더우인(抖音) / 샤오홍슈 / Instagram 링크를 한꺼번에 붙여넣어 다운로드합니다. 카드별 해상도 선택이 가능하고, 다운로드한 파일은 자동으로 라이브러리에 들어옵니다. 엔진 자동 설치, 이어받기, 4K 다운로드 지원.
 - **샤오홍슈 노트 일괄 가져오기** — 노트 링크 하나로 노트의 모든 이미지와 Live Photo를 한 번에 가져옵니다. 로그인 후에는 워터마크 없는 원본 이미지를 저장합니다.
@@ -85,7 +85,7 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-arm64.dmg) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64.dmg) |
 
-Windows x64 1.5.0의 [NSIS 설치 파일](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Setup.exe) 및 [포터블 버전](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.0/OrcaBox-1.5.0-win-x64-Portable.exe)을 다운로드할 수 있습니다.
+Windows x64 1.5.1의 [NSIS 설치 파일](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe) 및 [포터블 버전](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe)을 다운로드할 수 있습니다.
 
 ## 개발 언어와 기술 스택
 
