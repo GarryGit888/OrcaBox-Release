@@ -155,7 +155,7 @@
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-x64-mac.zip",
         "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Setup.exe",
         "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-1.5.1-win-x64-Portable.exe",
-        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-Chrome-Extension-2.0.16.zip"
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.1/OrcaBox-Chrome-Extension-2.0.22.zip"
       },
       "windowsVersion": "1.5.1"
     },
