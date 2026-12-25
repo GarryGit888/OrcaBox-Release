@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:12:38.328Z",
+  "generatedAt": "2026-12-25T15:56:47.788Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-stickers",
@@ -100,17 +100,17 @@
         "zh": "将多张图片拼成网格拼图或纵横长图，并自定义画布样式与导出质量。",
         "en": "Combine images into grid collages or long strips with customizable canvas styling and export quality."
       },
-      "version": "1.0.24",
+      "version": "1.0.26",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.24.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.jigsaw-v1.0.24.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.26.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.jigsaw-v1.0.26.zip",
       "releaseNotes": {
-        "zh": "新增居中资源库导入素材弹窗（支持文件夹树、搜索、构图/格式/收藏筛选及真实比例瀑布流），并使左侧来源目录与 OrcaBox 主侧栏顺序保持一致。",
-        "en": "Added a centered asset library import modal with folder tree, search, orientation/format/favorite filters, and true-ratio masonry layout; aligned source folder ordering with OrcaBox's sidebar."
+        "zh": "修复零边距时画布外缘仍有留白的问题，统一预览与导出效果；更新滑杆和工作台界面，优化浅色主题下的按钮对比度。",
+        "en": "Fixed unwanted outer borders at zero margin, aligned preview with export, refreshed the sliders and workspace, and improved button contrast in light themes."
       },
-      "sha256": "0ad5974273fc8d08ee5155558e5920e8eee6f303b7a378cde630be3f8a856163",
-      "sizeBytes": 144975
+      "sha256": "b9302329a4d9b40dd9e410b597bfbdd0abffb172fc27ce30f2f9d0b57c5cfa89",
+      "sizeBytes": 1195330
     },
     {
       "id": "com.orcabox.media-copywriting",
