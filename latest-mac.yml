@@ -1,41 +1,33 @@
-version: 1.5.2
+version: 1.5.21
 files:
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-arm64-mac.zip
-    sha512: p8IJM3KU06mzBrusIEhc3LfUCUg7Ev2lNPA8VvxCOoXhP/kYD/M0A1dyBakRbVQbC1RWY39EOwnouh7ofd9ahA==
-    size: 384340865
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-arm64.dmg
-    sha512: SWb1YubDwmOWWUVYGIVqVLptshq5+/4lTqzrwAGWK1Yb3+QVvxMg4UQsjWDAmFabmUGlhPp4CpasF5p1gtb5tw==
-    size: 396590468
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-x64-mac.zip
-    sha512: GLp+Y1h8BTzoBJzQJ4lczGFn1wMBLcSeKc+EizoUuwzwKLfDaaU+0xjviF2FyThnYPay5tGeBAMlnGIVYhseoA==
-    size: 370087957
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-x64.dmg
-    sha512: buT7wS7LoEwhNq7ePbyV6ZOJdrS2CqI/xbRiMI0qWbLxPbsgFtrhx11fkEgxo0PVnrheaErHK0O7emV8ILODNg==
-    size: 382384293
-releaseDate: '2026-12-26T07:23:43.903Z'
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64-mac.zip
+    sha512: EuaiOvlXSi2vAMKf7mcR8wH2XspOHL5V01AE2v5Wpb7eewrG0OfxUnhOaVASZ7j2tR/jmST0FJ75oT05DgCRZA==
+    size: 384348633
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg
+    sha512: 4Dp67fwK8fqJW/p1KroJnohkwxFttYbFw2zV0MWt3WXyN1LysTq4HIWl1q/HGJlOdVqUsh9XlC2uZGRL/09QYQ==
+    size: 396672687
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64-mac.zip
+    sha512: jyIi1tjyVSutdf/3Y7sP+iA6OCuKhn3a1TGpxORyVY9oEc51fCrDksIGzFWOnDVws5QyNmXa0ZJ5xC8/4ZLDJw==
+    size: 370095741
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg
+    sha512: 1W3c+bmRd94Guv7N0QxfNCE8u255VZ4Kx4GBT+bubPObFcsqe3OTptEIe/ejA+BsJBM3vjoRLgTpMxms6FLqNg==
+    size: 382302693
+releaseDate: '2026-12-26T08:38:02.551Z'
 releaseNotes: |-
-  # OrcaBox 1.5.2 发行说明
+  # OrcaBox 1.5.21 发行说明
 
-  版本日期：2026-12-24（对应应用内「新增功能」）
-
-  发布日期：2026-12-26
+  版本日期：2026-12-26
 
   ## 新增功能
 
-  - AI 画布支持思维导图，可用文字分支整理想法和素材。
-  - 插件中心可查看作者、版本、预览图和更新记录，提供免费下载、付费下载及联系开发者等入口。新增统一授权中心，便于查看和管理插件权限。
-  - 导演板支持「仅切分镜头」，无需视觉模型即可提取分镜关键帧。「资产信息导出」支持复制元数据，或导出为 CSV、JSON。
-  - 单独安装并激活「婚礼剪辑台」后，可从工具栏、素材或来源文件夹打开独立窗口，预览原片和调整粗剪。
+  - 在「帮助与支持 → 新增功能」中查看收集器配对步骤，以及 1.5.2 加入的帖子分栏阅读和悬浮顶栏用法。
 
   ## 优化改进
 
-  - 优化大素材库启动、列表滚动、调色预设加载和评级同步，改善 Windows 侧栏间距、浅色高亮下的开关辨识度及键盘焦点显示。
-  - 优化网页收藏、帖子导入与分栏阅读体验。浏览器收集器 2.0.23 改进整帖采集、连接恢复和版本显示。可采集的内容取决于网站提供的媒体和访问权限。
-  - 插件中心搜索时保留当前页面。内置工具统一深浅色外观，图片转格式与智能抠图默认创建副本，替换原图前再次确认。
-  - 可在任务中心查看或停止 AI 洞察任务，改进模型分配和下载目录管理。
+  - 将帖子链接拖入「帖子」，在「分栏阅读」中切换帖子、阅读正文和查看完整图片。用「收集灵感」选择需要导入的素材。
+  - 打开右上角的调色盘，选择「渐进模糊悬浮」或「实心模式」。多处面板共用顶栏设置，侧栏状态图标、开关和键盘焦点更清晰。
 
   ## 问题修复
 
-  - 修复素材库启动时查询互相等待、界面长时间停留在加载状态的问题。
-  - 修复右键分析误用网格选区、字幕切换时未保存内容丢失、视频审阅标注位置和入出点时间不准等问题。
-  - 修复帖子按钮被空格键重复触发及部分跨库状态异常。改进智能抠图保存失败时对原 PNG 的保护。
+  - 修复系统限制读取浏览器配置时，已加载的收集器仍显示未连接的问题。通过 OrcaBox 安装的收集器 2.0.24 使用本机凭据自动配对。
+  - 修复在后台打开资产库时，浏览器连接服务需要等主窗口切到前台才启动的问题。

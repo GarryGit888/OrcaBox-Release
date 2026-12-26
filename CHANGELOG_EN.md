@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.5.21 - 2026-12-26
+
+[OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.EN.md) · 1.5.21 fixes connection issues with the browser extension and explains how to read posts side by side and customize the floating toolbar.
+
 ## 1.5.2 - 2026-12-26
 
 [OrcaBox 1.5.2](./docs/release-notes/OrcaBox-1.5.2-Release-Notes.EN.md) · 1.5.2 adds mind maps and a plugin license center, improves web capture and makes large libraries smoother to open and scroll.

@@ -1,7 +1,94 @@
 {
   "updatedAt": "2026-12-26",
-  "current": "1.5.2",
+  "current": "1.5.21",
   "releases": [
+    {
+      "version": "1.5.21",
+      "displayVersion": "1.5.21",
+      "date": "2026-12-26",
+      "tag": "v1.5.21",
+      "title": "OrcaBox 1.5.21",
+      "summary": "1.5.21 修复了浏览器收集器无法连接的问题，并补充了帖子分栏阅读和悬浮顶栏的使用说明。",
+      "summaryI18n": {
+        "en": "1.5.21 fixes connection issues with the browser extension and explains how to read posts side by side and customize the floating toolbar.",
+        "ja": "1.5.21 ではブラウザ拡張機能の接続不具合を修正し、投稿の分割表示とフローティングツールバーの使い方を追加しました。",
+        "ko": "1.5.21에서는 브라우저 확장 프로그램의 연결 문제를 해결하고 게시물 분할 보기와 플로팅 도구 모음의 사용법을 추가했습니다.",
+        "ru": "В версии 1.5.21 исправлена проблема с подключением расширения браузера. Добавлены инструкции по чтению публикаций в двух колонках и настройке плавающей панели.",
+        "es": "La versión 1.5.21 corrige los problemas de conexión de la extensión y explica cómo leer publicaciones en dos columnas y configurar la barra flotante.",
+        "fr": "La version 1.5.21 corrige les problèmes de connexion de l’extension et explique comment lire les publications en deux colonnes et personnaliser la barre flottante.",
+        "de": "Version 1.5.21 behebt Verbindungsprobleme der Browsererweiterung und erklärt die geteilte Beitragsansicht und die schwebende Symbolleiste."
+      },
+      "generatedFrom": {
+        "baseRef": "361e5919",
+        "branch": "1.5.21",
+        "commitCount": 1,
+        "changedFileCount": 34
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "从 OrcaBox 设置安装收集器 2.0.24。即使系统限制读取浏览器配置，打开资产库后也能自动配对。",
+            "commit": "08c9823",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Install the 2.0.24 extension in OrcaBox settings. It pairs when you open a library, even if the system restricts access to your browser profile.",
+              "ja": "OrcaBox の設定から拡張機能 2.0.24 をインストールしてください。ブラウザの設定を読み取れない場合も、ライブラリを開くと自動で接続します。",
+              "ko": "OrcaBox 설정에서 확장 프로그램 2.0.24를 설치하세요. 브라우저 프로필에 접근할 수 없어도 라이브러리를 열면 자동으로 연결됩니다.",
+              "ru": "Установите расширение 2.0.24 в настройках OrcaBox. Оно подключится при открытии библиотеки, даже если доступ к профилю браузера ограничен.",
+              "es": "Instala la extensión 2.0.24 desde los ajustes de OrcaBox. Se conecta al abrir la biblioteca incluso si el sistema restringe el acceso al perfil del navegador.",
+              "fr": "Installez l’extension 2.0.24 dans les réglages d’OrcaBox. Elle se connecte à l’ouverture de la bibliothèque, même si l’accès au profil du navigateur est limité.",
+              "de": "Installiere die Erweiterung 2.0.24 in den OrcaBox-Einstellungen. Beim Öffnen einer Bibliothek verbindet sie sich auch bei eingeschränktem Zugriff auf das Browserprofil."
+            }
+          }
+        ],
+        "improvements": [
+          {
+            "text": "在「新增功能」中查看帖子分栏阅读、收集灵感和悬浮顶栏的用法。",
+            "commit": "08c9823",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "What’s New now shows how to read posts in split view, collect inspiration and customize the floating toolbar.",
+              "ja": "「新機能」で投稿の分割表示、インスピレーションの収集、フローティングツールバーの使い方を確認できます。",
+              "ko": "새로운 기능에서 게시물 분할 보기, 영감 수집, 플로팅 도구 모음 사용법을 확인할 수 있습니다.",
+              "ru": "В разделе «Что нового» показано, как читать публикации в двух колонках, собирать материалы и настраивать плавающую панель.",
+              "es": "En Novedades puedes ver cómo leer publicaciones en vista dividida, guardar referencias y personalizar la barra flotante.",
+              "fr": "La rubrique Nouveautés explique comment lire les publications en vue scindée, collecter des références et personnaliser la barre flottante.",
+              "de": "Unter „Neuigkeiten“ erfährst du, wie du Beiträge in der geteilten Ansicht liest, Inspirationen sammelst und die schwebende Symbolleiste anpasst."
+            }
+          }
+        ],
+        "fixes": [
+          {
+            "text": "在后台打开资产库时，收集器即可连接，无需先切回主窗口。",
+            "commit": "08c9823",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "The extension can now connect when a library opens in the background. You no longer need to bring the main window to the front.",
+              "ja": "バックグラウンドでライブラリを開いた場合も、メインウィンドウに戻らずに接続できます。",
+              "ko": "백그라운드에서 라이브러리를 열어도 기본 창으로 돌아가지 않고 확장 프로그램을 연결할 수 있습니다.",
+              "ru": "Если библиотека открыта в фоне, расширение подключается без перехода в главное окно.",
+              "es": "La extensión se conecta al abrir una biblioteca en segundo plano sin tener que volver a la ventana principal.",
+              "fr": "L’extension peut se connecter dès l’ouverture d’une bibliothèque en arrière-plan, sans revenir à la fenêtre principale.",
+              "de": "Die Erweiterung verbindet sich auch beim Öffnen einer Bibliothek im Hintergrund. Das Hauptfenster muss dafür nicht im Vordergrund sein."
+            }
+          }
+        ],
+        "engineering": []
+      },
+      "changedAreas": [],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.21",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Portable.exe",
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-Chrome-Extension-2.0.24.zip"
+      },
+      "windowsVersion": "1.5.21"
+    },
     {
       "version": "1.5.2",
       "displayVersion": "1.5.2",

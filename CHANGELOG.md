@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.5.21 - 2026-12-26
+
+[OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.md) · 1.5.21 修复了浏览器收集器无法连接的问题，并补充了帖子分栏阅读和悬浮顶栏的使用说明。
+
 ## 1.5.2 - 2026-12-26
 
 [OrcaBox 1.5.2](./docs/release-notes/OrcaBox-1.5.2-Release-Notes.md) · 1.5.2 新增画布思维导图和插件授权中心，改善大素材库启动、滚动和网页收集体验。

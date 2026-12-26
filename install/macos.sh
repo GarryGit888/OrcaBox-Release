@@ -2,13 +2,13 @@
 set -euo pipefail
 
 # 固定正式发行版本及校验值；发布新版本时一并更新。
-version="1.5.2"
+version="1.5.21"
 machine="$(uname -m)"
 # 在 Rosetta 终端中仍按机器实际架构选择 Apple Silicon 安装包。
 if [[ "$(uname -s)" == Darwin && "$(sysctl -in hw.optional.arm64 2>/dev/null || true)" == 1 ]]; then machine="arm64"; fi
 case "$(uname -s):$machine" in
-  Darwin:arm64) arch="arm64"; expected="f6bdbc4d683521891e77c2a4c2cc15d0416f133c3daae5e2c8aff5e2808468fb" ;;
-  Darwin:x86_64) arch="x64"; expected="bdfbfaf0f7f2c55dc1b9f35049a40b673887ede8b50b0995891c7eb4e49f9084" ;;
+  Darwin:arm64) arch="arm64"; expected="56f37f918e8d169d47e08470c95a5a61f9ccb5374dc30f9f410b7b19c5a9cc47" ;;
+  Darwin:x86_64) arch="x64"; expected="a2e1ee3c8312a0ae62719bf0f1cb01fc3915d3afb9d003f67b19f44b975c52f8" ;;
   *) echo "仅支持 macOS Apple Silicon 或 Intel。" >&2; exit 1 ;;
 esac
 filename="OrcaBox-${version}-${arch}.dmg"
