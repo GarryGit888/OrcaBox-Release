@@ -1,6 +1,10 @@
 # 릴리스 노트
 
 
+## 1.5.2 - 2026-12-26
+
+[OrcaBox 1.5.2](./docs/release-notes/OrcaBox-1.5.2-Release-Notes.KO.md) · 1.5.2에서는 마인드맵과 플러그인 라이선스 센터를 추가하고 대규모 라이브러리의 실행 및 스크롤과 웹 수집을 개선했습니다.
+
 ## 1.5.1 - 2026-12-22
 
 [OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.KO.md) · macOS와 Windows 버전이 출시되었으며 브라우저 수집, 에셋 관리와 Windows 대규모 라이브러리 성능이 개선되었습니다.

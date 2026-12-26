@@ -1,6 +1,10 @@
 # リリースノート
 
 
+## 1.5.2 - 2026-12-26
+
+[OrcaBox 1.5.2](./docs/release-notes/OrcaBox-1.5.2-Release-Notes.JA.md) · 1.5.2 ではマインドマップとプラグインのライセンス管理を追加し、大規模なライブラリの起動とスクロール、Web からの収集を改善しました。
+
 ## 1.5.1 - 2026-12-22
 
 [OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.JA.md) · macOS と Windows 向けに公開。ブラウザ収集、素材管理、Windows の大規模ライブラリの性能を改善しました。

@@ -1,14 +1,14 @@
 # OrcaBox 插件开发指南
 
-本文档是 OrcaBox 第三方插件 API v1 的开发契约。插件主入口在渲染进程中运行，通过 `PluginContext` 注册 UI，通过受权限控制的 `ctx.api` 访问素材与系统能力。格式解析脚本在单独的进程中执行。
+选择接口前，先核对目标 OrcaBox 版本。已有 API v1 插件沿用原入口和权限模型。第 1.1 节介绍 **API v2 独立面板开发预览**，适用于 OrcaBox 1.5.2。第 2 节起的清单、入口、权限和生命周期均适用于 v1。
 
 ## 1. 当前支持范围
 
-API v1 支持：
+API v1 的主入口在宿主渲染进程中运行，通过 `PluginContext` 注册 UI，通过受权限控制的 `ctx.api` 访问素材与系统能力。格式解析脚本在单独的进程中执行。请仅安装来源可信的 v1 插件。OrcaBox 1.5.2 的 v1 能力包括以下各项。
 
 - 工具栏动作：`toolbar-action`
-- 素材右键菜单：`context-menu`，目标只能是 `asset`
-- Inspector 面板：`panel`，位置只能是 `inspector`
+- 右键菜单 `context-menu` 支持素材（`asset`）和来源文件夹（`folder`）。
+- 面板 `panel` 支持检查器（`inspector`）和工作区（`workspace`）。
 - 用 `format` 和 `registerAssetFormat` 扩展格式识别、元数据、缩略图、卡片和详情
 - 命令与快捷键：`registerCommand`
 - 独立插件键值存储、日志和插件内事件
@@ -16,22 +16,168 @@ API v1 支持：
 - 文件选择、剪贴板、明确的本地文件/URL 导入
 - 用户主动的视频导出、网络视频下载
 
-以下能力目前不属于公开 API v1：`tool`、folder 右键菜单、sidebar/window/workspace 面板、接管整个内置素材类别的预览、直接 Node/Electron API。
+公开 API v1 没有通用独立窗口、侧栏接管或直接 Node/Electron 接口。v1 的 `ctx.registerPanel()` 登记宿主内的组件。专用工具的开窗方法仅打开对应工具，不能用来承载自定义面板。
 
-### 1.1 独立面板与宿主接入边界
+### 1.1 API v2 独立面板与宿主接入边界（开发预览）
 
-当前公开 API v1 **不支持第三方插件创建或打开自己的独立窗口**。`panel` 的 `location: "window"` 即使能通过类型检查，也不代表 OrcaBox 已提供通用窗口宿主；`ctx.registerPanel()` 只注册渲染组件，不会创建 `BrowserWindow`。因此，第三方插件不能只靠 `plugin.json` 声明 window 面板就获得可用的独立面板。
+适用于 macOS 和 Windows 上的 OrcaBox 1.5.2。v2 只接受独立窗口声明。宿主从清单创建工具栏和命令入口，打开窗口时才在隔离页面执行脚本。原有 v1 插件无需迁移。旧宿主不支持 v2，请保留单独的 v1 包，不要只更改版本号。
 
-现在开发有界面需求的外部插件，请使用本指南已公开的 Inspector 面板（`location: "inspector"`）。如果产品必须使用独立窗口，需要 OrcaBox 宿主先提供并发布稳定的通用面板窗口 API。宿主接入至少需要覆盖：
+**最小面板**。新建一个目录，放入以下 `plugin.json` 和 `main.js`。示例不请求选区，也不需要任何 v1 权限。
 
-1. 在共享插件契约中定义窗口能力声明、面板 ID 和可选的初始数据。
-2. 提供通用的打开/聚焦/关闭入口；入口必须确认插件已启用、面板已在 manifest 中声明。
-3. 通过安全的插件加载路径渲染注册组件，并保持 `contextIsolation`、sandbox 和 Node 禁用状态。
-4. 只向插件窗口暴露公开 API 白名单中的能力；权限校验和 IPC sender 校验必须在宿主侧生效。
-5. 停用、卸载或重载插件时清理它创建的窗口，并覆盖多窗口、加载失败和跨平台生命周期测试。
-6. 更新 API 参考、校验器、插件开发指南和可运行示例后，才把该能力标为可供第三方使用。
+```json
+{
+  "apiVersion": 2,
+  "id": "org.example.counter",
+  "name": { "zh": "计数器", "en": "Counter" },
+  "description": { "zh": "记录点击次数", "en": "Count clicks" },
+  "version": "0.1.0",
+  "main": "main.js",
+  "permissions": [],
+  "capabilities": [
+    {
+      "type": "panel",
+      "location": "window",
+      "panelId": "counter",
+      "label": { "zh": "计数器", "en": "Counter" }
+    }
+  ]
+}
+```
 
-OrcaBox 可能为特定工具提供白名单中的专用窗口入口，但这些入口只打开对应工具自己的界面，不会加载调用方自行注册的面板，也不构成通用窗口 API。插件作者不要依赖宿主内部的 IPC、窗口路由或插件 ID 特例；独立插件项目无法自行补上主进程、preload 和窗口生命周期支持。
+```js
+const panel = window.orcaboxPanel
+const button = document.createElement("button")
+let count = 0
+let current = panel
+function render(snapshot) {
+  current = snapshot
+  document.documentElement.lang = current.locale
+  document.documentElement.style.colorScheme = ["light", "pink"].includes(current.theme) ? "light" : "dark"
+  button.textContent = "+1 · " + new Intl.NumberFormat(current.locale).format(count)
+}
+button.onclick = () => { count += 1; render(current) }
+document.body.append(button)
+render(panel)
+const unsubscribe = panel.onChange(render)
+window.addEventListener("pagehide", unsubscribe, { once: true })
+```
+
+**v2 清单限制**
+
+| 字段 | 约束 |
+| --- | --- |
+| `id` | 小写反向域名，至少两段，总长不超过 128 个字符。各段以小写字母开头，可含数字、连字符，不能以连字符结尾。保留 `com.orcabox` 及其子域。插件 ID 的首段和入口文件名均不得使用 Windows 设备名。 |
+| `main` | 仅限根目录内单个普通 `.js` 或 `.mjs` 文件，大小不超过 2 MiB。基本名由 1–128 个英文字母、数字、下划线或连字符组成。将依赖和样式打包到这个入口中。 |
+| `capabilities` | 声明 1–16 个窗口面板。允许示例中的四个属性、可选的 `selection` 以及 1.4 节的 `uses` 或 `provides`。每个 `panelId` 唯一，1–64 个字符，以英文字母或数字开头，后续可含下划线和连字符。避免使用 `constructor` 等对象内置属性名。 |
+| `icon`、`iconLight`、`iconDark` | 只能在清单顶层使用宿主支持的 Lucide 名称（如 `Image`）。不加载本地图片、data URL 或远程地址。 |
+| `name`、`description`、`label` | 至少提供中英文，正式插件应准备八语文案。各语言名称和标签上限为 128 个字符，简介为 1024 个字符。 |
+
+在含有校验脚本的项目根目录执行 `npm run validate:plugin -- --plugin=/absolute/path/to/plugin`。从「插件中心 → 本地安装」选择包含清单的目录，启用并从插件工具栏或命令打开。多个面板共用入口，通过 `window.orcaboxPanel.panelId` 选择视图。使用原生窗口控件关闭面板，停用插件会关闭它的窗口。
+
+安装范围限于 `plugin.json`、声明的入口脚本和可选签名 `plugin.sig.json`。修改开发目录中的代码后，重新执行本地安装。直接改动已安装的脚本会导致校验失败。未签名面板可以在本地开发，已绑定发布者的 ID 需要继续使用同一把密钥签名。
+
+**面板数据**由宿主提供。入口直接在自己的文档中执行，不导出 v1 的 `activate(ctx)`。只读对象 `window.orcaboxPanel` 提供初始 `panelId`、`theme`、`locale` 和 `selection`。`onChange(handler)` 交付更新的快照并返回退订函数。不要依赖宿主页面样式、`window.api`、Node、Electron、外部脚本、网络或文件路径。v2 不接受 v1 权限、工具或 MCP 声明。
+
+**可选的选片预览**需要在对应面板的声明内增加 `"selection": "thumbnails"`。宿主额外提供素材右键入口。每次处理选区前 32 项，用户确认后只交付其中可见的图片。每项的 `thumbnail` 是最长边不超过 512 像素的 WebP 缩略图 data URL，缓存不可用时为 `null`。插件不获得素材 ID、名称、路径或原件。未声明时 `selection` 为空。主窗口改变选区后，需要再次触发面板入口才能交接新的选区。拒绝时不会交付本次选区。已经打开的面板仍可看到上次已授权的图片，关闭窗口可结束该会话。切库、停用、重载或卸载会关闭对应窗口。
+
+项目示例 `plugins-dev/org.example.selection-preview/` 无需编译即可本地安装。用上一张、下一张按钮或方向键浏览。示例只读取缩略图，可按 1.4 节请求交接，不修改素材。该示例独立分发，不随安装包附带。
+
+### 1.2 签名与发布者密钥（v2 开发预览）
+
+**准备工作**　以下命令在带签名工具的项目根目录执行。先创建独立的密钥目录和输出目录。密钥目录须位于源码仓库、插件目录和发布目录之外。通过本机密钥管理器或 CI 机密变量提供 `ORCABOX_PLUGIN_KEY_PASSPHRASE`，勿将口令写入命令行、脚本、日志或提交记录。下列路径可替换为 Windows 上相应的绝对路径。
+
+1. 首次生成 Ed25519 密钥。妥善备份生成的加密 PKCS#8 私钥和口令。保留终端输出的 64 位公钥指纹，单独提供给用户核对。已有密钥不会被覆盖。
+2. 从干净的构建目录签名。每次改变插件内容都使用更高的正整数发布序号，不降低版本号。已存在签名时请使用新的构建目录。不要改写签名后的清单、换行符或脚本。
+3. 用独立保存的预期指纹验证并打包。示例中的 `EXPECTED_SHA256` 需要替换为真实指纹。打包只读取验签通过的三份文件，不递归复制开发目录。输出位置必须在待签目录之外，已有 ZIP 不会被覆盖。
+
+```sh
+npm run plugin:keygen -- --key=/secure/keys/publisher.pem
+npm run sign:plugin -- --plugin=/work/build/panel --key=/secure/keys/publisher.pem --sequence=1
+npm run validate:plugin -- --plugin=/work/build/panel --require-signature --fingerprint=EXPECTED_SHA256
+npm run package:signed-plugin -- --plugin=/work/build/panel --output=/work/releases/panel-1.zip --fingerprint=EXPECTED_SHA256
+```
+
+**试装与更新**　先解压 ZIP，在「插件中心 → 本地安装」选择包含清单的目录。首次安装未知发布者的签名包时，核对插件 ID、版本和完整指纹。拒绝时不写入绑定。用户确认只适用于该 ID，其他插件不会借此取得信任。商店远程安装 v2 仅允许宿主预先认可的密钥或本机已为该 ID 核对过的密钥，不能通过远程包自行建立信任。
+
+**异常处理**　密钥不符、签名缺失、序号倒退或同序号换包都会被拒绝。可重新安装同一份未改动的原包。卸载不会移除身份绑定和最高发布序号。密钥遗失或疑似泄露时，停止发布并联系平台维护者复核，当前预览不提供自动换钥。系统安全存储不可用时请恢复当前系统账户的密钥访问后重试。
+
+签名覆盖原始清单、入口脚本和发布序号。ZIP 的 SHA-256 对应下载文件，公钥指纹对应发布者密钥，二者用途不同。签名不授予额外权限，不验证作者实名，也不代替付费授权。API v1 使用原来的校验与打包命令，不添加 `plugin.sig.json`。
+
+### 1.3 付费独立面板与离线授权（v2 开发预览）
+
+付费面板在宿主「插件中心 → 授权中心」管理。保留免费面板的清单即可继续免费使用。目录中的付费标记只说明获取方式，不会自动开启授权校验。
+
+1. **单独建立授权密钥。** 参照 1.2 节准备受保护的目录和口令，运行下方命令，将输出的 `issuer` 公钥复制到清单。私钥仅由签发方保管。授权与插件发布必须使用两把不同的 Ed25519 密钥。
+2. **声明策略后再签插件包。** 在 v2 的 `plugin.json` 顶层加入下方 `license` 字段。替换示例公钥，`trialDays` 是 0 至 365 的整数，0 代表不提供试用。按 1.2 节使用发布者密钥签名、校验和打包。已有付费面板的后续版本必须保留原授权公钥、插件 ID 和仍需支持的面板 ID。
+3. **试用与设备绑定。** 首次确认安装时，宿主在本机为该插件生成独立的随机设备码。用户主动开始试用后才计时，试用涵盖该插件的所有面板。升级、卸载重装不会重新计时。用户可直接查看设备码，发给开发者申请离线码。请按需收集设备码并核实订单。
+4. **签发授权码。** 使用已签名的构建目录，替换示例设备码和路径。指定 `--days=30` 表示从签发时刻起 30 天有效，永久授权改用 `--perpetual`。可用 `--panels=preview,export` 列出已声明的面板 ID，省略则包含该产品当前和未来的所有面板。输出文件必须位于仓库和插件目录之外，且不能已存在。将文件中的一行授权码私下交给用户。
+
+```sh
+npm run plugin:issuer-keygen -- --key=/secure/keys/issuer.pem
+```
+
+```json
+{
+  "license": {
+    "issuer": "REPLACE_WITH_BASE64_SPKI",
+    "trialDays": 7
+  }
+}
+```
+
+```sh
+npm run issue:plugin-license -- --plugin=/work/build/panel --key=/secure/keys/issuer.pem --device=DEVICE_CODE --days=30 --panels=preview --output=/secure/grants/order-123.txt
+```
+
+用户在授权中心粘贴授权码，点「离线激活」，再打开所需面板。当前每个产品保留一张有效付费凭证，增加面板时请签发覆盖原有全部权益和期限的新码。有效的永久授权不会被限时授权覆盖。续期或变更权益会关闭这个插件已打开的 v2 窗口，请先保存工作。
+
+**边界**　设备码绑定当前系统账户下的本机安装记录。新凭证依赖系统安全存储，切换电脑、系统账户或清空应用数据后可能需要重新签发。不要删除记录或重置系统密钥来处理错误。离线授权不包含支付、账户同步、集中撤销或换机服务。面板权益控制宿主能否打开该面板，不保护分发脚本的源码，也不会扩大素材访问权限。
+
+**已有授权**　照片调色与婚礼剪辑台沿用各自的凭证、原签发工具和原校验路径。有有效授权的用户在同一本机配置下直接升级即可。无需把旧码转换成新格式，或在插件清单中添加新字段。
+
+### 1.4 跨插件服务与权限仲裁（v2 开发预览）
+
+**一条可运行的路径**　安装并启用 `plugins-dev/org.example.selection-preview/` 0.2.0，另行安装并启用「拼图图」或「批量水印」。在库中选择已有缓存缩略图的图片，右键打开「选片预览」，允许分享缩略图。点击「拼图排版」或「批量水印」，核对调用方、接收方、数量及范围，再决定是否允许本次交接。
+
+**替换提供方**　把 `plugins-dev/org.example.contact-sheet/` 复制到独立构建目录，按 1.2 节签名、校验并本地安装。启用后再次点击「拼图排版」。在宿主确认框中可点「换一个插件」切换接收方。未签名的示例可单独打开调试，参与服务发现需要已验证并绑定的签名。两个示例都独立分发。
+
+**调用方**　在对应的 v2 窗口声明 `uses`。宿主只接受 `image.layout@1` 和 `image.watermark@1`，分别表示打开图片排版或水印工作台。清单示意如下。
+
+```json
+{
+  "type": "panel",
+  "location": "window",
+  "panelId": "preview",
+  "label": { "zh": "选片预览", "en": "Selection preview" },
+  "selection": "thumbnails",
+  "uses": ["image.layout@1", "image.watermark@1"]
+}
+```
+
+在前台窗口的真实点击处理器中直接发起请求。宿主从当前选区快照解析零起点的位置数组。每个位置必须唯一、有缩略图、仍可见，顺序会保留。省略数组时按原顺序交接有缩略图的项目。不得指定路径、素材 ID、接收方、权限或额外参数。
+
+```js
+const panel = window.orcaboxPanel
+layoutButton.disabled = !panel.services
+layoutButton.onclick = async () => {
+  const result = await panel.services.invoke("image.layout@1")
+  // 有第 3 张和第 1 张缩略图时，也可传入第二个参数 [2, 0] 只交接这两项。
+  showLocalizedStatus(result)
+}
+```
+
+**接收方**　另一个插件在自己的面板声明中将 `uses` 换成 `"provides": ["image.layout@1"]`。这两种角色都需要 `"selection": "thumbnails"`，同一面板不能兼任。初次打开时读取 `window.orcaboxPanel.service` 和 `.selection`，复用窗口时从 `onChange` 读取。直接打开时 `service` 为 `null`。接收面板没有继续调用服务的接口。调用方只能收到状态，无法取得其他插件清单、原图、产物、凭证或私有配置。
+
+| 返回状态 | 含义和处理 |
+| --- | --- |
+| `opened` | 已打开或聚焦接收窗口。后续编辑和导出由用户在该窗口内操作。 |
+| `cancelled` | 用户拒绝，不再发起请求。 |
+| `unavailable` | 没有可用提供方。可检查安装、启用状态和签名。 |
+| `denied`、`gesture-required` | 请检查前台窗口、真实点击、调用声明和双方授权。 |
+| `invalid`、`busy` | 检查契约与当前缩略图位置，等待上次请求完成。 |
+| `expired`、`failed` | 请求已失效或窗口打开失败。重新选择图片、检查插件状态后由用户重试。 |
+
+**授权边界**　每次需要宿主确认，默认取消。每个调用面板同一时间只有一个请求，最长 60 秒。切库、停用、关闭调用方或选区权限变化会撤销尚未完成的交接。签名 v2 提供方只收到缓存缩略图。宿主另为已启用的旧版拼图图和批量水印提供专用入口，选择它们时需要单独确认原图访问。它们沿用原有 v1 权限，只应安装可信来源。已交付的内容无法靠取消请求收回。授权不自动续用，失败时不自动改用别的插件。
 
 ## 2. 插件目录
 
@@ -79,7 +225,7 @@ my-plugin/
 
 | 字段 | 规则 |
 | --- | --- |
-| `apiVersion` | 当前填写 `1`；省略时按 v1 处理。 |
+| `apiVersion` | 本节填写 `1`，省略时按 v1 处理。独立面板开发预览见第 1.1 节。 |
 | `id` | 1 至 128 个字符，只允许字母、数字、`.`、`_`、`-`，建议使用反向域名。 |
 | `name` / `description` | 必须同时提供非空的 `zh` 和 `en`。 |
 | `version` | Semver，例如 `1.0.0`。 |
@@ -178,9 +324,9 @@ ctx.registerContextMenuItem({
 })
 ```
 
-handler 收到的是当前选择的 `assetIds`。没有选中素材时应直接返回。API v1 不支持 folder 目标。
+目标为 `asset` 时，handler 收到当前选择的 `assetIds`。没有选中素材时应直接返回。OrcaBox 1.5.2 也允许在清单与注册时同时指定 `target: "folder"`。此时在来源文件夹的右键菜单中触发，按需使用 `folderPath` 或 `folders`。仅支持素材菜单的旧版无法识别该声明。
 
-### 5.3 Inspector 面板
+### 5.3 Inspector 与工作区面板
 
 清单：
 
@@ -210,6 +356,8 @@ export default function activate(ctx: ExternalPluginContext) {
 ```
 
 面板会收到 `assets`、`asset`、`onClose`、`onOpen`、`requestRefresh` 和 `inspector`。Inspector 面板随当前选择变化而重新渲染；插件不要保存已经失效的 Asset 对象作为唯一状态。
+
+工作区面板使用 `location: "workspace"`，并声明 `fs-read`。通过 `ctx.registerPanel(id, Component)` 登记后，在用户操作时调用 `ctx.openWorkspacePanel(id)`。组件通过 `workspace.folder`、`workspace.pickFolder()` 和 `workspace.setAssetFilter(ids)` 读取当前目录、切换目录和过滤主网格。切换资料库或离开对应分区会结束工作区会话。
 
 ### 5.4 格式插件
 

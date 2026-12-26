@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.5.2 - 2026-12-26
+
+[OrcaBox 1.5.2](./docs/release-notes/OrcaBox-1.5.2-Release-Notes.md) · 1.5.2 新增画布思维导图和插件授权中心，改善大素材库启动、滚动和网页收集体验。
+
 ## 1.5.1 - 2026-12-22
 
 [OrcaBox 1.5.1](./docs/release-notes/OrcaBox-1.5.1-Release-Notes.md) · macOS 与 Windows 版本均已发布，改进网页收集、素材管理及 Windows 大素材库性能。

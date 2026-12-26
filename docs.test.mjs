@@ -70,7 +70,10 @@ test('guide screenshots keep intrinsic dimensions and are not cropped', () => {
   assert.match(docs, /\.doc-shot \{[^}]*height: auto; object-fit: contain;/)
 })
 
-test('the public guide does not list hidden FX or canvas features', () => {
-  assert.doesNotMatch(docs, /FX 特效库|plugins-creative|智能抠图|画布等可能调用/)
+test('the guide covers shipped tools and keeps hidden FX features out', () => {
+  assert.doesNotMatch(docs, /FX 特效库|plugins-creative|画布等可能调用/)
+  assert.match(docs, /智能抠图.*透明 PNG 副本.*替换/)
+  assert.match(docs, /id="ai-canvas"/)
+  assert.match(docs, /思维导图/)
   assert.match(docs, /DaVinci Resolve 工作流/)
 })

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090f">
-  <meta name="description" content="OrcaBox 第三方插件开发指南：API v1 能力、权限、插件清单、生命周期、构建和校验。">
+  <meta name="description" content="了解 OrcaBox 插件 API v1、独立面板 v2 开发预览、权限、插件清单、构建和校验。">
   <link rel="canonical" href="https://orcabox.app/plugin-development.html">
   <title>插件开发指南 · OrcaBox</title>
   <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
@@ -47,14 +47,14 @@
   <main>
     <span class="eyebrow">OrcaBox / Developer Guide</span>
     <h1>第三方插件开发指南</h1>
-    <p class="lead">OrcaBox 插件 API v1 让独立插件项目通过受权限控制的公开接口接入素材库工作流。完整指南包含插件清单、代码示例、类型入口、权限列表、生命周期、构建和校验说明。</p>
+    <p class="lead">使用 API v1 扩展素材库工作流，或在 OrcaBox 1.5.2 中通过 API v2 试用隔离的独立面板。完整指南包含清单、代码示例、权限、生命周期、构建和校验说明。</p>
     <a class="download" href="plugin-development.md" download>下载完整 Markdown 指南</a>
 
     <section>
-      <h2>当前可开发的能力</h2>
+      <h2>API v1 的开发能力</h2>
       <ul>
-        <li>注册 Inspector 面板，并读取当前选中的素材。</li>
-        <li>注册工具栏动作、素材右键菜单、插件命令和快捷键。</li>
+        <li>注册 Inspector 面板，或在支持工作区面板的版本中按目录筛选素材。</li>
+        <li>注册工具栏动作、素材右键菜单、插件命令和快捷键。OrcaBox 1.5.2 也支持来源文件夹右键菜单。</li>
         <li>声明新扩展名及素材类别，按需提供元数据、静态缩略图、卡片和详情组件。见<a href="docs.html#plugins-formats">格式插件用法</a>和完整指南第 5.4 节。</li>
         <li>通过插件私有存储、日志和事件总线管理状态。</li>
         <li>按权限调用公开素材、预览、文件选择、剪贴板、导入和用户主动下载 API。</li>
@@ -63,13 +63,16 @@
     </section>
 
     <section>
-      <h2>独立面板的支持状态</h2>
-      <div class="callout"><p>公开 API v1 暂不支持第三方插件创建独立窗口。manifest 中写入 <code>location: "window"</code>，或调用 <code>ctx.registerPanel()</code>，都不会自动创建窗口；注册函数只登记渲染组件。</p></div>
-      <p>需要界面的第三方插件目前应使用 <code>location: "inspector"</code>。专用插件的 <code>openXxxWindow</code> IPC、窗口组件和插件 ID 白名单属于宿主内部集成，不是第三方插件 API。独立面板需要 OrcaBox 宿主提供通用窗口宿主、权限校验、窗口生命周期和跨平台验证后才可作为公开能力使用。</p>
+      <h2>API v2 独立面板开发预览</h2>
+      <div class="callout"><p>公开 API v1 暂不支持第三方插件创建独立窗口。OrcaBox 1.5.2 提供 API v2 独立面板开发预览。已有 v1 插件无需迁移。v1 的 <code>ctx.registerPanel()</code> 仅登记宿主内的组件，不能通过 <code>location: "window"</code> 创建通用独立窗口。</p></div>
+      <p>v2 插件用清单声明独立面板，使用单个脚本和只读的 <code>window.orcaboxPanel</code> 渲染自己的页面。默认没有选区数据。声明 <code>selection: "thumbnails"</code> 后，用户确认才能分享缓存缩略图。详见<a href="plugin-development.md">完整指南第 1.1 节</a>和<a href="docs.html#plugins-isolated-panels">选片预览用法</a>。</p>
+      <p>付费独立面板可接入<a href="docs.html#plugin-licenses">授权中心</a>，由宿主管理试用、设备绑定、离线激活及可用面板。授权签发和插件签名分别使用独立密钥。清单字段和签发命令见<a href="plugin-development.md">完整指南第 1.3 节</a>。</p>
+      <p>用 <code>uses</code> 和 <code>provides</code> 声明图片排版与水印服务。用户在<a href="docs.html#plugin-services">每次交接时选择并确认接收方</a>。可运行示例、签名要求与状态返回值见<a href="plugin-development.md">完整指南第 1.4 节</a>。</p>
+      <p>签名开发预览支持生成发布者密钥、签署清单和入口、按指纹验签以及单独生成 ZIP。命令和更新规则见<a href="plugin-development.md">完整指南第 1.2 节</a>。首次本地安装请<a href="docs.html#plugin-signatures">核对发布者指纹</a>。</p>
     </section>
 
     <section>
-      <h2>开始开发</h2>
+      <h2>开始开发 v1 插件</h2>
       <ol>
         <li>为插件选择唯一 ID，并在 <code>plugin.json</code> 中声明名称、版本、入口、能力和实际所需权限。</li>
         <li>在入口中默认导出 <code>activate(ctx)</code>，只注册 manifest 已声明的能力。</li>

@@ -1,7 +1,122 @@
 {
-  "updatedAt": "2026-12-22",
-  "current": "1.5.1",
+  "updatedAt": "2026-12-26",
+  "current": "1.5.2",
   "releases": [
+    {
+      "version": "1.5.2",
+      "displayVersion": "1.5.2",
+      "date": "2026-12-26",
+      "tag": "v1.5.2",
+      "title": "OrcaBox 1.5.2",
+      "summary": "1.5.2 新增画布思维导图和插件授权中心，改善大素材库启动、滚动和网页收集体验。",
+      "summaryI18n": {
+        "en": "1.5.2 adds mind maps and a plugin license center, improves web capture and makes large libraries smoother to open and scroll.",
+        "ja": "1.5.2 ではマインドマップとプラグインのライセンス管理を追加し、大規模なライブラリの起動とスクロール、Web からの収集を改善しました。",
+        "ko": "1.5.2에서는 마인드맵과 플러그인 라이선스 센터를 추가하고 대규모 라이브러리의 실행 및 스크롤과 웹 수집을 개선했습니다.",
+        "ru": "В версии 1.5.2 появились интеллект-карты и центр лицензий плагинов. Улучшены сбор материалов из интернета, открытие и прокрутка больших библиотек.",
+        "es": "La versión 1.5.2 añade mapas mentales y un centro de licencias de complementos. Mejora la captura web, la apertura y el desplazamiento por bibliotecas grandes.",
+        "fr": "La version 1.5.2 ajoute les cartes mentales et la gestion des licences des extensions. La collecte sur le Web, l’ouverture et le défilement des grandes bibliothèques sont plus fluides.",
+        "de": "Version 1.5.2 bringt Mindmaps und eine Lizenzverwaltung für Plugins. Die Websammlung sowie das Öffnen und Scrollen großer Bibliotheken wurden verbessert."
+      },
+      "generatedFrom": {
+        "baseRef": "64d6de07",
+        "branch": "1.5.2",
+        "commitCount": 24,
+        "changedFileCount": 538
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "在 AI 画布中用文字分支梳理思路，把想法和素材放在一起。",
+            "commit": "86f1f77",
+            "date": "2026-12-25",
+            "i18n": {
+              "en": "Organize ideas in text branches alongside your assets on the AI canvas.",
+              "ja": "AI キャンバスでテキストの枝を伸ばし、アイデアと素材を一緒に整理できます。",
+              "ko": "AI 캔버스에서 텍스트 가지로 아이디어와 자료를 함께 정리하세요.",
+              "ru": "Добавляйте текстовые ветви на холст ИИ и группируйте идеи рядом с материалами.",
+              "es": "Organiza tus ideas en ramas de texto junto a tus recursos en el lienzo de IA.",
+              "fr": "Sur le canevas IA, organisez vos idées en branches de texte à côté de vos ressources.",
+              "de": "Ordne Ideen in Textzweigen direkt neben deinen Medien auf der KI-Leinwand an."
+            }
+          },
+          {
+            "text": "在插件中心查看预览图和更新记录，在授权中心管理付费插件的许可证。",
+            "commit": "03dedfe",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Preview plugins and review changes in the Plugin Center. Manage paid plugin licenses in the License Center.",
+              "ja": "プラグインセンターでプレビューと更新履歴を確認し、ライセンスセンターで有料プラグインを管理できます。",
+              "ko": "플러그인 센터에서 미리보기와 업데이트 기록을 확인하고 라이선스 센터에서 유료 플러그인 라이선스를 관리하세요.",
+              "ru": "В центре плагинов доступны предпросмотр и история обновлений. Лицензиями платных плагинов можно управлять в центре лицензий.",
+              "es": "Consulta vistas previas e historiales de cambios en el centro de complementos y gestiona las licencias de pago en el centro de licencias.",
+              "fr": "Consultez les aperçus et l’historique des extensions, puis gérez les licences payantes dans le centre de licences.",
+              "de": "Im Plugin-Center findest du Vorschauen und den Versionsverlauf. Kostenpflichtige Lizenzen verwaltest du im Lizenzcenter."
+            }
+          }
+        ],
+        "improvements": [
+          {
+            "text": "大素材库的列表滚动更流畅。",
+            "commit": "6ea3f17",
+            "date": "2026-12-25",
+            "i18n": {
+              "en": "Scrolling is smoother in large asset libraries.",
+              "ja": "大規模なライブラリのスクロールがより滑らかになりました。",
+              "ko": "대규모 라이브러리의 목록 스크롤이 더 부드러워졌습니다.",
+              "ru": "Прокрутка больших библиотек стала плавнее.",
+              "es": "El desplazamiento por bibliotecas grandes es más fluido.",
+              "fr": "Le défilement est plus fluide dans les grandes bibliothèques.",
+              "de": "Das Scrollen in großen Bibliotheken ist flüssiger."
+            }
+          },
+          {
+            "text": "浏览器收集器 2.0.23 改善整帖收集与断线重连，修正版本显示。",
+            "commit": "a79fae6",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Browser Collector 2.0.23 improves post capture and reconnection and displays the correct version.",
+              "ja": "ブラウザ拡張機能 2.0.23 で投稿の収集と再接続を改善し、バージョン表示を修正しました。",
+              "ko": "브라우저 수집기 2.0.23에서 게시물 수집과 재연결을 개선하고 버전 표시를 수정했습니다.",
+              "ru": "В расширении 2.0.23 улучшены сбор публикаций и повторное подключение, исправлено отображение версии.",
+              "es": "La extensión 2.0.23 mejora la captura de publicaciones y la reconexión, y muestra la versión correcta.",
+              "fr": "L’extension 2.0.23 améliore la collecte des publications et la reconnexion, et corrige l’affichage de la version.",
+              "de": "Die Browser-Erweiterung 2.0.23 verbessert das Erfassen von Beiträgen und die Wiederverbindung. Die Versionsanzeige wurde korrigiert."
+            }
+          }
+        ],
+        "fixes": [
+          {
+            "text": "修复打开素材库时查询互相等待，界面长时间停留在加载状态的问题。",
+            "commit": "4cdacb1",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Fixed a deadlock that could leave the library stuck on the loading screen.",
+              "ja": "ライブラリを開くと読み込み画面のまま進まなくなることがある問題を修正しました。",
+              "ko": "라이브러리를 열 때 로딩 화면에서 멈추던 문제를 해결했습니다.",
+              "ru": "Устранена взаимная блокировка запросов, из-за которой загрузка библиотеки могла зависать.",
+              "es": "Se corrigió un bloqueo que podía impedir que la biblioteca terminara de cargar.",
+              "fr": "Correction d’un blocage qui pouvait figer l’ouverture de la bibliothèque sur l’écran de chargement.",
+              "de": "Eine gegenseitige Blockierung von Abfragen wurde behoben, durch die der Ladebildschirm hängen bleiben konnte."
+            }
+          }
+        ],
+        "engineering": []
+      },
+      "changedAreas": [],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.2",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.2",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-win-x64-Portable.exe",
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-Chrome-Extension-2.0.23.zip"
+      },
+      "windowsVersion": "1.5.2"
+    },
     {
       "version": "1.5.1",
       "displayVersion": "1.5.1",
