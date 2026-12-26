@@ -57,6 +57,34 @@
         ],
         "improvements": [
           {
+            "text": "把链接拖进「帖子」，左侧选帖，右侧看完整图片和正文。",
+            "commit": "682ed32",
+            "date": "2026-12-24",
+            "i18n": {
+              "en": "Drag a link into Posts. Pick a post on the left to see its full images and text on the right.",
+              "ja": "「投稿」にリンクをドラッグし、左の一覧で選ぶと右側に画像全体と本文が表示されます。",
+              "ko": "게시물에 링크를 끌어 놓으세요. 왼쪽에서 글을 선택하면 오른쪽에 전체 이미지와 본문이 표시됩니다.",
+              "ru": "Перетащите ссылку в «Публикации». Выберите запись слева, чтобы увидеть целые изображения и текст справа.",
+              "es": "Arrastra un enlace a Publicaciones. Elige una a la izquierda para ver sus imágenes completas y el texto a la derecha.",
+              "fr": "Glissez un lien dans Publications. Sélectionnez une publication à gauche pour voir ses images entières et son texte à droite.",
+              "de": "Ziehe einen Link in Beiträge. Wähle links einen Beitrag aus, um rechts die vollständigen Bilder und den Text zu sehen."
+            }
+          },
+          {
+            "text": "滚动时，内容在顶栏下方逐渐模糊。侧栏状态图标、开关和键盘焦点更容易辨认。",
+            "commit": "6a82ce2",
+            "date": "2026-12-24",
+            "i18n": {
+              "en": "Content blurs as it scrolls under the toolbar. Sidebar icons, switches and keyboard focus are easier to see.",
+              "ja": "スクロールするとツールバーの下が徐々にぼやけます。サイドバーの状態アイコン、スイッチ、キーボードフォーカスも見やすくなりました。",
+              "ko": "스크롤하면 상단 도구 모음 아래의 콘텐츠가 점차 흐려집니다. 사이드바 상태 아이콘과 스위치, 키보드 포커스도 더 잘 보입니다.",
+              "ru": "При прокрутке содержимое под панелью плавно размывается. Значки состояния, переключатели и фокус клавиатуры стали заметнее.",
+              "es": "Al desplazarte, el contenido se difumina bajo la barra. Se distinguen mejor los iconos laterales, los interruptores y el foco del teclado.",
+              "fr": "Le contenu défile en se floutant sous la barre. Les icônes latérales, les interrupteurs et le focus clavier ressortent mieux.",
+              "de": "Beim Scrollen verschwimmen Inhalte unter der Symbolleiste. Statussymbole, Schalter und Tastaturfokus sind deutlicher zu sehen."
+            }
+          },
+          {
             "text": "大素材库的列表滚动更流畅。",
             "commit": "6ea3f17",
             "date": "2026-12-25",
@@ -113,7 +141,7 @@
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-x64-mac.zip",
         "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-win-x64-Setup.exe",
         "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-1.5.2-win-x64-Portable.exe",
-        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-Chrome-Extension-2.0.23.zip"
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.2/OrcaBox-Chrome-Extension-2.0.24.zip"
       },
       "windowsVersion": "1.5.2"
     },
