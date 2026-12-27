@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F1F3F6"/>
+      <stop offset="100%" stop-color="#E3E7EC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardBack" x1="22" y1="22" x2="78" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="cardFront" x1="34" y1="36" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="72" y1="68" x2="108" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748B" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#glow)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#rim)" stroke-width="2"/>
+  <!-- Back image card -->
+  <rect x="24" y="24" width="54" height="46" rx="11" fill="url(#cardBack)" fill-opacity="0.82" transform="rotate(-7 51 47)"/>
+  <!-- Front image card -->
+  <rect x="34" y="36" width="60" height="52" rx="12" fill="url(#cardFront)"/>
+  <rect x="35" y="37" width="58" height="50" rx="11" stroke="#E0F2FE" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Sun & hills -->
+  <circle cx="51" cy="52" r="6" fill="#FEF08A"/>
+  <path d="M40 81L56 63L67 74L75 66L88 81H40Z" fill="#E0F2FE" fill-opacity="0.92"/>
+  <!-- Convert cycle badge -->
+  <circle cx="88" cy="87" r="21" fill="#0B0F19" fill-opacity="0.76"/>
+  <circle cx="88" cy="87" r="18" fill="url(#badge)"/>
+  <path d="M79.5 85.5A9 9 0 0 1 94.8 81M96.5 88.5A9 9 0 0 1 81.2 93" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M95.5 76.5V82.2H89.8" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80.5 97.5V91.8H86.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

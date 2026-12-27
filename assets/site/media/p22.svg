@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 112 112" fill="none" role="img" aria-label="文本筛图">
+  <defs>
+    <linearGradient id="tf-bg" x1="16" y1="10" x2="114" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c374b"/>
+      <stop offset="55%" stop-color="#1d2534"/>
+      <stop offset="100%" stop-color="#141a26"/>
+    </linearGradient>
+    <linearGradient id="tf-rim" x1="18" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="tf-chat" x1="22" y1="22" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="tf-photo-back" x1="48" y1="40" x2="98" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="tf-photo-front" x1="38" y1="48" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="tf-hill" x1="42" y1="74" x2="88" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="tf-check" x1="74" y1="72" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="tf-shadow" x="14" y="16" width="96" height="96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#060a14" flood-opacity="0.5"/>
+    </filter>
+    <filter id="tf-badge-shadow" x="64" y="66" width="52" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#064e3b" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#tf-bg)"/>
+  <rect x="9" y="9" width="110" height="110" rx="27" stroke="url(#tf-rim)" stroke-width="2"/>
+  <path d="M22 33C25 22 33 17 44 16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- 筛选命中图片叠卡 -->
+  <g filter="url(#tf-shadow)">
+    <rect x="44" y="34" width="54" height="54" rx="12" transform="rotate(6 71 61)" fill="url(#tf-photo-back)"/>
+    <rect x="38" y="46" width="58" height="56" rx="14" fill="url(#tf-photo-front)"/>
+    <rect x="38.75" y="46.75" width="56.5" height="54.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <circle cx="55" cy="63" r="5.5" fill="#fef08a" opacity="0.95"/>
+    <path d="M42 96L57 77C58.8 74.8 62.2 74.8 64 77L71 85L77 79C78.8 77.2 81.6 77.2 83.3 79.1L92 89V96C92 98.8 89.8 101 87 101H47C44.2 101 42 98.8 42 96Z" fill="url(#tf-hill)"/>
+  </g>
+
+  <!-- 左上角聊天文本编号气泡 -->
+  <g filter="url(#tf-shadow)">
+    <rect x="22" y="23" width="54" height="36" rx="12" fill="url(#tf-chat)"/>
+    <rect x="22.75" y="23.75" width="52.5" height="34.5" rx="11.25" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.5"/>
+    <rect x="31" y="33" width="22" height="4.8" rx="2.4" fill="#ffffff"/>
+    <rect x="56" y="33" width="11" height="4.8" rx="2.4" fill="#fef3c7"/>
+    <rect x="31" y="43" width="32" height="4.8" rx="2.4" fill="#fef3c7" fill-opacity="0.92"/>
+  </g>
+
+  <!-- 右下角筛出选中徽章 -->
+  <g filter="url(#tf-badge-shadow)">
+    <circle cx="90" cy="90" r="16.5" fill="url(#tf-check)"/>
+    <circle cx="90" cy="90" r="15.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M83 90.5L87.8 95.3L97.5 85.2" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

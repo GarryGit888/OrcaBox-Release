@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="照片调色">
+  <defs>
+    <linearGradient id="pa-bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E3E7EC"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="63" height="63" rx="14" fill="url(#pa-bg)" stroke="#CBD5E1"/>
+  <g fill="none" stroke="#334155" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="32" cy="32" r="19"/>
+    <circle cx="32" cy="32" r="6.8"/>
+    <path d="M32 13v12.2M51 32H38.8M32 51V38.8M13 32h12.2"/>
+  </g>
+</svg>

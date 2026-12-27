@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F1F3F6"/>
+      <stop offset="100%" stop-color="#E3E7EC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="note" x1="36" y1="28" x2="94" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="50%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#C026D3"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748B" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#glow)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#rim)" stroke-width="2"/>
+  <!-- Recognition radar rings -->
+  <circle cx="64" cy="64" r="44" stroke="#F472B6" stroke-opacity="0.18" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="32" stroke="#FB7185" stroke-opacity="0.32" stroke-width="2.5"/>
+  <!-- Double music note -->
+  <path d="M51 82V37.5C51 35.1 52.7 33 55.1 32.6L87.1 27.1C90.1 26.6 92.8 28.9 92.8 32V74" stroke="url(#note)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 47L92.8 40" stroke="#FBCFE8" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="42.5" cy="84" rx="12.5" ry="9.5" transform="rotate(-14 42.5 84)" fill="url(#note)"/>
+  <ellipse cx="83.5" cy="76" rx="12.5" ry="9.5" transform="rotate(-14 83.5 76)" fill="url(#note)"/>
+  <ellipse cx="40.5" cy="81.5" rx="4.5" ry="2.6" transform="rotate(-14 40.5 81.5)" fill="#FFFFFF" fill-opacity="0.45"/>
+  <ellipse cx="81.5" cy="73.5" rx="4.5" ry="2.6" transform="rotate(-14 81.5 73.5)" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>

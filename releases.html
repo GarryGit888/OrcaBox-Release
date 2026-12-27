@@ -9,9 +9,6 @@
   <meta http-equiv="pragma" content="no-cache">
   <title>OrcaBox 更新记录</title>
   <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     (function(){
       var root=document.documentElement,saved;
@@ -628,8 +625,17 @@
     html[data-theme="light"] .withdrawn-badge { background: rgba(234, 88, 12, .10); color: #c2410c; border-color: rgba(234, 88, 12, .28); }
     html[data-theme="light"] .withdrawn-notice { background: rgba(234, 88, 12, .06); border-color: rgba(234, 88, 12, .22); }
   </style>
+  <script>
+    if(location.protocol!=='file:'){
+      document.documentElement.dataset.opening=''
+      setTimeout(()=>document.documentElement.removeAttribute('data-opening'),2500)
+    }
+  </script>
+  <style>html[data-opening] body{visibility:hidden}</style>
+  <link rel="modulepreload" href="assets/site/data.js">
+  <script type="module" src="assets/site/main.js" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
 </head>
-<body>
+<body data-reader="versions">
   <header class="nav">
     <div class="nav-inner">
       <a class="nav-brand" href="index.html">
@@ -699,6 +705,7 @@
   </main>
 
   <script>
+    function fallbackPage() {
     'use strict'
 
     const latest = document.getElementById('latest')
@@ -1132,6 +1139,9 @@
       .catch(() => {
         latest.innerHTML = `<div class="empty">${dict().loadError}</div>`
       })
+  }
+    if(location.protocol==='file:')fallbackPage()
+    else document.addEventListener('orcabox-fallback',fallbackPage,{once:true})
   </script>
 </body>
 </html>

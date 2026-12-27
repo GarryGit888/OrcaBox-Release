@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192130"/>
+      <stop offset="55%" stop-color="#101520"/>
+      <stop offset="100%" stop-color="#090C13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="54%" r="54%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveR" x1="24" y1="42" x2="24" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="waveG" x1="64" y1="34" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="92" y1="38" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#glow)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#rim)" stroke-width="2"/>
+  <!-- Scope screen frame -->
+  <rect x="20" y="26" width="88" height="76" rx="14" fill="#0B1018" stroke="#64748B" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Graticule lines -->
+  <line x1="26" y1="45" x2="102" y2="45" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="64" x2="102" y2="64" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="83" x2="102" y2="83" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Red waveform -->
+  <path d="M24 94V72C32 68 38 44 46 44C54 44 60 76 68 74C76 72 82 54 90 58C96 61 100 72 104 75V94H24Z" fill="url(#waveR)"/>
+  <path d="M24 72C32 68 38 44 46 44C54 44 60 76 68 74C76 72 82 54 90 58C96 61 100 72 104 75" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
+  <!-- Green waveform -->
+  <path d="M24 94V80C34 78 44 60 54 58C64 56 70 36 78 38C86 40 92 68 104 64V94H24Z" fill="url(#waveG)"/>
+  <path d="M24 80C34 78 44 60 54 58C64 56 70 36 78 38C86 40 92 68 104 64" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+  <!-- Blue waveform -->
+  <path d="M24 94V85C35 83 48 70 58 66C68 62 78 72 88 52C94 40 99 44 104 48V94H24Z" fill="url(#waveB)"/>
+  <path d="M24 85C35 83 48 70 58 66C68 62 78 72 88 52C94 40 99 44 104 48" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+</svg>

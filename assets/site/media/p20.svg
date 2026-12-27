@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="st-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9A9E"/>
+      <stop offset="52%" stop-color="#FAD0C4"/>
+      <stop offset="100%" stop-color="#A1C4FD"/>
+    </linearGradient>
+    <linearGradient id="st-face" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="100%" stop-color="#FFD466"/>
+    </linearGradient>
+    <linearGradient id="st-peel" x1="39" y1="39" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFE08A"/>
+    </linearGradient>
+    <filter id="st-shadow" x="6" y="8" width="52" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E293B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#st-bg)"/>
+  <g filter="url(#st-shadow)">
+    <!-- 模切贴纸白边主体（带右下角微卷起折角） -->
+    <path d="M32 13C21.5 13 13 21.5 13 32C13 42.5 21.5 51 32 51C34.5 51 36.8 50.5 39 49.6L49.6 39C50.5 36.8 51 34.5 51 32C51 21.5 42.5 13 32 13Z" fill="#FFFFFF"/>
+    <path d="M32 16C23.16 16 16 23.16 16 32C16 40.84 23.16 48 32 48C34.3 48 36.5 47.5 38.4 46.6L46.6 38.4C47.5 36.5 48 34.3 48 32C48 23.16 40.84 16 32 16Z" fill="url(#st-face)"/>
+    <!-- 折角高光 -->
+    <path d="M38.4 46.6C38.6 42.4 42.4 38.6 46.6 38.4L49.6 39L39 49.6L38.4 46.6Z" fill="url(#st-peel)"/>
+    <!-- 可爱笑眼与腮红 -->
+    <circle cx="25.5" cy="29.5" r="2.6" fill="#4A2E1B"/>
+    <circle cx="24.6" cy="28.6" r="0.9" fill="#FFFFFF"/>
+    <circle cx="38.5" cy="29.5" r="2.6" fill="#4A2E1B"/>
+    <circle cx="37.6" cy="28.6" r="0.9" fill="#FFFFFF"/>
+    <ellipse cx="21.5" cy="33.5" rx="3.1" ry="1.8" fill="#FF8FA3" opacity="0.72"/>
+    <ellipse cx="42.5" cy="33.5" rx="3.1" ry="1.8" fill="#FF8FA3" opacity="0.72"/>
+    <path d="M27.8 34.6C29.1 37.2 34.9 37.2 36.2 34.6" stroke="#4A2E1B" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- 角落小星光 -->
+  <path d="M51 11L52.4 14.6L56 16L52.4 17.4L51 21L49.6 17.4L46 16L49.6 14.6L51 11Z" fill="#FFFFFF"/>
+</svg>

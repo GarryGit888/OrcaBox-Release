@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2B36"/>
+      <stop offset="55%" stop-color="#111C24"/>
+      <stop offset="100%" stop-color="#0B1117"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="doc" x1="30" y1="24" x2="86" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="68" y1="64" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#glow)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#rim)" stroke-width="2"/>
+  <!-- Structured metadata document -->
+  <rect x="28" y="24" width="58" height="72" rx="12" fill="url(#doc)" fill-opacity="0.95"/>
+  <rect x="29" y="25" width="56" height="70" rx="11" stroke="#BAE6FD" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Table / metadata rows -->
+  <rect x="38" y="38" width="22" height="7" rx="3.5" fill="#E0F2FE"/>
+  <rect x="65" y="38" width="11" height="7" rx="3.5" fill="#7DD3FC" fill-opacity="0.75"/>
+  <rect x="38" y="53" width="38" height="6" rx="3" fill="#E0F2FE" fill-opacity="0.88"/>
+  <rect x="38" y="66" width="28" height="6" rx="3" fill="#BAE6FD" fill-opacity="0.75"/>
+  <rect x="38" y="79" width="20" height="6" rx="3" fill="#BAE6FD" fill-opacity="0.55"/>
+  <!-- Export arrow badge -->
+  <circle cx="87" cy="85" r="21" fill="#0B1117" fill-opacity="0.72"/>
+  <circle cx="87" cy="85" r="18" fill="url(#badge)"/>
+  <path d="M87 75V93M80 86.5L87 93.5L94 86.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28183F"/>
+      <stop offset="55%" stop-color="#171029"/>
+      <stop offset="100%" stop-color="#0D0A18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starMain" x1="28" y1="24" x2="94" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="42%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="starSmall" x1="78" y1="22" x2="104" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#glow)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="url(#rim)" stroke-width="2"/>
+  <!-- Soft orbital ring -->
+  <circle cx="62" cy="66" r="34" stroke="#C084FC" stroke-opacity="0.26" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <!-- Primary AI 4-point star -->
+  <path d="M58 26C60.5 46 66 54 88 58C66 62 60.5 70 58 92C55.5 70 50 62 28 58C50 54 55.5 46 58 26Z" fill="url(#starMain)"/>
+  <path d="M58 40C59.4 51 62 55 74 58C62 61 59.4 65 58 76C56.6 65 54 61 42 58C54 55 56.6 51 58 40Z" fill="#FFFFFF" fill-opacity="0.65"/>
+  <!-- Companion sparkles -->
+  <path d="M92 26L95.2 35.8L105 39L95.2 42.2L92 52L88.8 42.2L79 39L88.8 35.8L92 26Z" fill="url(#starSmall)"/>
+  <path d="M91 78L93.4 85.6L101 88L93.4 90.4L91 98L88.6 90.4L81 88L88.6 85.6L91 78Z" fill="#F9A8D4"/>
+</svg>

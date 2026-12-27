@@ -14,9 +14,6 @@
   <meta property="og:image" content="https://orcabox.app/assets/og-image.jpg">
   <title>文档 · OrcaBox 使用说明</title>
   <link rel="icon" type="image/png" href="assets/orcabox-icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <script>
     (function(){
       var root=document.documentElement,saved;
@@ -194,8 +191,17 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
+  <script>
+    if(location.protocol!=='file:'){
+      document.documentElement.dataset.opening=''
+      setTimeout(()=>document.documentElement.removeAttribute('data-opening'),2500)
+    }
+  </script>
+  <style>html[data-opening] body{visibility:hidden}</style>
+  <link rel="modulepreload" href="assets/site/data.js">
+  <script type="module" src="assets/site/main.js" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
 </head>
-<body>
+<body data-reader="guide">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html" aria-label="OrcaBox 官网"><img src="assets/orcabox-icon-192.png" alt=""><b>OrcaBox</b><span>/ 文档</span></a>
@@ -509,7 +515,7 @@
           <h3 id="ai-image-search">以图搜图</h3>
           <p>在顶部搜索框点击图片按钮，可以选择一张本地图片、拖入图片，或直接使用剪贴板里的画面来查找视觉相似的素材；也可以把图片文件直接拖到搜索框上。拖动相似度档位可以放宽或收紧结果，最多返回 200 条。以图搜图依赖已安装的本地语义模型（Chinese-CLIP），未安装模型时不会返回结果；识别只在本地完成，图片不会上传，也不修改任何素材或原图。</p>
           <p>静态图片图中文字可在“设置 → AI 智能 → 识别策略与开发者选项 → 图片文字索引”手动开始或继续索引。macOS 使用 Vision；Windows 使用系统 OCR 和当前已安装的识别语言。首次运行会扫描当前素材库的图片与 GIF，后续按文件修改时间增量更新；搜索范围会遵循素材库的隐藏/锁定目录和目录类型过滤。OCR 结果写入素材库索引并进入默认文本搜索，不会修改图片、GIF 或旁注文件。Windows 若缺少中文 OCR 语言组件，识别结果可能只包含已安装语言；不支持的图片格式会保留为待处理项。</p>
-          <h3>MCP 服务</h3>
+          <h3 id="ai-mcp">MCP 服务</h3>
           <p>使用 Codex 时，在“设置 → AI 智能 → MCP 服务”启动服务即可。OrcaBox 首次连接时会自动创建当前素材库的只读授权，并安全更新 <code>~/.codex/config.toml</code> 中的 OrcaBox 配置，其他 MCP 配置会保留；重新打开 Codex 后即可识别。首次使用也会自动创建 Codex 配置目录。Claude Code、Claude Desktop、Cursor 等客户端仍可使用生成的 JSON 配置，支持 Streamable HTTP 的客户端可使用本机 <code>/mcp</code> 地址和授权请求头。</p>
           <p>在“AI 客户端”选择 Codex，勾选“整理素材”或“媒体处理”后点“应用 Codex 权限”，重新打开 Codex。更改权限会替换当前库的旧 Codex 授权。其他客户端需重新生成配置。整理权限支持增减素材标签、创建或重命名合集、增减合集成员、修改评分和收藏、导入、定位、多选及预览。移动、重命名和删除普通文件时，OrcaBox 会逐个显示路径并要求确认，取消或超时不执行。移动仅支持已有的可写实体目录，重命名保留扩展名，遇到同名文件会停止。删除将原文件移入 OrcaBox 回收站，可在回收站恢复，不支持永久删除。外部索引或虚拟目录中的原文件不支持这三项操作。</p>
           <p>默认开放素材查询，支持文本与语义搜索、筛选、相似素材、详情、收藏集、当前选中素材、已有转写、主色及重复素材查询。可按客户端授权缩略图和视频代表帧、原文件路径、素材整理、媒体处理与插件调用。在 OrcaBox 中逐次确认修改、导入导出或媒体任务。导入使用复制方式，导出由用户选择目标目录；启用 Adobe 评分同步时，修改评分可能写入原文件或 XMP 边车文件。AI 处理沿用模型设置，支持标签识别、AI 描述、图片提示词反推、OCR、字幕识别、抠图副本及视频质检（需要启用视频质检插件）；异步任务支持进度查询和取消请求。正在写入的副本可能完成后才结束。</p>
@@ -683,7 +689,7 @@
           <h3 id="settings-preferences">资产库与偏好设置</h3>
           <p>从左下角进入“设置”会在主窗口上方打开设置浮层，可在左侧目录切换各项设置；按 <code>Esc</code> 或点击浮层外的背景即可关闭。此入口在 macOS 与 Windows 上的行为一致。“概览 → 关于与更新”可检查当前版本。</p>
           <h3 id="settings-pro">Pro 计划与开发者联系</h3>
-          <p>在“设置 → Pro计划”可查看官网同步的 Free、开发伙伴计划与 Pro 方案：Free 软件本体免费；开发伙伴计划为 ¥88 一次性支持方案，帮助共建插件生态；Pro 暂定 ¥188 / 当前 OrcaBox 大版本永久使用，规划提供动效资产批量替换与版本差异检查、视频交付规格检查与输出模板、字幕审校与口播交付模板等外置工作流扩展包，具体内容以正式发布为准。Pro 扩展包尚未发布，不包含在当前安装版本中；基础索引、预览与内置插件继续免费。点击开发伙伴计划的“联系开发者”可跳到页面底部，再点“微信 · 点击复制”复制开发者微信号并粘贴到微信中添加；微信号不会直接显示在面板中。当前应用内不提供支付或自动授权，购买安排与后续权益由开发者沟通确认。此板块只展示方案与复制联系方式，不读取或修改资产库和原始素材；macOS 与 Windows 的入口和行为一致。</p>
+          <p>在“设置 → Pro计划”可查看官网同步的 Free、开发伙伴计划与 Pro 方案：Free 软件本体免费；开发伙伴计划为 ¥88 一次性支持方案，帮助共建插件生态；Pro 专业工作流套件为 ¥188，当前大版本永久使用，暂未开放购买。基础索引、预览与内置插件继续免费。点击开发伙伴计划的“联系开发者”可跳到页面底部，再点“微信 · 点击复制”复制开发者微信号并粘贴到微信中添加；微信号不会直接显示在面板中。当前应用内不提供支付或自动授权，购买安排与后续权益由开发者沟通确认。此板块只展示方案与复制联系方式，不读取或修改资产库和原始素材；macOS 与 Windows 的入口和行为一致。</p>
           <h3 id="settings-updates">应用自动更新</h3>
           <p>OrcaBox 会在启动约 20 秒后、以及之后每 6 小时静默检查更新。发现新版本后，打开“关于与更新”并点击“下载更新”；下载完成后选择“立即重启”完成安装，也可以选择稍后。macOS 自动更新使用与当前机器架构匹配的 ZIP 更新载荷，Windows 使用 NSIS 安装器；DMG 仅用于手动安装或异常恢复。更新下载使用校验和 blockmap 差分传输，不会修改资产库和原始素材文件。若网络中断，请在“关于与更新”中重新检查。
           <h3 id="settings-festival-push-cards">节日推送卡片</h3>
@@ -726,6 +732,7 @@
   </main>
   <footer class="bottom"><div class="bottom-inner"><span>© 2024-2026 OrcaBox · 文档随产品维护</span><div><a href="index.html">官网</a><a href="releases.html">更新记录</a><a href="index.html#download">下载</a></div></div></footer>
   <script>
+    function fallbackPage() {
     const input = document.getElementById('doc-search')
     const results = document.getElementById('search-results')
     const clear = document.getElementById('clear-search')
@@ -851,6 +858,9 @@
       .then(response => { if (!response.ok) throw new Error('unavailable'); return response.json() })
       .then(data => { if (data.current) document.getElementById('version-label').textContent = '当前公开版 v' + data.current })
       .catch(() => {})
+  }
+    if(location.protocol==='file:')fallbackPage()
+    else document.addEventListener('orcabox-fallback',fallbackPage,{once:true})
   </script>
 </body>
 </html>

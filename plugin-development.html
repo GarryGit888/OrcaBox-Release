@@ -36,8 +36,17 @@
     footer { border-top: 1px solid #1e222d; padding: 22px 24px; color: var(--quiet); text-align: center; font-size: 12px; }
     @media (max-width: 620px) { .topbar-inner { padding: 0 16px; } nav { gap: 12px; font-size: 12px; } main { padding: 42px 18px 72px; } h1 { font-size: 34px; } }
   </style>
+  <script>
+    if(location.protocol!=='file:'){
+      document.documentElement.dataset.opening=''
+      setTimeout(()=>document.documentElement.removeAttribute('data-opening'),2500)
+    }
+  </script>
+  <style>html[data-opening] body{visibility:hidden}</style>
+  <link rel="modulepreload" href="assets/site/data.js">
+  <script type="module" src="assets/site/main.js" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
 </head>
-<body>
+<body data-reader="plugin">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html"><img src="assets/orcabox-icon-192.png" alt=""><b>OrcaBox</b><span>/ 插件开发</span></a>
