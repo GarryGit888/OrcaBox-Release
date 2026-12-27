@@ -2,6 +2,58 @@
   "schemaVersion": 1,
   "cards": [
     {
+      "id": "festival-new-year-2027",
+      "kind": "festival",
+      "priority": 90,
+      "startAt": "2027-01-01T00:00:00+08:00",
+      "endAt": "2027-01-03T23:59:59+08:00",
+      "badge": {
+        "zh": "2027 · 元旦快乐",
+        "en": "Happy 2027"
+      },
+      "copy": {
+        "zh": "新年快乐！愿 2027 灵感如极光涌现，OrcaBox 陪你装下更多好作品。",
+        "en": "Happy New Year 2027! Wishing you bright ideas and smoother creative workflows ahead."
+      },
+      "primaryLabel": {
+        "zh": "点亮烟花",
+        "en": "Fireworks"
+      },
+      "primaryAction": {
+        "type": "toggle-easter-egg",
+        "effectPreset": "fireworks",
+        "accentColor": "#F59E0B",
+        "logoOrnament": "sparkle",
+        "activeLabel": {
+          "zh": "关闭烟花",
+          "en": "Turn Off"
+        },
+        "inactiveLabel": {
+          "zh": "点亮烟花",
+          "en": "Fireworks"
+        }
+      },
+      "secondaryLabel": {
+        "zh": "新年大吉",
+        "en": "Cheers"
+      },
+      "secondaryAction": {
+        "type": "celebrate-and-dismiss",
+        "effectPreset": "fireworks",
+        "durationMs": 2000
+      },
+      "visual": {
+        "art": "aurora-breach-orca",
+        "peekTint": "rgba(166, 112, 24, 0.74)",
+        "effectPreset": "fireworks",
+        "logoOrnament": "sparkle",
+        "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-sonar.webp",
+        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp",
+        "lightImageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/sidebar-sea-light-v1.webp",
+        "lightFallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/sidebar-sea-light-v1.webp"
+      }
+    },
+    {
       "id": "tip-ai-search-asset-agent-create",
       "kind": "tip",
       "priority": 60,
@@ -181,7 +233,9 @@
       "visual": {
         "art": "sonar-dive-orca",
         "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-sonar.webp",
-        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp"
+        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp",
+        "lightImageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/sidebar-sea-light-v1.webp",
+        "lightFallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/sidebar-sea-light-v1.webp"
       }
     },
     {
@@ -231,5 +285,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-12T07:55:23.356Z"
+  "generatedAt": "2026-12-27T05:14:39.036Z"
 }
