@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:56:47.788Z",
+  "generatedAt": "2026-12-27T07:35:50.044Z",
   "plugins": [
     {
       "id": "com.orcabox.batch-stickers",
@@ -100,17 +100,17 @@
         "zh": "将多张图片拼成网格拼图或纵横长图，并自定义画布样式与导出质量。",
         "en": "Combine images into grid collages or long strips with customizable canvas styling and export quality."
       },
-      "version": "1.0.26",
+      "version": "1.0.28",
       "author": "OrcaBox",
       "minAppVersion": "1.4.4",
-      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.26.zip",
-      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.jigsaw-v1.0.26.zip",
+      "downloadUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/plugin-packages/com.orcabox.jigsaw-v1.0.28.zip",
+      "mirrorDownloadUrl": "https://github.com/GarryGit888/OrcaBox-Release/releases/download/plugins-1.4.6/com.orcabox.jigsaw-v1.0.28.zip",
       "releaseNotes": {
-        "zh": "修复零边距时画布外缘仍有留白的问题，统一预览与导出效果；更新滑杆和工作台界面，优化浅色主题下的按钮对比度。",
-        "en": "Fixed unwanted outer borders at zero margin, aligned preview with export, refreshed the sliders and workspace, and improved button contrast in light themes."
+        "zh": "可从素材库按来源目录、合集和关键词选图，支持跨页多选、按顺序追加和替换。优化大图加载、重复素材与离线提示，保留本地选图和拖放。 合集浏览需要 OrcaBox 1.5.22 或支持该接口的更新版本；现有正式版可继续按来源目录选图。",
+        "en": "Choose library images by folder, collection or keyword. Select across pages, append in order or replace a tile. Improved large-image handling and feedback for duplicates and offline files. Local files and drag and drop remain available. Collection browsing requires OrcaBox 1.5.22 or a newer compatible host; the current stable host continues to support source-folder selection."
       },
-      "sha256": "b9302329a4d9b40dd9e410b597bfbdd0abffb172fc27ce30f2f9d0b57c5cfa89",
-      "sizeBytes": 1195330
+      "sha256": "62e528d8060407a0b9ad500d13b657d77cebf823c1bb39ebc621dc1610d17e64",
+      "sizeBytes": 1202403
     },
     {
       "id": "com.orcabox.media-copywriting",
