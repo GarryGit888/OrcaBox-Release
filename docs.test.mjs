@@ -32,7 +32,7 @@ test('the homepage, release page, deployment and crawler all link to the guide',
   assert.match(home, /href="docs\.html" data-i18n="footer\.r1"/)
   assert.match(releases, /id="nav-docs" href="docs\.html"/)
   assert.match(read('website/Dockerfile.feedback'), /COPY website\/docs\.html \.\/docs\.html/)
-  assert.match(read('website/sitemap.xml'), /https:\/\/orcabox\.app\/docs\.html/)
+  assert.match(read('website/sitemap.xml'), /https:\/\/garrygit888\.github\.io\/OrcaBox-Release\/docs\.html/)
   assert.match(read('website/robots.txt'), /Allow: \/docs\.html/)
 })
 
@@ -49,7 +49,7 @@ test('the plugin developer guide is linked, deployed, and indexed', () => {
   assert.match(deployment, /COPY website\/plugin-development\.md/)
   assert.match(syncScript, /'plugin-development\.html'/)
   assert.match(syncScript, /'plugin-development\.md'/)
-  assert.match(read('website/sitemap.xml'), /https:\/\/orcabox\.app\/plugin-development\.html/)
+  assert.match(read('website/sitemap.xml'), /https:\/\/garrygit888\.github\.io\/OrcaBox-Release\/plugin-development\.html/)
   assert.match(read('website/robots.txt'), /Allow: \/plugin-development\.html/)
 })
 
@@ -76,4 +76,24 @@ test('the guide covers shipped tools and keeps hidden FX features out', () => {
   assert.match(docs, /id="ai-canvas"/)
   assert.match(docs, /思维导图/)
   assert.match(docs, /DaVinci Resolve 工作流/)
+})
+
+test('the public site and its share previews resolve under the Pages project path', () => {
+  const base = 'https://garrygit888.github.io/OrcaBox-Release/'
+  const sitemap = read('website/sitemap.xml')
+  assert.ok(read('website/robots.txt').includes('Sitemap: ' + base + 'sitemap.xml'))
+  for (const file of ['', 'docs.html', 'plugin-development.html', 'releases.html']) {
+    const source = read('website/' + (file || 'index.html'))
+    const url = base + file
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), url)
+    assert.ok(source.includes('<link rel="canonical" href="' + url + '">'), url)
+    assert.ok(source.includes('<meta property="og:url" content="' + url + '">'), url)
+    assert.ok(source.includes('<meta property="og:image" content="' + base + 'assets/og-image.jpg">'))
+  }
+  for (const locale of ['zh-CN', 'en', 'ja', 'ko', 'ru', 'es', 'fr', 'de']) {
+    const href = base + (locale === 'zh-CN' ? '' : '?lang=' + locale)
+    const alternate = 'hreflang="' + locale + '" href="' + href + '"'
+    assert.ok(home.includes(alternate) && sitemap.includes(alternate), locale)
+  }
+  assert.ok(existsSync(resolve(root, 'website/assets/og-image.jpg')))
 })
