@@ -1,5 +1,5 @@
 // 在原来的文档地址上增强阅读体验。指南和版本记录始终读取发布文件。
-import { D, W } from './data.js'
+import { D, W } from './data.js?v=20261227'
 const originalPage = document.body.dataset.reader
 const bookFiles = {
   guide: 'docs.html',
@@ -104,7 +104,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css'
+  style.href = 'assets/site/main.css?v=20261227'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -1822,13 +1822,24 @@ function mount() {
     },
   })
   function pricing() {
+    // 按欧洲央行 2026-12-24 欧元参考汇率折算，固定展示，避免加载时价格跳动。
+    const locale = L[lang]
+    const [symbol, amount] = {
+      zh: ['¥', '69.9'],
+      ja: ['¥', '1,695'],
+      ko: ['₩', '13,969'],
+    }[locale] ?? ['US$', '10.47']
+    const yuan = locale === 'ja' ? 'CN¥' : '¥'
     id('prices').innerHTML = ['free', 'dev', 'pro']
       .map((k, i) => {
         const base = 'pricing.' + k + '.',
           key = (s) => base + s
         if (k === 'pro')
-          return `<article class="proPlan">${tag(key('name'), 'h3')}<div class="cost"><b>¥188</b> ${tag(key('per'))}</div><div class="proMark" aria-hidden="true"><img loading="lazy" alt="" src="${D['Micro-OInk']}"></div><div class="waiting">${line('Clock3', 'proPending')}</div></article>`
-        return `<article>${tag(key('name'), 'h3')}<div class="cost"><b>¥${i ? 88 : 0}</b> ${i ? tag(key('per')) : ''}</div><p>${T(key('desc'))}</p><ul>${[1, 2, 3, 4, 5, 6, 7].map((n) => `<li>${!i && n === 7 ? action('coffee', key('f7'), 'Heart', 'coffeeLink') : line('Check', key('f' + n))}</li>`).join('')}</ul>${action('jump', key('cta'), 'ArrowUpRight', 'btn', i ? 'developer' : 'download')}</article>`
+          return `<article class="proPlan">${tag(key('name'), 'h3')}<div class="cost"><b>${yuan}188</b> ${tag(key('per'))}</div><div class="proMark" aria-hidden="true"><img loading="lazy" alt="" src="${D['Micro-OInk']}"></div><div class="waiting">${line('Clock3', 'proPending')}</div></article>`
+        const cost = k === 'free'
+          ? `<div class="cost offer"><b>${symbol}0</b><span>${T(key('list'))} <del>${symbol}${amount}</del></span></div>`
+          : `<div class="cost"><b>${yuan}88</b> ${tag(key('per'))}</div>`
+        return `<article>${tag(key('name'), 'h3')}${cost}<p>${T(key('desc'))}</p><ul>${[1, 2, 3, 4, 5, 6, 7].map((n) => `<li>${!i && n === 7 ? action('coffee', key('f7'), 'Heart', 'coffeeLink') : line('Check', key('f' + n))}</li>`).join('')}</ul>${action('jump', key('cta'), 'ArrowUpRight', 'btn', i ? 'developer' : 'download')}</article>`
       })
       .join('')
     id('bio').innerHTML =

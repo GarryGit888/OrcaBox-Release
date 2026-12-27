@@ -3846,6 +3846,29 @@ em {
 .cost span {
   display: inline-block;
 }
+.prices .cost.offer {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .cost.offer b:where(:lang(en), :lang(ru), :lang(es), :lang(fr), :lang(de)) {
+    font-size: 36px;
+  }
+}
+.cost.offer span {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.cost.offer del {
+  display: block;
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-decoration-thickness: 0.08em;
+}
 .prices p,
 .prices li {
   font-size: 14px;
