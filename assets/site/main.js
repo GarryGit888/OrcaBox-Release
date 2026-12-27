@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=20261227-hero2'
+  const dataUrl = './data.js?v=e3ee7bbba3ea'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
@@ -108,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=20261227-hero2'
+  style.href = 'assets/site/main.css?v=fd438b4af699'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -1361,6 +1361,16 @@ function mount() {
     $('#shot img').src = D[feature]
     $('#shot img').alt = T(feature)
   }
+  // 等功能区接近视口再预取较大的产品原图，点击与放大复用同一份缓存。
+  const shotObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return
+    shotObserver.disconnect()
+    if (navigator.connection?.saveData) return
+    const img = new Image()
+    img.fetchPriority = 'low'
+    img.src = D.three
+  }, { rootMargin: '500px 0px' })
+  shotObserver.observe(id('shot'))
   id('tabs').onclick = (e) => {
     let b = e.target.closest('button')
     if (!b || b.dataset.feature === feature) return
@@ -1616,23 +1626,16 @@ function mount() {
   tick()
   const film = $('#flock video')
   let heroStarted = false
-  let filmReady = false
   function loadHero() {
     if (heroStarted) return
     heroStarted = true
     const images = $$('#flock img[data-preview], #folder img[data-preview]')
-    // 优先下载静帧。单张图片过慢也不能让视频永远等下去。
-    const timeout = setTimeout(enableFilm, 2500)
-    function enableFilm() {
-      clearTimeout(timeout)
-      if (filmReady) return
-      filmReady = true
-      syncFilm()
-    }
-    Promise.allSettled(images.map(upgradePreview)).then(enableFilm)
+    // 图片已从页面头部开始加载。视频使用同一个原生播放器，避免另发预取请求。
+    void Promise.allSettled(images.map(upgradePreview))
+    syncFilm()
   }
   function syncFilm(value = progress) {
-    if (!film || !filmReady) return
+    if (!film || !heroStarted) return
     if (value <= 0.08 && !document.hidden && !window.reading && !reduce.matches)
       film.play().catch(() => {})
     else film.pause()
@@ -2792,7 +2795,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   let glassLoad
   function loadGlassThumbs() {
     // 只有滚入演示区或滚动帖子后才需要浮栏采样。下载失败沿用原图绘制。
-    glassLoad ??= import('./thumbs.js?v=20261227-hero2')
+    glassLoad ??= import('./thumbs.js?v=57b76bf55a9a')
       .then(async ({ default: thumbs }) => {
         await Promise.allSettled(
           Object.entries(thumbs).map(async ([key, src]) => {
