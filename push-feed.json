@@ -47,10 +47,10 @@
         "peekTint": "rgba(166, 112, 24, 0.74)",
         "effectPreset": "fireworks",
         "logoOrnament": "sparkle",
-        "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/agent-docs-sonar.webp",
-        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/agent-docs-sonar.webp",
-        "lightImageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/sidebar-sea-light-v1.webp",
-        "lightFallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/sidebar-sea-light-v1.webp"
+        "imageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/new-year-2027-dark-v1.webp",
+        "fallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/new-year-2027-dark-v1.webp",
+        "lightImageUrl": "https://cnb.cool/garrykai/orcabox-release/-/git/raw/main/push-assets/new-year-2027-light-v1.webp",
+        "lightFallbackImageUrl": "https://raw.githubusercontent.com/GarryGit888/OrcaBox-Release/main/push-assets/new-year-2027-light-v1.webp"
       }
     },
     {
