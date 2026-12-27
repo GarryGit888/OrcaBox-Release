@@ -1233,6 +1233,22 @@ export const D = {
     screen8: 54,
   },
 }
+// 欧洲央行 2026-12-24 的欧元参考汇率。三档共用同一快照，切换语言无需联网。
+const ratesPerEuro = { CNY: 7.1433, USD: 1.0695, JPY: 173.21, KRW: 1427.52 }
+const currencyByLanguage = { zh: 'CNY', ja: 'JPY', ko: 'KRW' }
+
+export function getPlanPrices(language) {
+  const currency = currencyByLanguage[language] ?? 'USD'
+  const symbol = { CNY: '¥', USD: 'US$', JPY: '¥', KRW: '₩' }[currency]
+  const format = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: currency === 'USD' ? 2 : 0,
+    maximumFractionDigits: currency === 'USD' ? 2 : currency === 'CNY' ? 1 : 0,
+  })
+  const rate = ratesPerEuro[currency] / ratesPerEuro.CNY
+  const price = (yuan) => symbol + format.format(yuan * rate)
+  return { free: symbol + '0', list: price(69.9), dev: price(88), pro: price(188) }
+}
+
 export const W = {
   a: ['巨量', 'All your', '膨大な', '방대한', 'Все ваши', 'Todos tus', 'Tous vos', 'All deine'],
   b: ['素材', 'assets', '素材', '소재', 'файлы', 'recursos', 'fichiers', 'Medien'],
@@ -2666,14 +2682,14 @@ export const W = {
     '/ dauerhaft',
   ],
   'pricing.dev.desc': [
-    '¥88 一次买断 与开发者共建插件生态',
-    '¥88 one-time purchase — build the plugin ecosystem with the developer.',
-    '88人民元の買い切りで、開発者とプラグインエコシステムを一緒に育てる。',
-    '¥88 일회성 구매로 개발자와 함께 플러그인 생태계를 만들어 가세요.',
-    'Один платёж в размере 88 ¥ за участие в развитии плагинов',
-    'Pago único de 88 ¥ para colaborar en el desarrollo de complementos',
-    'Participez au développement des extensions pour un paiement unique de 88 ¥',
-    'Einmalig 88 ¥ zahlen und die Plugin-Entwicklung mitgestalten',
+    '{price} 一次买断，与开发者共建插件生态。',
+    'Pay {price} once and help build the plugin ecosystem with the developer.',
+    '{price} の買い切りで、開発者と一緒にプラグインのエコシステムを育てましょう。',
+    '{price}에 한 번 구매하고 개발자와 함께 플러그인 생태계를 만들어 가세요.',
+    'Внесите {price} один раз и участвуйте в развитии плагинов.',
+    'Haz un pago único de {price} y colabora en el desarrollo de complementos.',
+    'Participez au développement des extensions pour un paiement unique de {price}.',
+    'Zahle einmalig {price} und gestalte die Plugin-Entwicklung mit.',
   ],
   'pricing.dev.f1': [
     '软件本体永久使用',

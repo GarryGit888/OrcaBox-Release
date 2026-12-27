@@ -2,12 +2,30 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { resolve } from 'node:path'
+import { getPlanPrices, W } from './assets/site/data.js'
 
 const root = resolve(import.meta.dirname, '..')
 const read = (file) => readFileSync(resolve(root, file), 'utf8')
 const docs = read('website/docs.html')
 const home = read('website/index.html')
 const releases = read('website/releases.html')
+
+test('官网三档价格和开发伙伴说明随页面语言使用同一币种', () => {
+  const usd = { free: 'US$0', list: 'US$10.47', dev: 'US$13.18', pro: 'US$28.15' }
+  const expected = {
+    zh: { free: '¥0', list: '¥69.9', dev: '¥88', pro: '¥188' },
+    ja: { free: '¥0', list: '¥1,695', dev: '¥2,134', pro: '¥4,559' },
+    ko: { free: '₩0', list: '₩13,969', dev: '₩17,586', pro: '₩37,570' },
+  }
+  for (const [i, language] of ['zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr', 'de'].entries()) {
+    assert.deepEqual(getPlanPrices(language), expected[language] ?? usd, language)
+    const description = W['pricing.dev.desc'][i]
+    assert.match(description, /\{price\}/)
+    assert.doesNotMatch(description, /[¥₩$\d]|人民元/)
+  }
+  const pricing = home.split('id="prices"')[1].split('</section>')[0]
+  for (const amount of Object.values(expected.zh)) assert.ok(pricing.includes(`>${amount}<`))
+})
 
 test('the public guide has navigable, unique sections and substantive modules', () => {
   const sectionIds = [...docs.matchAll(/<section class="doc-section" id="([^"]+)"/g)].map((match) => match[1])

@@ -8234,7 +8234,10 @@ body:has(dialog[open]) {
   overflow-wrap: anywhere;
 }
 .prices .cost {
+  display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
+  gap: 4px 8px;
 }
 .prices .waiting {
   text-align: center;
