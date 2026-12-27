@@ -1,5 +1,5 @@
 // 在原来的文档地址上增强阅读体验。指南和版本记录始终读取发布文件。
-import { D, W, getPlanPrices } from './data.js?v=20261227-306b811'
+let D, W, getPlanPrices
 const originalPage = document.body.dataset.reader
 const bookFiles = {
   guide: 'docs.html',
@@ -97,6 +97,10 @@ function loadLibrary() {
     }))
 }
 async function start() {
+  // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
+  const dataUrl = './data.js?v=20261227-hero2'
+  const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
+  ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
     mount()
     return
@@ -104,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=20261227-306b811'
+  style.href = 'assets/site/main.css?v=20261227-hero2'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -149,7 +153,6 @@ function mount() {
     }
   }
 
-  ;('use strict')
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)],
     id = (k) => document.getElementById(k)
@@ -261,7 +264,6 @@ function mount() {
     slideTimer,
     ghost = null,
     drag = null,
-    playing = -1,
     player = null,
     audioCtx,
     hoverRAF,
@@ -443,7 +445,12 @@ function mount() {
           : id(dest).getBoundingClientRect().top + scrollY - 53
     window.scrollTo({ top: y, behavior: reduce.matches ? 'instant' : 'smooth' })
   }
-  $$('[data-go]').forEach((el) => (el.onclick = () => go(el.dataset.go)))
+  $$('[data-go]').forEach((el) => {
+    el.onclick = (event) => {
+      event.preventDefault()
+      go(el.dataset.go)
+    }
+  })
   $$('.home').forEach((el) => (el.onclick = () => go('home')))
   for (const k of ['theme', 'lang', 'hamb']) id(k).onclick = () => menu(k)
   document.addEventListener('click', (e) => {
@@ -484,6 +491,58 @@ function mount() {
     }
     return result
   }
+  // 先显示首屏内嵌的小图。原图解码完成后再切换，失败或断网时保留小图。
+  const glassThumbs = new Map()
+  for (const img of $$('img[data-preview]')) {
+    const key = img.dataset.preview
+    if (!glassThumbs.has(key)) {
+      const thumb = new Image()
+      thumb.src = img.src
+      glassThumbs.set(key, thumb)
+    }
+  }
+  const originals = new Map()
+  function loadOriginal(key, priority) {
+    if (!originals.has(key)) {
+      const img = new Image()
+      img.fetchPriority = priority
+      img.src = D[key]
+      const ready = img.decode().catch(async () => {
+        img.src = D[key] + '?retry=1'
+        await img.decode()
+      })
+      originals.set(key, ready.then(() => img.src))
+    }
+    return originals.get(key)
+  }
+  async function upgradePreview(img) {
+    const key = img.dataset.gridKey ?? img.dataset.preview
+    const src = await loadOriginal(key, img.closest('#fan') ? 'auto' : 'high')
+    img.src = src
+    const video = img.parentElement?.querySelector('video')
+    if (video && img.closest('#flock')) video.poster = src
+  }
+  // 浏览器原生懒加载会提前取回整个可滚动网格。仅观察临近视口的卡片，
+  // 允许过滤、重排、缩放和快速滚动随时改变当前需要的图片。
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      for (const { target: img, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        nearby.unobserve(img)
+        upgradePreview(img).catch(() => {
+          const thumb = glassThumbs.get(img.dataset.gridKey)
+          if (thumb) img.src = thumb.src
+        })
+      }
+    },
+    { rootMargin: '200px 0px', scrollMargin: '180px 0px' },
+  )
+  function observePicture(image, key) {
+    image.dataset.gridKey = key
+    const thumb = glassThumbs.get(String(key))
+    if (thumb) image.src = thumb.src
+    nearby.observe(image)
+  }
   function tile(a) {
     let el = document.createElement('div')
     el.className = 'tile'
@@ -492,7 +551,7 @@ function mount() {
     el.setAttribute('aria-label', a.name)
     el.title = a.name
     el.innerHTML =
-      pic(a) +
+      (a.type === 'audio' ? wave(a) : '<img alt="" draggable="false">') +
       badge(a) +
       '<small class="ext">' +
       a.name.split('.').pop().toUpperCase() +
@@ -504,10 +563,12 @@ function mount() {
       btn('add', 'Plus', 'add') +
       btn('open', 'Expand', 'detail', 'zoom')
     const image = el.querySelector('img')
-    if (a.type === 'image')
-      image.onload = () =>
-        (el.querySelector('.filename small').textContent =
-          image.naturalWidth + '×' + image.naturalHeight)
+    if (image) {
+      observePicture(image, a.key)
+      if (a.type === 'image') {
+        el.querySelector('.filename small').textContent = D.dimensions[a.key]?.join('×') ?? ''
+      }
+    }
     hoverMovie(el, a)
     return el
   }
@@ -561,14 +622,14 @@ function mount() {
     }
     p.hidden = false
     const variants = D.colors[a.key] || []
-    const img = nodes[a.i].querySelector('img')
+    const dimensions = D.dimensions[a.key]
     const dim =
       a.type === 'audio'
         ? '48 kHz · 2 ch'
         : a.type === 'video'
           ? '800 × 500 · 30 fps'
-          : img?.naturalWidth
-            ? img.naturalWidth + ' × ' + img.naturalHeight + ' px'
+          : dimensions
+            ? dimensions.join(' × ') + ' px'
             : ''
     const meta = a.type === 'image' ? D.sizes[a.key] + ' KB' : a.sec + ' s'
     p.innerHTML = `<button data-act="open" class="playart" aria-label="${T('detail')}">${pic(a)}<span class="overlay ${a.type === 'image' ? '' : 'always'}">${ic(a.type === 'image' ? 'Expand' : 'CirclePlay')}</span></button>
@@ -1248,7 +1309,11 @@ function mount() {
   }
   for (const a of photos) {
     const b = document.createElement('button')
-    b.innerHTML = pic(a)
+    const img = new Image()
+    img.alt = ''
+    img.draggable = false
+    observePicture(img, a.key)
+    b.append(img)
     b.setAttribute('aria-label', a.name)
     b.onclick = () => {
       if (!preventClick) openAsset(a.i)
@@ -1324,41 +1389,24 @@ function mount() {
   $('.outro').innerHTML = [19, 20, 14, 9]
     .map((k) => `<img alt="" loading="lazy" src="${D[k]}">`)
     .join('')
-  const layout = [
-    [0, 18, 25, 15.6, 0.74, -12],
-    [1, 4.5, 48, 17.5, 1.24, 10],
-    [6, 19.7, 68, 14, 0.66, -9],
-    [3, 4, 83, 14.4, 0.84, -16],
-    [9, 79.7, 23.5, 13.8, 0.86, 12],
-    [5, 97, 41, 18.1, 1.08, -10],
-    [2, 81.1, 63, 15.7, 0.72, 9],
-    [7, 96, 78.8, 14.6, 1.02, 14],
-  ]
-  const compact = [
-    [0, 14, 19, 25, 0.72, -13],
-    [1, 2, 33, 15.5, 1.35, 12],
-    [6, 9, 72, 22, 0.69, -9],
-    [3, -4, 84, 16, 0.95, -15],
-    [9, 78, 17.6, 18, 0.8, 14],
-    [5, 98, 33, 18, 1.2, -12],
-    [2, 88, 73, 24, 0.74, 10],
-    [7, 104, 85, 16, 0.96, 15],
-  ]
+  // 直接接管静态首帧中的按钮，不重建卡片或重新播放入场动画。
+  const floatEls = $$('#flock .loose')
   const heroMap = [1, 0, 5, 4, 2, 3, 6, 7]
-  const floatEls = layout.map(([i], n) => {
-    const a = assets[heroMap[n]],
-      el = document.createElement('div')
-    el.className = 'loose'
-    el.style.cssText = `--delay:${0.04 + ((n * 5) % 8) * 0.055}s;--offset:${-n * 1.45}s;--period:${3.8 + (n % 4) * 0.48}s`
-    el.innerHTML = `<div class="floatinner"><button aria-label="${a.name}" title="${a.name}">${pic(a)}${badge(a)}</button></div>`
-    const b = el.querySelector('button')
-    b.onclick = () => openAsset(a.i)
+  const placements = (prefix) =>
+    floatEls.map(({ style }) =>
+      ['x', 'y', 'w', 'ratio', 'angle'].map((key) => Number(style.getPropertyValue(prefix + key))),
+    )
+  const layout = placements('--')
+  const compact = placements('--m-')
+  floatEls.forEach((el, n) => {
+    const a = assets[heroMap[n]]
+    const button = el.querySelector('button')
+    button.onclick = () => openAsset(a.i)
     if (!originalPage && a.type === 'video' && !reduce.matches) {
-      const v = makeVideo(a)
-      b.appendChild(v)
+      const video = makeVideo(a)
+      video.poster = glassThumbs.get(a.key).src
+      button.append(video)
     }
-    id('flock').append(el)
-    return el
   })
   let lastCover,
     metrics,
@@ -1375,7 +1423,7 @@ function mount() {
     const win = station.offsetWidth,
       dx = station.offsetLeft
     const range = Math.max(1, id('landing').offsetHeight - height)
-    const items = (mobile() ? compact : layout).map(([i, x, y, w, ratio, rotation], n) => {
+    const items = (mobile() ? compact : layout).map(([x, y, w, ratio, rotation], n) => {
       const index = heroMap[n]
       let tile = nodes[index].isConnected
         ? nodes[index]
@@ -1431,7 +1479,7 @@ function mount() {
     const y = scrollY
     if (metrics && !dirty && progress === 1 && y >= metrics.range) return
     if (dirty) measure()
-    const { width, height, range, top, factor, win, dx, items } = metrics
+    const { height, range, top, factor, win, dx, items } = metrics
     const p = clamp(y / range)
     const natural =
       hue === null &&
@@ -1447,6 +1495,7 @@ function mount() {
     if (progress !== 1 && p === 1) window.warmGrid?.()
     progress = p
     stage.classList.toggle('parked', p >= 1)
+    if (p > 0.08) loadGlassThumbs()
     const staticView = reduce.matches,
       op = ease(clamp((p - 0.06) / 0.52)),
       k = staticView ? p : 1 - Math.pow(1 - clamp(p / 0.98), 1.45),
@@ -1480,6 +1529,7 @@ function mount() {
     }
     prompt.style.visibility = p > 0.14 ? 'hidden' : ''
     document.body.classList.toggle('scrolled', y > 36)
+    if (!stage.classList.contains('ready')) stage.classList.add('ready')
     if (p > 0.99) {
       flying.style.visibility = 'hidden'
       return
@@ -1499,7 +1549,7 @@ function mount() {
         sy = 1 - blend + (blend * q.h1 * scale) / q.h
       el.style.transform = `translate3d(${px - q.w / 2}px,${py - q.h / 2}px,0) rotate(${r * (1 - blend)}deg) scale(${sx},${sy})`
       el.style.opacity = staticView ? 1 - ease(clamp((p - 0.08) / 0.3)) : 1 - settling
-      el.firstChild.style.animationPlayState = p > 0.05 ? 'paused' : 'running'
+      el.firstElementChild.style.animationPlayState = p > 0.05 ? 'paused' : 'running'
     })
     if (Math.abs(mx - ux) + Math.abs(my - uy) > 0.003) tick()
   }
@@ -1565,15 +1615,31 @@ function mount() {
   zoom(0)
   tick()
   const film = $('#flock video')
+  let heroStarted = false
+  let filmReady = false
+  function loadHero() {
+    if (heroStarted) return
+    heroStarted = true
+    const images = $$('#flock img[data-preview], #folder img[data-preview]')
+    // 优先下载静帧。单张图片过慢也不能让视频永远等下去。
+    const timeout = setTimeout(enableFilm, 2500)
+    function enableFilm() {
+      clearTimeout(timeout)
+      if (filmReady) return
+      filmReady = true
+      syncFilm()
+    }
+    Promise.allSettled(images.map(upgradePreview)).then(enableFilm)
+  }
   function syncFilm(value = progress) {
-    if (!film || originalPage) return
+    if (!film || !filmReady) return
     if (value <= 0.08 && !document.hidden && !window.reading && !reduce.matches)
       film.play().catch(() => {})
     else film.pause()
   }
   document.addEventListener('visibilitychange', () => syncFilm())
   reduce.addEventListener('change', () => syncFilm())
-  syncFilm()
+  if (!originalPage) loadHero()
   document.body.classList.toggle('embedded', window.self !== window.top)
   stage.addEventListener('click', (event) => {
     if (progress > 0.54 && progress < 0.88 && event.target === stage) go('tour')
@@ -2722,13 +2788,27 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   const rootEl = document.documentElement
   rootEl.dataset.platform = document.body.classList.contains('windows') ? 'windows' : 'default'
   // 仅对浮栏覆盖的窄条做分级采样。透明度写入画布像素，避免浏览器忽略背景模糊上的渐变蒙版。
-  const barWatchers = new Map(),
-    glassThumbs = new Map()
-  for (const [key, src] of Object.entries(D.glassThumbs)) {
-    const thumb = new Image()
-    thumb.decoding = 'async'
-    thumb.src = src
-    glassThumbs.set(key, thumb)
+  const barWatchers = new Map()
+  let glassLoad
+  function loadGlassThumbs() {
+    // 只有滚入演示区或滚动帖子后才需要浮栏采样。下载失败沿用原图绘制。
+    glassLoad ??= import('./thumbs.js?v=20261227-hero2')
+      .then(async ({ default: thumbs }) => {
+        await Promise.allSettled(
+          Object.entries(thumbs).map(async ([key, src]) => {
+            const thumb = new Image()
+            thumb.src = src
+            await thumb.decode()
+            glassThumbs.set(key, thumb)
+          }),
+        )
+        for (const img of $$('img[data-grid-key]:not([src])')) {
+          const thumb = glassThumbs.get(img.dataset.gridKey)
+          if (thumb) img.src = thumb.src
+        }
+        barWatchers.forEach((watcher) => watcher.invalidate())
+      })
+      .catch(() => {})
   }
   function glassEdge(bar) {
     const posts = bar.id === 'postbar',
@@ -2946,6 +3026,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
         active = show
       }
       if (!show) return
+      loadGlassThumbs()
       const alpha = String(Math.min(1, y / 27))
       if (glass.style.getPropertyValue('--fade') !== alpha) glass.style.setProperty('--fade', alpha)
       if (invalid) measureGlass()
@@ -3023,8 +3104,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     }
   let trail = ['all'],
     step = 0,
-    folded = new Set(),
-    lastKind = 'all'
+    folded = new Set()
   window.trackFilter = () => {
     if (filter !== trail[step]) {
       trail = trail.slice(0, step + 1)
@@ -3105,7 +3185,8 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     fold: (k, b) => {
       const n = side.querySelector('[data-row="' + k + '"]'),
         hide = n.classList.toggle('off')
-      hide ? folded.add(k) : folded.delete(k)
+      if (hide) folded.add(k)
+      else folded.delete(k)
       n.inert = hide
       b.setAttribute('aria-expanded', !hide)
     },
@@ -3126,7 +3207,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     addfile: () => {
       pop(
         'demoAdd',
-        `<div class="examplegrid">${refs.map((key, i) => `<button data-ref="${key}"><img loading="lazy" src="${D[key]}" alt="">${T(key)}</button>`).join('')}</div>`,
+        `<div class="examplegrid">${refs.map((key) => `<button data-ref="${key}"><img loading="lazy" src="${D[key]}" alt="">${T(key)}</button>`).join('')}</div>`,
       )
       $$('.examplegrid button').forEach(
         (b) =>
@@ -3152,9 +3233,9 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     for (let i = 0; i < visible.length; i += columns) {
       const list = visible.slice(i, i + columns),
         ratios = list.map((a) => {
-          const im = nodes[a.i].querySelector('img')
+          const [width, height] = D.dimensions[a.key] ?? []
           return clamp(
-            im?.naturalWidth / im?.naturalHeight || 1.56,
+            width / height || 1.56,
             mobile() ? 0.8 : 0.67,
             mobile() ? 1.41 : 1.86,
           )
@@ -3246,8 +3327,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     D.plug.map((_, i) => ({ p: i })),
     docsTopics,
   ]
-  const statKeys = ['extCount', 'plugCount', 'topicCount'],
-    statIcons = ['FileStack', 'Puzzle', 'Layers']
+  const statKeys = ['extCount', 'plugCount', 'topicCount']
   let ranCount = false
   function nameFor(t) {
     return t.p != null ? T('plug' + t.p) : t.label
@@ -3525,7 +3605,6 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     logMonth = '',
     logPhrase = '',
     logLimit = 32,
-    activeDoc = '',
     docObserver
   const esc = (t) =>
     String(t ?? '').replace(
@@ -3560,7 +3639,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
       )
       .join('')
     id('readnav').innerHTML = books
-      .map((b, i) => bookLink(b, b, '', book === b ? 'active' : ''))
+      .map((b) => bookLink(b, b, '', book === b ? 'active' : ''))
       .join('')
   }
   function footer() {
@@ -3568,12 +3647,12 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     const sm = (i, title) =>
       `<a href="${D.social[i][0]}" target="_blank" rel="noopener noreferrer">${D.social[i][1] || `<img loading="lazy" class="github" alt="" src="${D.gh}">`}<span>${title}</span>${ic('ArrowUpRight')}</a>`
     id('foot').innerHTML = `<div class="footgrid">
- <div class="footmark"><button data-do="home" data-param="home"><img loading="lazy" data-logo="Micro" alt="OrcaBox"></button>${tag('sub', 'p')}<small>macOS　/　Windows</small></div>
+ <div class="footmark"><button data-do="home" data-param="home"><img loading="lazy" data-logo="Micro" alt="OrcaBox"></button>${tag('sub', 'p')}<small>macOS\u3000/\u3000Windows</small></div>
  <div>${tag('modules', 'h3')}${home('tour', 'tour')}${home('plugins', 'ecosystem')}${home('ai', 'ai')}${home('canvas', 'canvas')}${home('posts', 'posts')}</div>
  <div>${tag('docs', 'h3')}${books.map((b) => bookLink(b, b)).join('')}${home('faq', 'faq')}</div>
  <div>${tag('contactTitle', 'h3')}${home('nav.developer', 'developer')}${home('nav.pricing', 'pricing')}${action('wx', 'dev.wechat', 'MessageCircle')}${sm(1, T('afd'))}</div>
  <div>${tag('socials', 'h3')}${sm(0, 'GitHub')}${sm(2, 'X')}${sm(3, 'Bilibili')}${sm(4, T('dev.xhs'))}</div></div>
- <div class="footline"><span>© 2024–2026 OrcaBox　·　GarryKai</span>${bookLink('versions', 'currentVersion', 'History')}<span>v${D.current}</span>${action('top', 'toTop', 'ArrowUp', 'backtop')}</div>`
+ <div class="footline"><span>© 2024–2026 OrcaBox\u3000·\u3000GarryKai</span>${bookLink('versions', 'currentVersion', 'History')}<span>v${D.current}</span>${action('top', 'toTop', 'ArrowUp', 'backtop')}</div>`
     logos()
   }
   listen(id('foot'), {
@@ -3607,6 +3686,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   function changePage(path) {
     if (!path || !books.includes(path.split('/')[0])) {
       window.reading = false
+      loadHero()
       syncFilm()
       handbook.hidden = true
       id('homepage').hidden = false
@@ -3726,7 +3806,6 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
       ),
       d = all[pos],
       guide = book === 'guide'
-    activeDoc = d.id
     document.title = d.title + ' · OrcaBox'
     const nav = all
       .map(({ id, title }, n) => {
@@ -3820,7 +3899,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
             `<a href="releases.html#/versions/${v.version}" data-book="versions/${v.version}" class="${v.version === d.version ? 'selected' : ''}">v${v.version}<small>${v.date.slice(5)}</small></a>`,
         )
         .join('')
-    const labels = d.groups.map(([g, rows]) => ['change-' + g, T(g) + '　' + rows.length])
+    const labels = d.groups.map(([g, rows]) => ['change-' + g, T(g) + '\u3000' + rows.length])
     const body = `<div class="versionHero"><img loading="lazy" src="${D[9]}" alt=""><div><small>${d.version === D.current ? T('latest') + ' · ' : ''}${dateText(d.date)}</small><h1>v${d.version}</h1></div></div>
  <p class="verLead">${esc(summaryText(d))}</p>
  <div class="releaseActions">${d.links?.cnbRelease ? `<a class="btn small" href="${esc(d.links.cnbRelease)}" target="_blank" rel="noopener">${ic('Download')} CNB</a>` : ''}${d.url ? `<a class="btn small" target="_blank" rel="noopener" href="${esc(d.url)}">${line('ArrowUpRight', 'openRelease')}</a>` : ''}${bookLink('journal', 'journal', 'NotebookPen')}</div>${lang && !d.summaryI18n?.[L[lang]] ? tag('origLang', 'small') : ''}

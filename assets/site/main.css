@@ -267,6 +267,13 @@ nav {
 .brand img {
   height: 23px;
 }
+/* 恢复深色主题时，脚本加载前也显示对应的品牌字标。 */
+:root:not([data-theme='light'], [data-theme='pink']) [data-logo='Micro'][src$='MicroInk.svg'] {
+  content: url('media/MicroWhite.svg');
+}
+:root:not([data-theme='light'], [data-theme='pink']) [data-logo='Wordmark'][src$='WordmarkInk.svg'] {
+  content: url('media/WordmarkWhite.svg');
+}
 .scrolled .brand img {
   height: 20px;
 }
@@ -572,6 +579,44 @@ h1 > span:last-child {
   inset: 0;
   pointer-events: none;
   z-index: 3;
+}
+/* 首帧和滚动动画共用卡片上的位置参数。脚本接管时保留原节点与动画进度。 */
+.stage:not(.ready) .loose {
+  --start-w: calc(var(--w) * 1.057vw);
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: var(--start-w);
+  aspect-ratio: 1 / var(--ratio);
+  transform: translate(-50%, -50%) rotate(calc(var(--angle) * 1deg));
+}
+@media (max-width: 760px) {
+  .stage:not(.ready) .loose {
+    --start-w: calc(var(--m-w) * 1.023vw);
+    left: calc(var(--m-x) * 1%);
+    top: calc(var(--m-y) * 1%);
+    aspect-ratio: 1 / var(--m-ratio);
+    transform: translate(-50%, -50%) rotate(calc(var(--m-angle) * 1deg));
+  }
+}
+@media (aspect-ratio > 19/10) {
+  .stage:not(.ready) .loose {
+    width: min(var(--start-w), 31svh);
+  }
+}
+.static-home :is(#heroform, .quick, .intour, .navlinks button, .actions .icon),
+.static-home #homepage > section:not(#landing, #pricing, #developer, #download) {
+  display: none;
+}
+.stage:not(.ready) #station {
+  /* 保留测量尺寸，首帧计算出变换前不露出空窗口。 */
+  visibility: hidden;
+}
+.static-home #landing {
+  height: var(--vh);
+}
+.static-home .reveal {
+  opacity: 1;
+  transform: none;
 }
 .loose {
   position: absolute;
