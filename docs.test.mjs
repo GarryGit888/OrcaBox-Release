@@ -32,7 +32,7 @@ test('the homepage, release page, deployment and crawler all link to the guide',
   assert.match(home, /href="docs\.html" data-i18n="footer\.r1"/)
   assert.match(releases, /id="nav-docs" href="docs\.html"/)
   assert.match(read('website/Dockerfile.feedback'), /COPY website\/docs\.html \.\/docs\.html/)
-  assert.match(read('website/sitemap.xml'), /https:\/\/garrygit888\.github\.io\/OrcaBox-Release\/docs\.html/)
+  assert.match(read('website/sitemap.xml'), /https:\/\/orcabox\.app\/docs\.html/)
   assert.match(read('website/robots.txt'), /Allow: \/docs\.html/)
 })
 
@@ -49,7 +49,7 @@ test('the plugin developer guide is linked, deployed, and indexed', () => {
   assert.match(deployment, /COPY website\/plugin-development\.md/)
   assert.match(syncScript, /'plugin-development\.html'/)
   assert.match(syncScript, /'plugin-development\.md'/)
-  assert.match(read('website/sitemap.xml'), /https:\/\/garrygit888\.github\.io\/OrcaBox-Release\/plugin-development\.html/)
+  assert.match(read('website/sitemap.xml'), /https:\/\/orcabox\.app\/plugin-development\.html/)
   assert.match(read('website/robots.txt'), /Allow: \/plugin-development\.html/)
 })
 
@@ -78,8 +78,11 @@ test('the guide covers shipped tools and keeps hidden FX features out', () => {
   assert.match(docs, /DaVinci Resolve 工作流/)
 })
 
-test('the public site and its share previews resolve under the Pages project path', () => {
-  const base = 'https://garrygit888.github.io/OrcaBox-Release/'
+test('the public site and share previews use the configured Pages domain', () => {
+  const domain = read('website/CNAME').trim()
+  assert.equal(domain, 'orcabox.app')
+  assert.match(read('scripts/sync-release-repositories.mjs'), /'CNAME'/)
+  const base = `https://${domain}/`
   const sitemap = read('website/sitemap.xml')
   assert.ok(read('website/robots.txt').includes('Sitemap: ' + base + 'sitemap.xml'))
   for (const file of ['', 'docs.html', 'plugin-development.html', 'releases.html']) {

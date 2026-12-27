@@ -12,4 +12,4 @@ Disallow: /server.mjs
 Disallow: /*.test.mjs$
 Disallow: /Dockerfile.feedback
 
-Sitemap: https://garrygit888.github.io/OrcaBox-Release/sitemap.xml
+Sitemap: https://orcabox.app/sitemap.xml
