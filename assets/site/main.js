@@ -1,5 +1,5 @@
 // 在原来的文档地址上增强阅读体验。指南和版本记录始终读取发布文件。
-import { D, W, getPlanPrices } from './data.js?v=20261227-2'
+import { D, W, getPlanPrices } from './data.js?v=20261227-306b811'
 const originalPage = document.body.dataset.reader
 const bookFiles = {
   guide: 'docs.html',
@@ -104,7 +104,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=20261227-2'
+  style.href = 'assets/site/main.css?v=20261227-306b811'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
