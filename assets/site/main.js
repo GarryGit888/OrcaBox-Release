@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=e3ee7bbba3ea'
+  const dataUrl = './data.js?v=12e46ac90050'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {

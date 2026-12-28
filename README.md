@@ -43,9 +43,9 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 
 **Web asset capture**
 
-- **Network video downloader** — A standalone frosted-glass panel: batch-paste YouTube / Bilibili / Douyin / Xiaohongshu / Instagram links to download. Pick the resolution per card, land files in the system folder, a custom folder, or any source folder, and they join the library automatically. The download engine installs and verifies itself; resumable downloads, link re-resolution, and 4K original-quality downloads are supported.
-- **Xiaohongshu note import** — Paste a full note link and import every image and Live Photo in the note at once, with mobile and desktop resolution paths backing each other up.
-- **In-app account logins** — Sign in to Xiaohongshu / Douyin from Settings. Xiaohongshu imports save watermark-free originals and gain access to private notes; Douyin unlocks login-only videos and higher quality tiers. Credentials live in OrcaBox's own isolated partitions and never touch your system browser.
+- **Network video downloads** — Manage links, available resolutions, and destinations in a separate panel. Only download content you have permission to save, in line with the site's terms.
+- **Post bookmarks and imports** — Save a link for reference. When you preview or import a post, OrcaBox may automatically request related pages and media to read text, covers, and other details. File availability and quality vary by source and access rights.
+- **In-app sign-in** — Supported services can use your in-app session. Signing in does not grant permission to download, republish, or use content commercially.
 
 **AI organization & retrieval**
 
@@ -85,8 +85,8 @@ OrcaBox ships with a Plugin Center where capabilities are enabled around your wo
 
 | Plugin | What it does |
 | --- | --- |
-| Network video downloader | Batch-download YouTube / Bilibili / Douyin / Xiaohongshu / Instagram links in a standalone panel with resolution picking and resume support |
-| Pinterest visual search | Find visually similar images from any library image; masonry browsing, zoomable detail, boards and keyword search, downloads auto-sorted into board folders |
+| Network video downloads | Manage permitted downloads, quality options, and destinations |
+| Pinterest visual search | Use Pinterest to find similar images. Only send images you have permission to share. Check the source and permissions before saving. |
 | Song recognition | Multi-point sampling recognizes the music you are playing; results and cover art land in the library |
 | AI plugin builder | Generate custom plugins from natural language, with an API reference, code preview, and draft management |
 | Web capture | Drag web images and content straight into the library |
