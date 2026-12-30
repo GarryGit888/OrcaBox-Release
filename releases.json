@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "current": "1.5.21",
   "releases": [
     {
@@ -27,17 +27,17 @@
       "categories": {
         "features": [
           {
-            "text": "从 OrcaBox 设置安装收集器 2.0.26。即使系统限制读取浏览器配置，打开资产库后也能自动配对。",
+            "text": "从 OrcaBox 设置安装收集器 2.0.27。即使系统限制读取浏览器配置，打开资产库后也能自动配对。",
             "commit": "08c9823",
             "date": "2026-12-26",
             "i18n": {
-              "en": "Install the 2.0.26 extension in OrcaBox settings. It pairs when you open a library, even if the system restricts access to your browser profile.",
-              "ja": "OrcaBox の設定から拡張機能 2.0.26 をインストールしてください。ブラウザの設定を読み取れない場合も、ライブラリを開くと自動で接続します。",
-              "ko": "OrcaBox 설정에서 확장 프로그램 2.0.26를 설치하세요. 브라우저 프로필에 접근할 수 없어도 라이브러리를 열면 자동으로 연결됩니다.",
-              "ru": "Установите расширение 2.0.26 в настройках OrcaBox. Оно подключится при открытии библиотеки, даже если доступ к профилю браузера ограничен.",
-              "es": "Instala la extensión 2.0.26 desde los ajustes de OrcaBox. Se conecta al abrir la biblioteca incluso si el sistema restringe el acceso al perfil del navegador.",
-              "fr": "Installez l’extension 2.0.26 dans les réglages d’OrcaBox. Elle se connecte à l’ouverture de la bibliothèque, même si l’accès au profil du navigateur est limité.",
-              "de": "Installiere die Erweiterung 2.0.26 in den OrcaBox-Einstellungen. Beim Öffnen einer Bibliothek verbindet sie sich auch bei eingeschränktem Zugriff auf das Browserprofil."
+              "en": "Install the 2.0.27 extension in OrcaBox settings. It pairs when you open a library, even if the system restricts access to your browser profile.",
+              "ja": "OrcaBox の設定から拡張機能 2.0.27 をインストールしてください。ブラウザの設定を読み取れない場合も、ライブラリを開くと自動で接続します。",
+              "ko": "OrcaBox 설정에서 확장 프로그램 2.0.27를 설치하세요. 브라우저 프로필에 접근할 수 없어도 라이브러리를 열면 자동으로 연결됩니다.",
+              "ru": "Установите расширение 2.0.27 в настройках OrcaBox. Оно подключится при открытии библиотеки, даже если доступ к профилю браузера ограничен.",
+              "es": "Instala la extensión 2.0.27 desde los ajustes de OrcaBox. Se conecta al abrir la biblioteca incluso si el sistema restringe el acceso al perfil del navegador.",
+              "fr": "Installez l’extension 2.0.27 dans les réglages d’OrcaBox. Elle se connecte à l’ouverture de la bibliothèque, même si l’accès au profil du navigateur est limité.",
+              "de": "Installiere die Erweiterung 2.0.27 in den OrcaBox-Einstellungen. Beim Öffnen einer Bibliothek verbindet sie sich auch bei eingeschränktem Zugriff auf das Browserprofil."
             }
           }
         ],
@@ -85,7 +85,7 @@
         "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64-mac.zip",
         "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Setup.exe",
         "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Portable.exe",
-        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-Chrome-Extension-2.0.26.zip"
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-Chrome-Extension-2.0.27.zip"
       },
       "windowsVersion": "1.5.21"
     },
