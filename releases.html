@@ -636,8 +636,8 @@
     }
   </script>
   <style>html[data-opening] body{visibility:hidden}</style>
-  <link rel="modulepreload" href="assets/site/data.js?v=12e46ac90050">
-  <script type="module" src="assets/site/main.js?v=113b576506b6" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
+  <link rel="modulepreload" href="assets/site/data.js?v=64e3f03f266d">
+  <script type="module" src="assets/site/main.js?v=a2b4db11c633" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
 </head>
 <body data-reader="versions">
   <header class="nav">
@@ -971,9 +971,8 @@
       return publicLinks
         .map(([key, fallbackLabel, primary]) => {
           const label = d.actionLinks[key] || fallbackLabel
-          const versionedLabel = release.windowsVersion && key.startsWith('windows')
-            ? `${label} (v${release.windowsVersion})`
-            : label
+          const platformVersion = key.startsWith('windows') ? release.windowsVersion : key.startsWith('mac') ? release.macVersion : undefined
+          const versionedLabel = platformVersion ? `${label} (v${platformVersion})` : label
           return actionLink(links[key], versionedLabel, primary)
         })
         .filter(Boolean)
@@ -985,9 +984,8 @@
       return historyLinkKeys
         .map(([key, fallbackLabel]) => {
           const label = d.historyLinks[key] || fallbackLabel
-          const versionedLabel = release.windowsVersion && key.startsWith('windows')
-            ? `${label} (v${release.windowsVersion})`
-            : label
+          const platformVersion = key.startsWith('windows') ? release.windowsVersion : key.startsWith('mac') ? release.macVersion : undefined
+          const versionedLabel = platformVersion ? `${label} (v${platformVersion})` : label
           return textLink(links[key], versionedLabel)
         })
         .filter(Boolean)
@@ -1130,7 +1128,7 @@
     applyLang(currentLang)
     applyTheme(document.documentElement.dataset.theme || 'dark', false)
 
-    fetch('releases.json?v=1.5.21-collector-2.0.27', { cache: 'no-store' })
+    fetch('releases.json?v=1.5.22', { cache: 'no-store' })
       .then((response) => response.json())
       .then((data) => {
         releasesData = Array.isArray(data.releases) ? data.releases : []

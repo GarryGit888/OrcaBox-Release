@@ -9,8 +9,8 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-2B2F38?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/Release-v1.5.21-7C6FF7?style=flat-square" alt="Version 1.5.21"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">Website</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.21">CNB Download</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21">GitHub Download</a> · <a href="./docs/release-notes/OrcaBox-1.5.21-Release-Notes.EN.md">Release Notes</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">Feedback</a></p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-v1.5.22-7C6FF7?style=flat-square" alt="Windows 1.5.22"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">Website</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.22">CNB Download</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22">GitHub Download</a> · <a href="./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md">Release Notes</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/issues">Feedback</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox local asset library">
@@ -38,6 +38,8 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 - Desktop support for Apple Silicon, Intel Mac, and Windows x64.
 
 ## Recent Releases Highlights
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Right-click assets to copy the original files, save them as a ZIP, or let devices on the same network scan a QR code to download them.
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.EN.md) · 1.5.21 fixes connection issues with the browser extension and explains how to read posts side by side and customize the floating toolbar.
 
@@ -125,7 +127,7 @@ Capabilities vary by format, operating system, and local media runtime. Video pr
 | --- | --- | --- |
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21) |
-| Windows x64 1.5.21 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21) |
+| Windows x64 1.5.22 | [NSIS installer](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22) |
 
 See the [one-line installation commands](./install/README.md) for macOS and Windows x64 (instructions currently in Chinese).
 

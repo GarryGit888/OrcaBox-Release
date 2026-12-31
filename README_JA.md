@@ -9,8 +9,8 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-7C6FF7?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-2B2F38?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/Release-v1.5.21-7C6FF7?style=flat-square" alt="Version 1.5.21"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.21">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.5.21-Release-Notes.JA.md">リリースノート</a></p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-v1.5.22-7C6FF7?style=flat-square" alt="Windows 1.5.22"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">公式サイト</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.22">CNB ダウンロード</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22">GitHub ダウンロード</a> · <a href="./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md">リリースノート</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox ローカル素材ライブラリ">
@@ -38,6 +38,8 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 - Apple Silicon、Intel Mac、Windows x64 に対応します。
 
 ## 最近のハイライト
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · 素材を右クリックして原本をコピーしたり、ZIP にまとめたり、同じネットワーク上の端末から QR コードでダウンロードしたりできます。
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.JA.md) · 1.5.21 ではブラウザ拡張機能の接続不具合を修正し、投稿の分割表示とフローティングツールバーの使い方を追加しました。
 
@@ -85,7 +87,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 | macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg) |
 | macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg) |
 
-Windows x64 1.5.21 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-win-x64-Portable.exe) を利用できます。
+Windows x64 1.5.22 は [NSIS インストーラー](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe) または [ポータブル版](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe) を利用できます。
 
 ## 使用言語と技術スタック
 

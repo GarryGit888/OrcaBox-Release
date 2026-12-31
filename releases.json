@@ -1,7 +1,89 @@
 {
   "updatedAt": "2026-12-30",
-  "current": "1.5.21",
+  "current": "1.5.22",
   "releases": [
+    {
+      "version": "1.5.22",
+      "displayVersion": "1.5.22",
+      "date": "2026-12-31",
+      "tag": "v1.5.22",
+      "title": "OrcaBox 1.5.22 · Windows",
+      "summary": "右键打开共享面板，复制原文件、打包 ZIP，或让同一局域网的设备扫码下载。",
+      "summaryI18n": {
+        "en": "Right-click assets to copy the original files, save them as a ZIP, or let devices on the same network scan a QR code to download them.",
+        "ja": "素材を右クリックして原本をコピーしたり、ZIP にまとめたり、同じネットワーク上の端末から QR コードでダウンロードしたりできます。",
+        "ko": "소재를 마우스 오른쪽 버튼으로 클릭해 원본을 복사하거나 ZIP으로 저장할 수 있습니다. 같은 네트워크의 기기에서는 QR 코드를 스캔해 다운로드할 수 있습니다.",
+        "ru": "Через контекстное меню можно копировать оригиналы, сохранять их в ZIP или скачивать по QR-коду с устройства в той же сети.",
+        "es": "Haz clic derecho en los archivos para copiar los originales, guardarlos en un ZIP o descargarlos mediante un código QR desde otro dispositivo de la misma red.",
+        "fr": "Faites un clic droit sur les fichiers pour copier les originaux, les enregistrer dans un ZIP ou les télécharger par code QR depuis un appareil du même réseau.",
+        "de": "Per Rechtsklick lassen sich Originaldateien kopieren, als ZIP speichern oder über einen QR-Code auf Geräten im selben Netzwerk herunterladen."
+      },
+      "categories": {
+        "features": [
+          {
+            "text": "右键打开共享面板，复制原文件、打包 ZIP，或让同一局域网的设备扫码下载。",
+            "commit": "805e7b17",
+            "date": "2026-12-31",
+            "i18n": {
+              "en": "Right-click assets to copy the original files, save them as a ZIP, or let devices on the same network scan a QR code to download them.",
+              "ja": "素材を右クリックして原本をコピーしたり、ZIP にまとめたり、同じネットワーク上の端末から QR コードでダウンロードしたりできます。",
+              "ko": "소재를 마우스 오른쪽 버튼으로 클릭해 원본을 복사하거나 ZIP으로 저장할 수 있습니다. 같은 네트워크의 기기에서는 QR 코드를 스캔해 다운로드할 수 있습니다.",
+              "ru": "Через контекстное меню можно копировать оригиналы, сохранять их в ZIP или скачивать по QR-коду с устройства в той же сети.",
+              "es": "Haz clic derecho en los archivos para copiar los originales, guardarlos en un ZIP o descargarlos mediante un código QR desde otro dispositivo de la misma red.",
+              "fr": "Faites un clic droit sur les fichiers pour copier les originaux, les enregistrer dans un ZIP ou les télécharger par code QR depuis un appareil du même réseau.",
+              "de": "Per Rechtsklick lassen sich Originaldateien kopieren, als ZIP speichern oder über einen QR-Code auf Geräten im selben Netzwerk herunterladen."
+            }
+          }
+        ],
+        "improvements": [
+          {
+            "text": "加快大尺寸 PSD 的首次预览，改善大素材库启动、滚动和分页。",
+            "commit": "67cf360c",
+            "date": "2026-12-31",
+            "i18n": {
+              "en": "Large PSD files open faster for the first time, and large libraries start, scroll and load pages more smoothly.",
+              "ja": "大きな PSD の初回プレビューを高速化し、大規模ライブラリの起動、スクロール、ページ読み込みを改善しました。",
+              "ko": "대용량 PSD의 첫 미리보기가 빨라지고, 큰 라이브러리의 시작, 스크롤, 페이지 로딩이 부드러워졌습니다.",
+              "ru": "Большие PSD быстрее открываются при первом просмотре. Улучшены запуск, прокрутка и подгрузка страниц в больших библиотеках.",
+              "es": "Los PSD grandes se abren antes la primera vez. También se agilizan el inicio, el desplazamiento y la carga de páginas en bibliotecas grandes.",
+              "fr": "Les gros fichiers PSD s’ouvrent plus vite au premier aperçu. Le démarrage, le défilement et le chargement des pages sont plus fluides dans les grandes bibliothèques.",
+              "de": "Große PSD-Dateien öffnen sich bei der ersten Vorschau schneller. Start, Scrollen und das Nachladen von Seiten in großen Bibliotheken laufen flüssiger."
+            }
+          }
+        ],
+        "fixes": [
+          {
+            "text": "Windows 优化了 PSD 缩略图和合成预览的回退处理，并修复「在其他应用中打开」无法找到部分已注册应用的问题。",
+            "commit": "993cb73a",
+            "date": "2026-12-31",
+            "i18n": {
+              "en": "Windows now handles fallback thumbnails and composite previews for PSD files more reliably. Open With also finds more registered apps.",
+              "ja": "Windows で PSD のサムネイルと合成プレビューの代替処理を改善しました。「別のアプリで開く」に表示されなかった一部の登録済みアプリにも対応しました。",
+              "ko": "Windows에서 PSD 썸네일과 합성 미리보기를 표시하는 대체 처리를 개선했습니다. 일부 등록된 앱이 ‘다른 앱으로 열기’에 표시되지 않던 문제도 해결했습니다.",
+              "ru": "В Windows улучшено отображение резервных миниатюр и сведённых превью PSD. Меню «Открыть с помощью» теперь находит больше зарегистрированных приложений.",
+              "es": "Windows gestiona mejor las miniaturas alternativas y las vistas compuestas de PSD. «Abrir con» también detecta más aplicaciones registradas.",
+              "fr": "Sous Windows, les vignettes de secours et les aperçus composites des PSD sont plus fiables. « Ouvrir avec » détecte aussi davantage d’applications enregistrées.",
+              "de": "Windows zeigt Ersatzminiaturen und zusammengesetzte PSD-Vorschauen zuverlässiger an. Außerdem findet „Öffnen mit“ mehr registrierte Anwendungen."
+            }
+          }
+        ],
+        "engineering": []
+      },
+      "changedAreas": [],
+      "links": {
+        "cnbRelease": "https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.22",
+        "githubRelease": "https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22",
+        "macArm64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg",
+        "macX64Dmg": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg",
+        "macArm64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64-mac.zip",
+        "macX64Zip": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64-mac.zip",
+        "windowsInstaller": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe",
+        "windowsPortable": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe",
+        "browserExtension": "https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-Chrome-Extension-2.0.27.zip"
+      },
+      "windowsVersion": "1.5.22",
+      "macVersion": "1.5.21"
+    },
     {
       "version": "1.5.21",
       "displayVersion": "1.5.21",

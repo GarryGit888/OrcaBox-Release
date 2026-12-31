@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 
 # 固定正式发行版本及校验值；发布新版本时一并更新。
-$version = '1.5.21'
-$expected = '8b793ceb46a6f74a1882d9df11cdc04766fa2a71f6e44922ab6679097412dd22'
+$version = '1.5.22'
+$expected = 'f3831bd8bc3898056048765349dea073f52cb33c7b071935da5f961f0d7fad9a'
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64' -or $env:PROCESSOR_ARCHITECTURE -eq 'ARM64') {
   throw '仅支持 Windows x64。'
 }

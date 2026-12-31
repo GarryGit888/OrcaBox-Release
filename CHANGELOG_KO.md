@@ -1,6 +1,10 @@
 # 릴리스 노트
 
 
+## 1.5.22 - 2026-12-31
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · 소재를 마우스 오른쪽 버튼으로 클릭해 원본을 복사하거나 ZIP으로 저장할 수 있습니다. 같은 네트워크의 기기에서는 QR 코드를 스캔해 다운로드할 수 있습니다.
+
 ## 1.5.21 - 2026-12-26
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.KO.md) · 1.5.21에서는 브라우저 확장 프로그램의 연결 문제를 해결하고 게시물 분할 보기와 플로팅 도구 모음의 사용법을 추가했습니다.

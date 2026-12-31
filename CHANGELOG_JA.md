@@ -1,6 +1,10 @@
 # リリースノート
 
 
+## 1.5.22 - 2026-12-31
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · 素材を右クリックして原本をコピーしたり、ZIP にまとめたり、同じネットワーク上の端末から QR コードでダウンロードしたりできます。
+
 ## 1.5.21 - 2026-12-26
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.JA.md) · 1.5.21 ではブラウザ拡張機能の接続不具合を修正し、投稿の分割表示とフローティングツールバーの使い方を追加しました。

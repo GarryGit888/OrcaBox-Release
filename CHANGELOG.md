@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.5.22 - 2026-12-31
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 右键打开共享面板，复制原文件、打包 ZIP，或让同一局域网的设备扫码下载。
+
 ## 1.5.21 - 2026-12-26
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.md) · 1.5.21 修复了浏览器收集器无法连接的问题，并补充了帖子分栏阅读和悬浮顶栏的使用说明。

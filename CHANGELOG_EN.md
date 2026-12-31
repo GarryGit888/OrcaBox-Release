@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.5.22 - 2026-12-31
+
+[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Right-click assets to copy the original files, save them as a ZIP, or let devices on the same network scan a QR code to download them.
+
 ## 1.5.21 - 2026-12-26
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.EN.md) · 1.5.21 fixes connection issues with the browser extension and explains how to read posts side by side and customize the floating toolbar.
