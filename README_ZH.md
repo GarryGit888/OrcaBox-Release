@@ -45,7 +45,7 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 近期重磅更新
 
-[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 现在可以按项目整理画布，邀请同事在局域网内协作，再用画框演示方案。素材库新增局域网扫码共享，智能抠图有了独立工作台，搜索、文档阅读、3D 预览和备份恢复也有改进。
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.md) · 1.5.21 修复了浏览器收集器无法连接的问题，并补充了帖子分栏阅读和悬浮顶栏的使用说明。
 

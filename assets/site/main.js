@@ -3607,7 +3607,6 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     logKind = 'any',
     logMonth = '',
     logPhrase = '',
-    logLimit = 32,
     docObserver
   const esc = (t) =>
     String(t ?? '').replace(
@@ -3630,6 +3629,9 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
       ),
     )
     .sort((a, b) => b.date.localeCompare(a.date))
+  // 首次打开或重置筛选时完整展示当前版本，旧记录仍可分页查看。
+  const initialLogLimit = Math.max(32, releaseLogs.filter((row) => row.version === D.current).length)
+  let logLimit = initialLogLimit
   const months = [...new Set(releaseLogs.map((r) => r.date.slice(0, 7)))]
   function bookLink(path, label, icon = '', cls = '') {
     return `<a class="booklink ${cls}" href="${bookUrl(path)}" data-book="${path}">${icon ? ic(icon) : ''}${tag(label)}</a>`
@@ -3720,7 +3722,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     ;[book, key = '', entry = ''] = path.split('/')
     if (book === 'journal') {
       logMonth = months.includes(key) ? key : ''
-      logLimit = 32
+      logLimit = initialLogLimit
     }
     chapterLinks()
     renderBook()
@@ -3939,7 +3941,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     id('logQuery').value = logPhrase
     id('logQuery').oninput = (e) => {
       logPhrase = e.target.value
-      logLimit = 32
+      logLimit = initialLogLimit
       showEntries()
     }
     showEntries()
@@ -3990,7 +3992,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     },
     showKind: (k) => {
       logKind = k
-      logLimit = 32
+      logLimit = initialLogLimit
       showEntries()
       flash(id('entries'))
     },

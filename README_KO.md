@@ -39,7 +39,7 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 ## 최근 주요 업데이트
 
-[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · Mac 또는 Windows에서 소재를 우클릭하고 공유 메뉴에서 로컬 네트워크 공유를 선택하세요. 같은 네트워크의 기기로 QR 코드를 스캔하면 원본을 내려받을 수 있습니다.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · 캔버스에서 프로젝트를 정리하고 함께 편집하거나 발표할 수 있습니다. QR 코드 공유와 전용 배경 제거 작업 공간을 추가하고 검색, 문서 읽기, 3D 미리보기와 백업을 개선했습니다.
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.KO.md) · 1.5.21에서는 브라우저 확장 프로그램의 연결 문제를 해결하고 게시물 분할 보기와 플로팅 도구 모음의 사용법을 추가했습니다.
 

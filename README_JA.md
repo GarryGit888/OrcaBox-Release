@@ -39,7 +39,7 @@ OrcaBox は映像編集者、デザイナー、モーションアーティスト
 
 ## 最近のハイライト
 
-[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · Mac または Windows で素材を右クリックし、共有メニューから LAN 共有を選びます。同じネットワークの端末で QR コードを読み取ると元のファイルをダウンロードできます。
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · キャンバスでプロジェクト管理、共同作業、発表ができます。QR コードでの素材共有と切り抜き専用画面を追加し、検索、文書閲覧、3D プレビュー、バックアップを改善しました。
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.JA.md) · 1.5.21 ではブラウザ拡張機能の接続不具合を修正し、投稿の分割表示とフローティングツールバーの使い方を追加しました。
 

@@ -118,3 +118,27 @@ test('the public site and share previews use the configured Pages domain', () =>
   }
   assert.ok(existsSync(resolve(root, 'website/assets/og-image.jpg')))
 })
+
+test('1.5.22 的版本详情与开发日志保留各模块更新、日期和八种语言', () => {
+  const { releases } = JSON.parse(read('website/releases.json'))
+  const version = releases.find((release) => release.version === '1.5.22')
+  const languages = ['de', 'en', 'es', 'fr', 'ja', 'ko', 'ru']
+  const { features, improvements, fixes } = version.categories
+  const rows = [...features, ...improvements, ...fixes]
+  assert.deepEqual(Object.keys(version.summaryI18n).sort(), languages)
+  for (const row of rows) {
+    assert.match(row.date, /^2026-12-(26|27|28|29|30|31)$/)
+    assert.deepEqual(Object.keys(row.i18n).sort(), languages)
+    assert.ok([row.text, ...Object.values(row.i18n)].every((value) => value.trim()))
+    assert.equal(new Set([row.text, ...Object.values(row.i18n)]).size, 8)
+  }
+  const content = (list) => list.map((row) => row.text).join('\n')
+  for (const topic of ['扫码共享', '智能抠图', '备份', '思维导图', '局域网协作', '智能文件夹', '3D', 'PDF']) {
+    assert.ok(content(features).includes(topic), topic)
+  }
+  assert.match(content(improvements), /字体/)
+  assert.match(content(fixes), /GIF/)
+  for (const id of ['canvas-collaboration', 'canvas-projects', 'smart-cutout-workbench', 'browse-floating-info']) {
+    assert.ok(docs.includes('id="' + id + '"'), id)
+  }
+})

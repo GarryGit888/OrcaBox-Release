@@ -39,7 +39,7 @@ OrcaBox is built for editors, designers, motion artists, photographers, and crea
 
 ## Recent Releases Highlights
 
-[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · On Mac or Windows, right-click assets and choose Share → Share via QR code on LAN. Scan the code on the same network to download the originals.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Organize projects, collaborate and present on the canvas. Share originals by QR code, refine cutouts in a dedicated workspace and explore improvements to search, documents, 3D previews and backups.
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.EN.md) · 1.5.21 fixes connection issues with the browser extension and explains how to read posts side by side and customize the floating toolbar.
 

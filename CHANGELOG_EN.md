@@ -3,7 +3,7 @@
 
 ## 1.5.22 - 2026-12-31
 
-[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · On Mac or Windows, right-click assets and choose Share → Share via QR code on LAN. Scan the code on the same network to download the originals.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Organize projects, collaborate and present on the canvas. Share originals by QR code, refine cutouts in a dedicated workspace and explore improvements to search, documents, 3D previews and backups.
 
 ## 1.5.21 - 2026-12-26
 

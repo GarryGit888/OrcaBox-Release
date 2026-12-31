@@ -8,21 +8,21 @@
       "date": "2026-12-31",
       "tag": "v1.5.22",
       "title": "OrcaBox 1.5.22",
-      "summary": "在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。",
+      "summary": "现在可以按项目整理画布，邀请同事在局域网内协作，再用画框演示方案。素材库新增局域网扫码共享，智能抠图有了独立工作台，搜索、文档阅读、3D 预览和备份恢复也有改进。",
       "summaryI18n": {
-        "en": "On Mac or Windows, right-click assets and choose Share → Share via QR code on LAN. Scan the code on the same network to download the originals.",
-        "ja": "Mac または Windows で素材を右クリックし、共有メニューから LAN 共有を選びます。同じネットワークの端末で QR コードを読み取ると元のファイルをダウンロードできます。",
-        "ko": "Mac 또는 Windows에서 소재를 우클릭하고 공유 메뉴에서 로컬 네트워크 공유를 선택하세요. 같은 네트워크의 기기로 QR 코드를 스캔하면 원본을 내려받을 수 있습니다.",
-        "ru": "На Mac или в Windows щёлкните по файлам правой кнопкой и выберите обмен по локальной сети в меню общего доступа. Отсканируйте QR-код на устройстве в той же сети, чтобы скачать оригиналы.",
-        "es": "En Mac o Windows, haz clic derecho en los archivos y elige la opción de red local en Compartir. Escanea el código QR desde otro dispositivo de la misma red para descargar los originales.",
-        "fr": "Sur Mac ou Windows, faites un clic droit sur les fichiers et choisissez le partage en réseau local dans le menu Partager. Scannez le code QR depuis un appareil du même réseau pour télécharger les originaux.",
-        "de": "Klicke auf dem Mac oder unter Windows mit der rechten Maustaste auf die Dateien und wähle im Menü „Teilen“ die LAN-Freigabe. Scanne den QR-Code im selben Netzwerk, um die Originale herunterzuladen."
+        "en": "Organize projects, collaborate and present on the canvas. Share originals by QR code, refine cutouts in a dedicated workspace and explore improvements to search, documents, 3D previews and backups.",
+        "ja": "キャンバスでプロジェクト管理、共同作業、発表ができます。QR コードでの素材共有と切り抜き専用画面を追加し、検索、文書閲覧、3D プレビュー、バックアップを改善しました。",
+        "ko": "캔버스에서 프로젝트를 정리하고 함께 편집하거나 발표할 수 있습니다. QR 코드 공유와 전용 배경 제거 작업 공간을 추가하고 검색, 문서 읽기, 3D 미리보기와 백업을 개선했습니다.",
+        "ru": "На холсте теперь можно вести проекты, работать вместе и проводить презентации. Добавлены обмен по QR-коду и отдельное окно удаления фона. Улучшены поиск, чтение документов, просмотр 3D и резервное копирование.",
+        "es": "Organiza proyectos, colabora y presenta desde el lienzo. Comparte originales por QR y recorta fondos en un espacio propio. También mejoran la búsqueda, la lectura, la vista 3D y las copias de seguridad.",
+        "fr": "Organisez vos projets, collaborez et présentez vos idées sur le canevas. Partagez les originaux par code QR et détourez vos images dans un espace dédié. La recherche, la lecture, la 3D et les sauvegardes évoluent aussi.",
+        "de": "Projekte auf der Leinwand organisieren, gemeinsam bearbeiten und präsentieren. Neu sind die Freigabe per QR-Code und ein eigener Arbeitsbereich zum Freistellen. Auch Suche, Dokumentansicht, 3D-Vorschau und Sicherungen wurden verbessert."
       },
       "categories": {
         "features": [
           {
-            "text": "在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。 可设置六位访问码和有效期，关闭面板即停止共享。两端都保留系统共享，Windows 还可复制原文件或另存为 ZIP。",
-            "commit": "805e7b17",
+            "text": "在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。可设置六位访问码和有效期，关闭面板即停止共享。两端都保留系统共享，Windows 还可复制原文件或另存为 ZIP。",
+            "commit": "ea95e47e",
             "date": "2026-12-31",
             "i18n": {
               "en": "On Mac or Windows, right-click assets and choose Share → Share via QR code on LAN. Scan the code on the same network to download the originals. Set a six-digit code and an expiry time. Closing the panel stops sharing. Both platforms offer system sharing. Windows also lets you copy originals or create a ZIP archive.",
@@ -33,37 +33,681 @@
               "fr": "Sur Mac ou Windows, faites un clic droit sur les fichiers et choisissez le partage en réseau local dans le menu Partager. Scannez le code QR depuis un appareil du même réseau pour télécharger les originaux. Vous pouvez définir un code à six chiffres et une durée de validité. Fermer le panneau met fin au partage. Le partage système reste disponible sur les deux plateformes. Sous Windows, vous pouvez aussi copier les originaux ou créer une archive ZIP.",
               "de": "Klicke auf dem Mac oder unter Windows mit der rechten Maustaste auf die Dateien und wähle im Menü „Teilen“ die LAN-Freigabe. Scanne den QR-Code im selben Netzwerk, um die Originale herunterzuladen. Lege einen sechsstelligen Code und die Gültigkeitsdauer fest. Beim Schließen des Fensters endet die Freigabe. Auf beiden Plattformen kannst du das Teilen-Menü des Systems nutzen. Unter Windows kannst du auch Originale kopieren oder ein ZIP-Archiv erstellen."
             }
+          },
+          {
+            "text": "智能抠图有了独立工作台。多选静态图片后逐张切换，分屏对照原图，调节阈值和羽化，用保留或擦除笔刷修边，再创建透明 PNG 副本。",
+            "commit": "09268533",
+            "date": "2026-12-31",
+            "i18n": {
+              "en": "Smart Cutout now has its own window. Switch between selected images, compare in split view, adjust threshold and feathering, refine edges with brushes and save a transparent PNG copy.",
+              "ja": "切り抜き専用画面で複数の静止画を切り替え、分割表示で原画と比較できます。しきい値やぼかし、ブラシで輪郭を調整し、透過 PNG のコピーを保存できます。",
+              "ko": "전용 배경 제거 창에서 선택한 사진을 한 장씩 전환하고 분할 화면으로 원본과 비교하세요. 임계값, 페더링과 브러시로 가장자리를 다듬어 투명 PNG 사본을 저장할 수 있습니다.",
+              "ru": "В отдельном окне удаления фона переключайтесь между снимками и сравнивайте результат с оригиналом. Настройте порог и растушёвку, уточните края кистью и сохраните копию в PNG с прозрачностью.",
+              "es": "El recorte inteligente tiene ventana propia. Alterna entre imágenes, compara con el original en pantalla dividida, ajusta el umbral y el difuminado, retoca los bordes y guarda una copia PNG transparente.",
+              "fr": "Le détourage dispose de sa propre fenêtre. Passez d’une image à l’autre, comparez avec l’original en vue scindée, ajustez le seuil et le contour progressif, puis affinez au pinceau et enregistrez une copie PNG transparente.",
+              "de": "Im eigenen Fenster zum Freistellen wechselst du zwischen Bildern und vergleichst sie mit dem Original. Passe Schwellenwert und Kantenglättung an, verfeinere die Ränder per Pinsel und speichere eine transparente PNG-Kopie."
+            }
+          },
+          {
+            "text": "素材卡片新增悬浮信息。可选左下胶囊或烟熏极简样式，调整底色通透度，并决定信息常驻还是悬停时显示。",
+            "commit": "84516192",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Show card details in a corner pill or a subtle overlay. Adjust opacity and keep details visible or reveal them on hover.",
+              "ja": "素材情報を左下のカプセルや半透明の帯に表示。背景の濃さを調整し、常時表示かマウスを重ねたときだけ表示するか選べます。",
+              "ko": "카드 정보를 왼쪽 아래 캡슐이나 은은한 배경에 표시합니다. 투명도를 조절하고 항상 표시하거나 마우스를 올릴 때만 볼 수 있습니다.",
+              "ru": "Сведения на карточках можно разместить в плашке или на полупрозрачном фоне. Настройте прозрачность и показ постоянно или при наведении.",
+              "es": "Muestra los datos de las tarjetas en una cápsula o sobre un fondo tenue. Ajusta la opacidad y elige si verlos siempre o al pasar el cursor.",
+              "fr": "Affichez les détails des cartes dans une pastille ou sur un fond discret. Réglez l’opacité et choisissez un affichage permanent ou au survol.",
+              "de": "Zeige Kartendetails in einer Kapsel oder auf dezentem Hintergrund. Wähle die Deckkraft und ob die Angaben immer oder erst beim Überfahren erscheinen."
+            }
+          },
+          {
+            "text": "智能文件夹可在独立面板中管理。相同条件能添加多次，按组组合名称、关键词、颜色范围和上层文件夹名，侧栏直接预览匹配素材。",
+            "commit": "73fd726b",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Manage smart folders in one panel. Repeat and group rules for names, keywords, color ranges and parent folders, then preview matches in the sidebar.",
+              "ja": "スマートフォルダの管理画面で名前、キーワード、色の範囲、親フォルダ名の条件を繰り返し追加してグループ化し、サイドバーで結果を確認できます。",
+              "ko": "스마트 폴더 관리 창에서 이름, 키워드, 색상 범위, 상위 폴더 조건을 반복하거나 묶고 사이드바에서 결과를 확인하세요.",
+              "ru": "В окне смарт-папок можно повторять и группировать условия по имени, ключевым словам, диапазону цветов и родительской папке. Результаты видны на боковой панели.",
+              "es": "Gestiona carpetas inteligentes en un panel. Repite y agrupa filtros de nombre, palabras clave, gama de colores y carpeta superior. Previsualiza los resultados en la barra lateral.",
+              "fr": "Gérez les dossiers intelligents dans un seul panneau. Répétez et regroupez les critères de nom, mots-clés, plage de couleurs et dossier parent. Les résultats apparaissent dans la barre latérale.",
+              "de": "Im Bereich für intelligente Ordner lassen sich Regeln für Namen, Stichwörter, Farbbereiche und übergeordnete Ordner mehrfach verwenden und gruppieren. Treffer erscheinen in der Seitenleiste."
+            }
+          },
+          {
+            "text": "搜索框可在普通搜索和 AI 智能搜索之间切换。普通搜索按所选字段匹配，智能搜索可按画面描述和格式找素材，还能查看覆盖量、补建图片与视频索引。",
+            "commit": "c2ef9f97",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Switch between literal field search and AI search by scene and format. Check coverage and index missing images and videos from the search menu.",
+              "ja": "指定項目の文字検索と、場面や形式で探す AI 検索を切り替えられます。検索メニューで索引の作成状況を確認し、未処理の画像や動画を追加できます。",
+              "ko": "지정한 필드의 일반 검색과 장면 설명 및 형식을 활용하는 AI 검색을 전환합니다. 검색 메뉴에서 색인 범위를 확인하고 누락된 이미지와 동영상을 추가하세요.",
+              "ru": "Переключайтесь между поиском по полю и ИИ-поиском по описанию сцены и формату. В меню можно проверить охват индекса и добавить пропущенные фото и видео.",
+              "es": "Alterna entre búsqueda literal por campo y búsqueda con IA por escena y formato. Comprueba la cobertura del índice y añade las imágenes y los vídeos pendientes.",
+              "fr": "Alternez entre la recherche littérale par champ et la recherche IA par scène et format. Vérifiez la couverture de l’index et ajoutez les images et vidéos manquantes.",
+              "de": "Wechsle zwischen wörtlicher Feldsuche und KI-Suche nach Szene und Format. Prüfe im Suchmenü die Indexabdeckung und ergänze fehlende Bilder und Videos."
+            }
+          },
+          {
+            "text": "原件移动或改名后，在「缺失」中多选素材并指定新文件夹。匹配成功的项目会重新关联，保留原有评分、标签和合集。",
+            "commit": "05c95ef1",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Relink moved or renamed originals in bulk from Missing. Matched files retain ratings, tags and collections.",
+              "ja": "移動や改名で見失った原本を新しいフォルダから一括で再リンク。評価、タグ、コレクションを維持します。",
+              "ko": "이동하거나 이름이 바뀐 원본을 새 폴더에서 한꺼번에 다시 연결합니다. 별점, 태그, 컬렉션은 유지됩니다.",
+              "ru": "Укажите новую папку, чтобы заново связать перемещённые или переименованные оригиналы. Оценки, теги и коллекции сохранятся.",
+              "es": "Vuelve a vincular en bloque los originales movidos o renombrados. Se conservan las valoraciones, etiquetas y colecciones.",
+              "fr": "Reliez en lot les originaux déplacés ou renommés depuis leur nouveau dossier. Les notes, étiquettes et collections sont conservées.",
+              "de": "Verknüpfe verschobene oder umbenannte Originale gesammelt neu. Bewertungen, Tags und Sammlungen bleiben erhalten."
+            }
+          },
+          {
+            "text": "资产库新增轻量自动备份，可选其他磁盘或 NAS。恢复时先校验，再在本地空文件夹打开副本。来源文件夹里的原件仍需单独备份。",
+            "commit": "74a8a30a",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Save lightweight automatic backups to another drive or NAS. Restore a verified copy to an empty local folder. Back up source files separately.",
+              "ja": "軽量な自動バックアップを別のドライブや NAS に保存できます。検証後、ローカルの空フォルダに復元します。原本は別途バックアップしてください。",
+              "ko": "다른 드라이브나 NAS에 자동 백업을 저장하고 검증한 사본을 비어 있는 로컬 폴더에 복원하세요. 원본은 별도로 백업해야 합니다.",
+              "ru": "Лёгкие автоматические копии можно хранить на другом диске или NAS. Проверенная копия восстанавливается в пустую локальную папку. Оригиналы сохраняйте отдельно.",
+              "es": "Guarda copias automáticas ligeras en otro disco o NAS. Restaura una copia verificada en una carpeta local vacía. Haz una copia aparte de los originales.",
+              "fr": "Enregistrez des sauvegardes automatiques allégées sur un autre disque ou un NAS. Restaurez la copie vérifiée dans un dossier local vide. Sauvegardez les originaux séparément.",
+              "de": "Speichere schlanke automatische Sicherungen auf einem anderen Laufwerk oder NAS. Stelle eine geprüfte Kopie in einem leeren lokalen Ordner wieder her. Sichere Originale separat."
+            }
+          },
+          {
+            "text": "画布新增项目文件夹和跨画布搜索。整张画布或选区可导出为 .orcacanvas 项目包，在另一台电脑导入后继续编辑。",
+            "commit": "184d226c",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Organize canvases in project folders, search across them and transfer a canvas or selection as an editable .orcacanvas package.",
+              "ja": "キャンバスをプロジェクトフォルダで整理して横断検索できます。全体や選択範囲を .orcacanvas に書き出し、別の端末で編集できます。",
+              "ko": "프로젝트 폴더로 캔버스를 정리하고 여러 캔버스를 검색하세요. 전체 또는 선택 영역을 .orcacanvas로 내보내 다른 기기에서 편집할 수 있습니다.",
+              "ru": "Группируйте холсты по папкам проектов и ищите по всем холстам. Переносите холст или выделение в редактируемом пакете .orcacanvas.",
+              "es": "Organiza los lienzos en carpetas de proyecto y busca entre ellos. Exporta un lienzo o una selección como paquete .orcacanvas editable.",
+              "fr": "Classez les canevas par dossier de projet et recherchez dans plusieurs canevas. Transférez un canevas ou une sélection dans un fichier .orcacanvas modifiable.",
+              "de": "Ordne Leinwände in Projektordnern und durchsuche sie gemeinsam. Übertrage eine Leinwand oder Auswahl als bearbeitbare .orcacanvas-Datei."
+            }
+          },
+          {
+            "text": "在「管理画布」开启局域网协作。访客用浏览器查看静态预览，获得授权后可贴便签或移动独立素材。协作预览不发送原文件。",
+            "commit": "b09d516d",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Start a LAN session from the canvas. Guests see a static preview in a browser and can add notes or move individual assets with permission. Originals stay local.",
+              "ja": "LAN でキャンバスの静止プレビューを共有。許可されたゲストはブラウザで付箋を貼ったり単独の素材を移動したりできます。原本は送信しません。",
+              "ko": "로컬 네트워크에서 캔버스 미리보기를 공유합니다. 권한을 받은 방문자는 브라우저에서 메모를 붙이거나 개별 소재를 이동할 수 있습니다. 원본은 전송되지 않습니다.",
+              "ru": "В локальной сети гости видят статичный просмотр холста в браузере. С разрешения они могут добавлять заметки и перемещать отдельные объекты. Оригиналы не передаются.",
+              "es": "Comparte una vista estática del lienzo por red local. Con permiso, los invitados pueden añadir notas o mover elementos desde el navegador. No se envían originales.",
+              "fr": "Partagez un aperçu fixe du canevas sur le réseau local. Avec votre accord, les invités peuvent ajouter des notes ou déplacer des éléments depuis leur navigateur. Les originaux restent sur place.",
+              "de": "Gäste sehen im lokalen Netz eine statische Vorschau im Browser. Mit Freigabe können sie Notizen anheften oder einzelne Elemente verschieben. Originale werden nicht übertragen."
+            }
+          },
+          {
+            "text": "把 Word 文档或 Markdown 大纲转成思维导图。拖动分支可拆分、合并或更换父节点，还能挂载素材、标记任务、逐节点演示并导出 Markdown 或 OPML。",
+            "commit": "be48fdab",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Turn Word or Markdown outlines into mind maps. Split or reparent branches, attach assets, track tasks, present node by node and export Markdown or OPML.",
+              "ja": "Word や Markdown のアウトラインをマインドマップに変換。枝の分割や移動、素材の添付、タスク管理、ノードごとの発表、Markdown・OPML 出力に対応します。",
+              "ko": "Word나 Markdown 개요를 마인드맵으로 변환합니다. 가지 분리와 이동, 소재 첨부, 작업 표시, 노드별 발표와 Markdown·OPML 내보내기를 지원합니다.",
+              "ru": "Создайте интеллект-карту из Word или Markdown. Разделяйте и переносите ветви, прикрепляйте материалы, отмечайте задачи, показывайте узлы по очереди и экспортируйте в Markdown или OPML.",
+              "es": "Convierte esquemas de Word o Markdown en mapas mentales. Separa o mueve ramas, adjunta archivos, marca tareas, presenta nodo a nodo y exporta a Markdown u OPML.",
+              "fr": "Transformez un plan Word ou Markdown en carte mentale. Séparez ou déplacez les branches, joignez des fichiers, suivez les tâches, présentez chaque nœud et exportez en Markdown ou OPML.",
+              "de": "Erstelle Mindmaps aus Word oder Markdown. Trenne und verschiebe Zweige, hänge Dateien an, markiere Aufgaben, präsentiere Knoten einzeln und exportiere als Markdown oder OPML."
+            }
+          },
+          {
+            "text": "画布支持保存模板、逐框对比历史版本、恢复旧稿或另存为新画布。画框可按演示顺序全部或选页导出 PDF。",
+            "commit": "2252c696",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Save canvas templates, compare revisions frame by frame, restore or fork a draft, and export selected frames to PDF in presentation order.",
+              "ja": "テンプレートの保存、フレームごとの履歴比較、復元や別名保存が可能です。選んだフレームを発表順に PDF にできます。",
+              "ko": "캔버스를 템플릿으로 저장하고 이전 버전을 프레임별로 비교해 복원하거나 복사합니다. 선택한 프레임을 발표 순서대로 PDF로 내보낼 수 있습니다.",
+              "ru": "Сохраняйте шаблоны, сравнивайте версии по кадрам, восстанавливайте их или создавайте копии. Выбранные кадры можно вывести в PDF в порядке показа.",
+              "es": "Guarda plantillas, compara versiones cuadro a cuadro y restaura o duplica borradores. Exporta los cuadros elegidos a PDF en orden de presentación.",
+              "fr": "Enregistrez des modèles, comparez les versions cadre par cadre et restaurez ou dupliquez un brouillon. Exportez les cadres choisis en PDF dans l’ordre de présentation.",
+              "de": "Speichere Vorlagen, vergleiche Versionen pro Rahmen und stelle Entwürfe wieder her oder kopiere sie. Exportiere gewählte Rahmen in Präsentationsreihenfolge als PDF."
+            }
+          },
+          {
+            "text": "把 PSD 图层、PDF 页面和 3D 视角快照放到画布上。工程文件也能关联预览图。",
+            "commit": "4bbcfc92",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Add PSD layers, PDF pages and 3D snapshots to a canvas. Link preview images to project files.",
+              "ja": "PSD レイヤー、PDF ページ、3D のスナップショットをキャンバスに追加し、プロジェクトファイルにプレビュー画像を関連付けられます。",
+              "ko": "PSD 레이어, PDF 페이지, 3D 스냅샷을 캔버스에 놓고 프로젝트 파일에 미리보기를 연결하세요.",
+              "ru": "Добавляйте на холст слои PSD, страницы PDF и снимки 3D-моделей. Привязывайте превью к файлам проектов.",
+              "es": "Añade capas PSD, páginas PDF y capturas 3D al lienzo. Vincula vistas previas a archivos de proyecto.",
+              "fr": "Ajoutez au canevas des calques PSD, pages PDF et captures 3D. Associez des aperçus aux fichiers de projet.",
+              "de": "Füge PSD-Ebenen, PDF-Seiten und 3D-Ansichten zur Leinwand hinzu und verknüpfe Projektdateien mit Vorschaubildern."
+            }
+          },
+          {
+            "text": "从视频生成带时间码的镜头卡，用画笔在图片和镜头卡上添加批注。选区可以复制为图片或导出高清 PNG。",
+            "commit": "adc937ff",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Create timecoded shot cards from video, annotate cards and images, and copy or export selections as high-resolution PNGs.",
+              "ja": "動画からタイムコード付きのカットを作成。画像やカットに描き込み、選択範囲を画像としてコピーしたり高解像度 PNG で保存したりできます。",
+              "ko": "영상에서 타임코드가 있는 샷 카드를 만들고 이미지와 카드에 주석을 그립니다. 선택 영역을 복사하거나 고해상도 PNG로 저장하세요.",
+              "ru": "Создавайте карточки кадров с таймкодом, рисуйте пометки и копируйте выделение или сохраняйте его в PNG высокого разрешения.",
+              "es": "Crea tarjetas de planos con código de tiempo, anota imágenes y copia o exporta la selección como PNG de alta resolución.",
+              "fr": "Créez des fiches de plans horodatées, annotez les images et copiez la sélection ou exportez-la en PNG haute définition.",
+              "de": "Erstelle Einstellungskarten mit Zeitcode, zeichne Anmerkungen ein und kopiere die Auswahl oder exportiere sie als hochauflösendes PNG."
+            }
+          },
+          {
+            "text": "通过画布大纲、小地图或搜索结果定位内容。右键素材可反查使用位置，跳回引用它的画布或导图节点。",
+            "commit": "2e1f388e",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Navigate with the outline, minimap and search. Right-click an asset to jump to the canvas or mind map node that uses it.",
+              "ja": "アウトライン、ミニマップ、検索から移動。素材を右クリックして使用先のキャンバスやマップのノードに移れます。",
+              "ko": "개요, 미니맵, 검색으로 위치를 찾습니다. 소재를 우클릭해 사용 중인 캔버스나 마인드맵 노드로 이동하세요.",
+              "ru": "Используйте структуру, мини-карту и поиск. Щёлкните по материалу правой кнопкой, чтобы перейти к холсту или узлу, где он используется.",
+              "es": "Usa el esquema, el minimapa y la búsqueda. Haz clic derecho en un archivo para ir al lienzo o nodo donde se usa.",
+              "fr": "Utilisez le plan, la minicarte et la recherche. Un clic droit sur un fichier mène au canevas ou au nœud qui l’utilise.",
+              "de": "Navigiere per Gliederung, Minikarte und Suche. Mit Rechtsklick auf eine Datei gelangst du zur Leinwand oder zum Knoten, der sie nutzt."
+            }
+          },
+          {
+            "text": "悬浮参考板可跟随指定的前台应用自动置顶。画布中失效的素材引用也能批量重新关联。",
+            "commit": "6793020a",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Keep the reference board on top when selected apps are active. Relink broken canvas references in bulk.",
+              "ja": "指定したアプリの使用中に資料ボードを最前面に表示。キャンバスのリンク切れも一括で修復できます。",
+              "ko": "지정한 앱이 활성화되면 참조 보드를 맨 위에 표시합니다. 끊어진 캔버스 참조도 일괄 연결할 수 있습니다.",
+              "ru": "Панель образцов остаётся поверх выбранных приложений. Неработающие ссылки на холсте можно обновить сразу для нескольких файлов.",
+              "es": "Mantén el panel de referencias sobre las aplicaciones elegidas y vuelve a vincular en lote las referencias rotas del lienzo.",
+              "fr": "Gardez le tableau de références au premier plan dans les applications choisies et réparez en lot les liens du canevas.",
+              "de": "Halte das Referenzfenster über ausgewählten aktiven Apps und verknüpfe fehlende Leinwanddateien gesammelt neu."
+            }
+          },
+          {
+            "text": "EPUB、RTF 支持目录、书签、全文搜索和续读。PDF 可高亮文字、添加页面批注并跳回原处，标记只保存在本机。",
+            "commit": "d93fd8da",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Resume EPUB and RTF reading with bookmarks and full-text search. Highlight PDFs and revisit page notes stored locally.",
+              "ja": "EPUB・RTF のしおり、全文検索、続きからの閲覧に対応。PDF のハイライトとページ注釈は端末に保存します。",
+              "ko": "EPUB와 RTF에서 책갈피, 본문 검색, 이어 읽기를 지원합니다. PDF 강조 표시와 페이지 메모는 기기에 저장합니다.",
+              "ru": "Читайте EPUB и RTF с закладками, поиском и сохранением позиции. Выделения и заметки PDF хранятся на устройстве.",
+              "es": "Retoma la lectura de EPUB y RTF con marcadores y búsqueda. Los resaltados y comentarios de PDF se guardan en el dispositivo.",
+              "fr": "Reprenez vos lectures EPUB et RTF avec signets et recherche intégrale. Les surlignages et annotations PDF restent sur l’appareil.",
+              "de": "Lies EPUB und RTF mit Lesezeichen, Volltextsuche und gespeicherter Position. PDF-Markierungen und Notizen bleiben lokal."
+            }
+          },
+          {
+            "text": "内置 Office 预览支持文档搜索和表格导航。阅读 DOC、DOCX 时可查看批注，点击引用跳到对应原文。",
+            "commit": "906d17f7",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Search Office previews, navigate spreadsheets and jump from a DOC or DOCX comment to the quoted text.",
+              "ja": "Office 文書を検索し、表を移動できます。DOC・DOCX のコメントから引用元へ移動できます。",
+              "ko": "Office 문서를 검색하고 표를 탐색하세요. DOC와 DOCX의 댓글에서 인용한 본문으로 이동할 수 있습니다.",
+              "ru": "Ищите по документам Office, перемещайтесь по таблицам и переходите от комментариев DOC и DOCX к тексту.",
+              "es": "Busca en documentos de Office, navega por hojas de cálculo y salta de un comentario DOC o DOCX al texto citado.",
+              "fr": "Recherchez dans les documents Office, parcourez les feuilles de calcul et passez d’un commentaire DOC ou DOCX au texte cité.",
+              "de": "Durchsuche Office-Dokumente, navigiere in Tabellen und springe aus DOC- und DOCX-Kommentaren zur Textstelle."
+            }
+          },
+          {
+            "text": "可在素材面板新建 Markdown 文稿，在画布预览文本文档。AI 写作助手能引用选区、检索库内素材，联网检索前需确认。",
+            "commit": "71876c1c",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Create Markdown files in the library and preview documents on the canvas. The AI writer can use selected text and library references, and asks before searching online.",
+              "ja": "ライブラリで Markdown を作成し、キャンバスで文書をプレビュー。AI 執筆支援は選択文やライブラリを参照し、ウェブ検索前に確認します。",
+              "ko": "라이브러리에서 Markdown을 만들고 캔버스에서 문서를 미리 봅니다. AI 글쓰기 도우미는 선택한 글과 보관 자료를 참고하고 웹 검색 전 확인합니다.",
+              "ru": "Создавайте Markdown в библиотеке и открывайте документы на холсте. ИИ-помощник использует выделенный текст и материалы библиотеки, а перед веб-поиском запрашивает подтверждение.",
+              "es": "Crea Markdown en la biblioteca y previsualiza documentos en el lienzo. El asistente de escritura usa selecciones y referencias locales y pide permiso antes de buscar en la web.",
+              "fr": "Créez des fichiers Markdown dans la bibliothèque et consultez-les sur le canevas. L’assistant de rédaction utilise la sélection et vos fichiers, puis demande confirmation avant une recherche web.",
+              "de": "Erstelle Markdown in der Bibliothek und lies Dokumente auf der Leinwand. Die KI-Schreibhilfe nutzt Textauswahl und Bibliothek und fragt vor der Websuche nach."
+            }
+          },
+          {
+            "text": "3D 预览可检查材质、调整布光、查看尺寸和播放动画。开启景深后，点击模型表面即可对焦，拖动光圈刻度调节虚化。",
+            "commit": "aa0c99f0",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Inspect materials, lighting, dimensions and animation in 3D. Enable depth of field, click to focus and drag the aperture scale to adjust blur.",
+              "ja": "3D の材質、照明、寸法、アニメーションを確認。被写界深度を有効にし、クリックでピントを合わせ、絞りでぼけを調整できます。",
+              "ko": "3D 재질, 조명, 크기와 애니메이션을 확인합니다. 피사계 심도를 켜고 클릭해 초점을 맞춘 뒤 조리개로 흐림을 조절하세요.",
+              "ru": "Проверяйте материалы, освещение, размеры и анимацию модели. Включите глубину резкости, щёлкните для фокусировки и настройте размытие диафрагмой.",
+              "es": "Revisa materiales, iluminación, dimensiones y animaciones 3D. Activa la profundidad de campo, haz clic para enfocar y ajusta el desenfoque con la apertura.",
+              "fr": "Examinez matériaux, éclairage, dimensions et animations 3D. Activez la profondeur de champ, cliquez pour faire le point et réglez le flou avec l’ouverture.",
+              "de": "Prüfe Material, Licht, Maße und Animation in 3D. Aktiviere die Tiefenschärfe, klicke zum Fokussieren und passe die Unschärfe mit der Blende an."
+            }
+          },
+          {
+            "text": "MCP 批量整理按目标文件夹分组预览。可取消勾选单项或整组，确认后才移动原件，并可在整理记录中撤销。",
+            "commit": "8200a305",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Review MCP moves by destination, exclude files or groups and confirm before originals move. Undo from the activity history.",
+              "ja": "MCP の移動先ごとに内容を確認し、個別またはグループ単位で除外できます。確認後に原本を移動し、履歴から取り消せます。",
+              "ko": "MCP에서 대상 폴더별로 이동 계획을 검토하고 항목이나 그룹을 제외합니다. 확인 후 원본이 이동되며 기록에서 취소할 수 있습니다.",
+              "ru": "Проверьте план MCP по папкам, исключите файлы или группы и подтвердите перемещение оригиналов. Отмена доступна в истории.",
+              "es": "Revisa los movimientos de MCP por destino, excluye archivos o grupos y confirma antes de mover originales. Puedes deshacerlos desde el historial.",
+              "fr": "Vérifiez les déplacements MCP par destination, excluez des fichiers ou groupes et confirmez avant de déplacer les originaux. L’historique permet d’annuler.",
+              "de": "Prüfe MCP-Verschiebungen nach Ziel, schließe Dateien oder Gruppen aus und bestätige das Verschieben der Originale. Im Verlauf kannst du es rückgängig machen."
+            }
+          },
+          {
+            "text": "在回收站框选多个文件夹，可一起恢复或彻底删除。",
+            "commit": "8ff7ec6f",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Marquee-select folders in Trash to restore or permanently delete them together.",
+              "ja": "ゴミ箱で複数のフォルダを範囲選択し、一括で復元または完全に削除できます。",
+              "ko": "휴지통에서 폴더를 드래그로 여러 개 선택해 한꺼번에 복원하거나 영구 삭제하세요.",
+              "ru": "Выделите рамкой несколько папок в корзине, чтобы восстановить или удалить их навсегда.",
+              "es": "Selecciona varias carpetas en la papelera con un recuadro para restaurarlas o eliminarlas definitivamente.",
+              "fr": "Sélectionnez plusieurs dossiers dans la corbeille pour les restaurer ou les supprimer définitivement.",
+              "de": "Ziehe im Papierkorb einen Auswahlrahmen um mehrere Ordner, um sie wiederherzustellen oder endgültig zu löschen."
+            }
           }
         ],
         "improvements": [
           {
-            "text": "加快大尺寸 PSD 的首次预览，改善大素材库启动、滚动和分页。",
-            "commit": "67cf360c",
+            "text": "素材右键菜单重排了重命名、移动、导出和共享入口。分段选项统一样式，设置变更会同步到其他窗口。",
+            "commit": "a6bcce57",
             "date": "2026-12-31",
             "i18n": {
-              "en": "Large PSD files open faster for the first time, and large libraries start, scroll and load pages more smoothly.",
-              "ja": "大きな PSD の初回プレビューを高速化し、大規模ライブラリの起動、スクロール、ページ読み込みを改善しました。",
-              "ko": "대용량 PSD의 첫 미리보기가 빨라지고, 큰 라이브러리의 시작, 스크롤, 페이지 로딩이 부드러워졌습니다.",
-              "ru": "Большие PSD быстрее открываются при первом просмотре. Улучшены запуск, прокрутка и подгрузка страниц в больших библиотеках.",
-              "es": "Los PSD grandes se abren antes la primera vez. También se agilizan el inicio, el desplazamiento y la carga de páginas en bibliotecas grandes.",
-              "fr": "Les gros fichiers PSD s’ouvrent plus vite au premier aperçu. Le démarrage, le défilement et le chargement des pages sont plus fluides dans les grandes bibliothèques.",
-              "de": "Große PSD-Dateien öffnen sich bei der ersten Vorschau schneller. Start, Scrollen und das Nachladen von Seiten in großen Bibliotheken laufen flüssiger."
+              "en": "Rename, move, export and share are grouped at the top of the context menu. Segmented controls are consistent and settings sync across windows.",
+              "ja": "右クリックメニュー上部に名前変更、移動、書き出し、共有を集約。切り替え操作を統一し、ウィンドウ間で設定を同期します。",
+              "ko": "우클릭 메뉴 상단에 이름 변경, 이동, 내보내기, 공유를 모았습니다. 선택 버튼을 통일하고 창 사이에 설정을 동기화합니다.",
+              "ru": "Переименование, перенос, экспорт и обмен собраны вверху меню. Переключатели унифицированы, настройки синхронизируются между окнами.",
+              "es": "Renombrar, mover, exportar y compartir aparecen juntos en el menú contextual. Se unifican los selectores y los ajustes se sincronizan entre ventanas.",
+              "fr": "Renommer, déplacer, exporter et partager sont regroupés en haut du menu. Les sélecteurs sont harmonisés et les réglages synchronisés entre fenêtres.",
+              "de": "Umbenennen, Verschieben, Exportieren und Teilen stehen oben im Kontextmenü. Einheitliche Umschalter und synchronisierte Einstellungen verbinden die Fenster."
+            }
+          },
+          {
+            "text": "预览可变字体时可拖动调整字重、字宽，固定左侧样字进行对比。图片文字工具能搜索库内字体，导出时保留所选字形。",
+            "commit": "47e32751",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Drag to adjust font weight and width, pin a sample for comparison and search library fonts for image text. Exports preserve the chosen glyphs.",
+              "ja": "ドラッグで太さや幅を調整し、見本を固定して比較。画像編集でライブラリのフォントを検索し、字形を保って出力できます。",
+              "ko": "드래그로 굵기와 너비를 조절하고 샘플을 고정해 비교합니다. 이미지 편집에서 라이브러리 글꼴을 찾고 내보낼 때 글자 모양을 유지합니다.",
+              "ru": "Меняйте насыщенность и ширину шрифта перетаскиванием и закрепляйте образец. Шрифты библиотеки доступны в редакторе изображений и сохраняют начертание при экспорте.",
+              "es": "Arrastra para ajustar peso y ancho, fija una muestra para comparar y busca fuentes de la biblioteca al editar imágenes. La exportación conserva los glifos.",
+              "fr": "Réglez la graisse et la largeur par glissement, épinglez un exemple et cherchez les polices de la bibliothèque dans l’éditeur d’images. L’export conserve les glyphes.",
+              "de": "Passe Schriftstärke und Breite durch Ziehen an und fixiere ein Vergleichsmuster. Die Bildbearbeitung findet Bibliotheksschriften und erhält die Glyphen beim Export."
+            }
+          },
+          {
+            "text": "颜色和标签可叠加筛选。画布、图片文字和字体预览共用选色器与吸管，画布还能吸色找图。",
+            "commit": "d985f16c",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Combine color and tag filters. The canvas, image text and font previews share a color picker. Sample a canvas color to find images.",
+              "ja": "色とタグで同時に絞り込み。キャンバス、画像の文字、フォント見本の色選択を統一し、採取した色で画像を探せます。",
+              "ko": "색상과 태그를 함께 필터링하세요. 캔버스, 이미지 텍스트와 글꼴 미리보기에서 같은 색상 선택기를 쓰고 추출한 색으로 이미지를 찾을 수 있습니다.",
+              "ru": "Совмещайте фильтры цвета и тегов. На холсте, в редакторе текста и просмотре шрифтов единая палитра. Ищите изображения по цвету с холста.",
+              "es": "Combina filtros de color y etiquetas. El lienzo, el texto de imágenes y las fuentes comparten selector. Toma un color del lienzo para buscar imágenes.",
+              "fr": "Combinez couleur et étiquettes. Le canevas, le texte sur image et les polices partagent le même sélecteur. Prélevez une couleur pour chercher des images.",
+              "de": "Kombiniere Farben und Tags als Filter. Leinwand, Bildtext und Schriftvorschau teilen einen Farbwähler. Suche Bilder mit einer aufgenommenen Farbe."
+            }
+          },
+          {
+            "text": "按文件夹分组时显示当前目录的下一级。点分组标题旁的文件夹图标可逐层跳转，不同磁盘和网络共享路径更易分辨。",
+            "commit": "8c39693b",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Folder groups show the next level. Click the folder icon by a heading to drill down and distinguish drives and network shares.",
+              "ja": "直下のフォルダごとに表示し、フォルダアイコンから下の階層へ移動。ドライブと共有先も区別できます。",
+              "ko": "하위 폴더별로 묶고 폴더 아이콘을 눌러 한 단계씩 이동하세요. 드라이브와 네트워크 공유 경로가 구분됩니다.",
+              "ru": "Группы показывают следующий уровень папок. Нажимайте значок папки для перехода, различая диски и сетевые ресурсы.",
+              "es": "Los grupos muestran las subcarpetas directas. Pulsa el icono de carpeta para bajar de nivel y distinguir discos y rutas de red.",
+              "fr": "Les groupes affichent les sous-dossiers directs. Cliquez sur l’icône de dossier pour descendre d’un niveau et distinguer disques et partages réseau.",
+              "de": "Gruppen zeigen direkte Unterordner. Klicke auf das Ordnersymbol, um tiefer zu navigieren und Laufwerke und Netzfreigaben zu unterscheiden."
+            }
+          },
+          {
+            "text": "大素材库启动时分批加载。快速滚动网格、瀑布流回滚和分页时减少等待，多选后详情栏更快响应。",
+            "commit": "58feec33",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Large libraries load in stages. Grid scrolling, masonry backtracking, pagination and multi-selection details respond faster.",
+              "ja": "大規模ライブラリを段階的に読み込み。グリッドの高速移動、逆スクロール、ページ送り、複数選択時の詳細表示を高速化しました。",
+              "ko": "대형 라이브러리를 단계별로 불러옵니다. 그리드 스크롤, 역방향 탐색, 페이지 이동과 다중 선택 상세 표시가 빨라졌습니다.",
+              "ru": "Большие библиотеки загружаются поэтапно. Ускорены прокрутка сетки в обе стороны, переходы между страницами и просмотр нескольких выбранных файлов.",
+              "es": "Las bibliotecas grandes se cargan por etapas. Mejoran el desplazamiento en ambos sentidos, la paginación y los detalles de selecciones múltiples.",
+              "fr": "Les grandes bibliothèques se chargent par étapes. Le défilement dans les deux sens, la pagination et les détails des sélections multiples gagnent en fluidité.",
+              "de": "Große Bibliotheken laden schrittweise. Raster, Rückwärtsscrollen, Seitenwechsel und Details bei Mehrfachauswahl reagieren schneller."
+            }
+          },
+          {
+            "text": "HEIC、HEIF 翻图时先显示缩略图，再换成按方向解码的大图。图片工具栏可横向滚动，文字识别面板减少遮挡。",
+            "commit": "6b54e288",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "HEIC and HEIF thumbnails appear before full previews with correct orientation. Scroll the image toolbar horizontally and keep more of the image visible during OCR.",
+              "ja": "HEIC・HEIF はサムネイルから正しい向きの大画像へ切り替わります。画像ツールバーは横スクロールでき、文字認識時の重なりも減りました。",
+              "ko": "HEIC와 HEIF는 썸네일을 먼저 표시한 뒤 방향을 맞춘 큰 이미지로 바꿉니다. 도구 모음은 가로로 스크롤하고 OCR 패널은 덜 가립니다.",
+              "ru": "Для HEIC и HEIF сначала видна миниатюра, затем правильно повёрнутый кадр. Панель инструментов прокручивается по горизонтали, OCR меньше перекрывает изображение.",
+              "es": "HEIC y HEIF muestran una miniatura antes de la imagen bien orientada. La barra se desplaza en horizontal y el panel OCR tapa menos la imagen.",
+              "fr": "Pour HEIC et HEIF, la vignette précède l’image bien orientée. La barre défile horizontalement et le panneau OCR masque moins l’image.",
+              "de": "HEIC und HEIF zeigen zuerst eine Miniatur und dann das korrekt ausgerichtete Bild. Die Werkzeugleiste scrollt horizontal und OCR verdeckt weniger Fläche."
+            }
+          },
+          {
+            "text": "预览中可将当前素材移入回收站，接着查看下一项。撤销后会恢复文件并重新打开预览。",
+            "commit": "62204b29",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Move an asset to Trash during preview and continue browsing. Undo restores the file and reopens it.",
+              "ja": "プレビュー中にゴミ箱へ移して次へ進めます。取り消すとファイルが復元され、再表示されます。",
+              "ko": "미리보기에서 휴지통으로 보내고 다음 항목을 보세요. 실행 취소하면 파일이 복원되고 다시 열립니다.",
+              "ru": "Удалите файл в корзину, не выходя из просмотра. Отмена восстановит и снова откроет файл.",
+              "es": "Envía el archivo a la papelera sin salir de la vista previa. Deshacer lo restaura y vuelve a abrirlo.",
+              "fr": "Placez un fichier dans la corbeille sans quitter l’aperçu. Annuler le restaure et le rouvre.",
+              "de": "Verschiebe Dateien direkt in der Vorschau in den Papierkorb. Rückgängig stellt die Datei wieder her und öffnet sie erneut."
+            }
+          },
+          {
+            "text": "AI 批量分析可转写独立音频，视频分析复用已抽取的画面。自动标记时保留手动添加的标签。",
+            "commit": "3c13f5af",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Batch AI analysis transcribes audio files, reuses sampled video frames and preserves manual tags.",
+              "ja": "AI 一括解析で音声ファイルを文字起こしし、抽出済みの動画フレームを再利用。手動タグは保持されます。",
+              "ko": "AI 일괄 분석에서 오디오를 전사하고 추출한 영상 프레임을 재사용하며 수동 태그를 유지합니다.",
+              "ru": "Пакетный ИИ-анализ расшифровывает аудио, повторно использует кадры видео и сохраняет ручные теги.",
+              "es": "El análisis por lotes con IA transcribe audio, reutiliza fotogramas y conserva las etiquetas manuales.",
+              "fr": "L’analyse IA par lot transcrit les fichiers audio, réutilise les images vidéo et conserve les étiquettes manuelles.",
+              "de": "Die KI-Stapelanalyse transkribiert Audiodateien, nutzt vorhandene Videobilder und behält manuelle Tags."
+            }
+          },
+          {
+            "text": "浏览器收集器 2.0.27 改善了拖放定位，快速松手时也能更准确地识别投放位置。帖子按媒体顺序命名，重名时用作者和日期区分，专题可自选图标和配色。",
+            "commit": "0693d88c",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Collector 2.0.27 improves fast drops. Post files keep media order and use author and date for duplicate names. Customize topic icons and colors.",
+              "ja": "拡張機能 2.0.27 で素早いドロップを改善。投稿順に命名し、重複時は作者と日付で区別。トピックの色とアイコンを選べます。",
+              "ko": "수집기 2.0.27에서 빠른 드롭을 개선했습니다. 게시물 순서대로 이름을 붙이고 중복 시 작성자와 날짜로 구분합니다. 주제 아이콘과 색상도 선택할 수 있습니다.",
+              "ru": "В расширении 2.0.27 улучшено быстрое перетаскивание. Файлы сохраняют порядок публикации, совпадения имён различаются по автору и дате. Настраиваются значки и цвета тем.",
+              "es": "El capturador 2.0.27 mejora las sueltas rápidas. Los archivos mantienen el orden de la publicación y se distinguen por autor y fecha si coinciden. Personaliza iconos y colores de temas.",
+              "fr": "L’extension 2.0.27 améliore le dépôt rapide. Les fichiers suivent l’ordre du billet, avec auteur et date en cas de doublon. Les icônes et couleurs des thèmes sont personnalisables.",
+              "de": "Erweiterung 2.0.27 verbessert schnelles Ablegen. Dateinamen folgen der Beitragsreihenfolge, bei gleichen Namen helfen Autor und Datum. Symbole und Farben der Themen sind anpassbar."
+            }
+          },
+          {
+            "text": "任务中心保留任务卡片和历史记录。多选素材后可在同一工具栏执行批量操作。设置中可单独打开「关于与更新」，查看许可和版本信息。",
+            "commit": "60b28e30",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Task cards and history stay available. Batch controls are consistent, and About & Updates has its own page for licenses and versions.",
+              "ja": "タスクカードと履歴を保持し、一括操作を統一。専用ページでライセンスとバージョンを確認できます。",
+              "ko": "작업 카드와 기록을 유지하고 일괄 작업 도구를 통일했습니다. 별도 정보 및 업데이트 페이지에서 라이선스와 버전을 확인하세요.",
+              "ru": "Карточки задач и история сохраняются. Групповые действия унифицированы, лицензии и версии вынесены на отдельную страницу.",
+              "es": "Se conservan tarjetas e historial de tareas. Las acciones por lotes son uniformes y las licencias y versiones tienen página propia.",
+              "fr": "Les fiches et l’historique des tâches restent disponibles. Les actions groupées sont harmonisées. Licences et versions ont leur propre page.",
+              "de": "Aufgabenkarten und Verlauf bleiben verfügbar. Stapelaktionen sind einheitlich, Lizenzen und Versionsinfos haben eine eigene Seite."
+            }
+          },
+          {
+            "text": "独立插件「拼图图」更新到 1.0.28 后，可在「从素材库选择」中浏览合集，跨页选图并按点选顺序加入拼图。原件不会被复制或改写。",
+            "commit": "8e884b06",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Update the separate Jigsaw plugin to 1.0.28 to browse collections and pick across pages in selection order. Originals are untouched.",
+              "ja": "別配布の Jigsaw 1.0.28 でコレクションを閲覧し、ページをまたいで選択順に追加できます。原本は変更しません。",
+              "ko": "별도 플러그인 Jigsaw 1.0.28에서 컬렉션을 둘러보고 여러 페이지의 사진을 선택 순으로 추가하세요. 원본은 그대로 유지됩니다.",
+              "ru": "Обновите отдельный плагин Jigsaw до 1.0.28, чтобы выбирать снимки из коллекций на разных страницах в порядке выбора. Оригиналы не меняются.",
+              "es": "Actualiza el complemento independiente Jigsaw a 1.0.28 para explorar colecciones y añadir fotos de varias páginas en el orden elegido sin modificar los originales.",
+              "fr": "Le module séparé Jigsaw 1.0.28 permet de parcourir les collections et d’ajouter des images de plusieurs pages dans l’ordre choisi, sans toucher aux originaux.",
+              "de": "Mit dem separat aktualisierten Jigsaw 1.0.28 kannst du Sammlungen durchsuchen und Bilder seitenübergreifend in Auswahlreihenfolge hinzufügen. Originale bleiben unverändert."
+            }
+          },
+          {
+            "text": "Windows 首次打开大尺寸 PSD 更快，缩略图或大图不可用时会尝试读取文件中的合成画面。",
+            "commit": "c81a6781",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Large PSDs open faster on Windows. Previews can fall back to the embedded composite.",
+              "ja": "Windows で大きな PSD の初回表示を高速化し、必要に応じて合成画像を使用します。",
+              "ko": "Windows에서 대형 PSD를 더 빠르게 열고 필요하면 내장 합성 이미지를 사용합니다.",
+              "ru": "В Windows большие PSD открываются быстрее. При необходимости используется встроенное сводное изображение.",
+              "es": "Los PSD grandes se abren antes en Windows. La vista previa puede usar la imagen compuesta incrustada.",
+              "fr": "Sous Windows, les grands PSD s’ouvrent plus vite. L’aperçu peut utiliser l’image composite intégrée.",
+              "de": "Große PSD-Dateien öffnen unter Windows schneller. Bei Bedarf nutzt die Vorschau das eingebettete Gesamtbild."
+            }
+          },
+          {
+            "text": "跨磁盘移动增加目标冲突检查和复制校验，降低在 exFAT 盘上覆盖同名文件的风险。",
+            "commit": "aca5a9c1",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Cross-drive moves check for conflicts and verify copies to protect same-named files on exFAT.",
+              "ja": "ドライブ間移動で重複とコピー結果を確認し、exFAT の同名ファイルを保護します。",
+              "ko": "드라이브 간 이동 시 이름 충돌과 복사 결과를 확인해 exFAT의 동명 파일을 보호합니다.",
+              "ru": "При переносе между дисками проверяются конфликты имён и копии, чтобы защитить одноимённые файлы на exFAT.",
+              "es": "Al mover entre discos se comprueban conflictos y copias para proteger los archivos con el mismo nombre en exFAT.",
+              "fr": "Les déplacements entre disques vérifient les conflits et les copies pour protéger les fichiers homonymes sur exFAT.",
+              "de": "Beim Verschieben zwischen Laufwerken schützen Konflikt- und Kopierprüfungen gleichnamige Dateien auf exFAT."
+            }
+          },
+          {
+            "text": "多选素材后右键选择「加入画布」，素材会自动排列在最近使用的画布上。整批添加可一次撤销。画布还支持统一宽高、吸色找图和从连线选材。",
+            "commit": "887458d1",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Send multiple assets to the last canvas and undo in one step. Match dimensions, sample colors or pick assets from a connector.",
+              "ja": "複数素材を直近のキャンバスに並べ、一度で取り消せます。サイズ統一、色検索、接続線からの素材選択にも対応。",
+              "ko": "최근 캔버스에 여러 소재를 추가하고 한 번에 취소합니다. 크기 맞추기, 색상 검색과 연결선으로 소재 선택도 지원합니다.",
+              "ru": "Добавляйте материалы на последний холст и отменяйте одним действием. Выравнивайте размеры, берите цвет и выбирайте файлы через соединения.",
+              "es": "Añade archivos al último lienzo y deshaz la acción en bloque. Iguala tamaños, toma colores o elige archivos desde una conexión.",
+              "fr": "Ajoutez des fichiers au dernier canevas et annulez en une fois. Harmonisez les dimensions, prélevez une couleur ou choisissez un fichier depuis une liaison.",
+              "de": "Füge Dateien gemeinsam zur letzten Leinwand hinzu und mache das in einem Schritt rückgängig. Gleiche Maße an, nimm Farben auf oder wähle Dateien über Verbindungslinien."
+            }
+          },
+          {
+            "text": "PDF 文字分批排版，减少长文档预览卡顿。编辑文稿遇到外部修改时会暂停保存，异常退出后可检查本机留存的草稿。",
+            "commit": "80d91ec9",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "PDF text loads in batches. External edits pause saving, and local drafts can be recovered after an unexpected exit.",
+              "ja": "PDF の文字を分割処理。外部変更時は保存を止め、異常終了時は残った下書きを確認できます。",
+              "ko": "PDF 텍스트를 나눠 처리합니다. 외부 수정 시 저장을 멈추고 비정상 종료 후 남은 초안을 확인할 수 있습니다.",
+              "ru": "Текст PDF обрабатывается частями. При внешних изменениях запись приостанавливается. После сбоя можно восстановить локальный черновик.",
+              "es": "El texto PDF se procesa por lotes. Los cambios externos pausan el guardado y tras un cierre inesperado puedes recuperar borradores locales.",
+              "fr": "Le texte PDF est traité par lots. Une modification externe suspend l’enregistrement. Après un arrêt imprévu, récupérez les brouillons locaux disponibles.",
+              "de": "PDF-Text wird abschnittsweise geladen. Externe Änderungen unterbrechen das Speichern. Nach einem Absturz lassen sich vorhandene lokale Entwürfe wiederherstellen."
+            }
+          },
+          {
+            "text": "思维导图可框选、复制和折叠分支，按 F2 编辑，按 Tab 或 Enter 添加节点。删除前会统计折叠的子节点，停下输入后自动保存。",
+            "commit": "4daf8e01",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Select, copy or collapse branches. Use F2 to edit and Tab or Enter to add nodes. Deletion counts hidden descendants and edits autosave.",
+              "ja": "枝を範囲選択、コピー、折りたたみ。F2 で編集、Tab・Enter で追加。削除前に隠れた子も数え、編集は自動保存します。",
+              "ko": "가지를 선택, 복사하거나 접습니다. F2로 편집하고 Tab이나 Enter로 추가합니다. 삭제 전 접힌 하위 항목도 세고 편집 내용은 자동 저장합니다.",
+              "ru": "Выделяйте, копируйте и сворачивайте ветви. F2 меняет текст, Tab и Enter добавляют узлы. Учитываются скрытые потомки при удалении, правки сохраняются автоматически.",
+              "es": "Selecciona, copia o pliega ramas. Edita con F2 y añade nodos con Tab o Intro. Se cuentan los descendientes ocultos al eliminar y se guardan los cambios automáticamente.",
+              "fr": "Sélectionnez, copiez ou repliez les branches. F2 modifie le texte, Tab ou Entrée ajoute un nœud. La suppression compte les descendants masqués et les modifications sont enregistrées automatiquement.",
+              "de": "Zweige auswählen, kopieren und einklappen. F2 bearbeitet, Tab und Enter ergänzen Knoten. Beim Löschen zählen verdeckte Unterpunkte mit. Änderungen werden automatisch gespeichert."
+            }
+          },
+          {
+            "text": "按名称搜索时会复核候选图片中的识别文字，减少短词重复匹配。",
+            "commit": "a65ac65b",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Name search reduces duplicate short matches and rechecks OCR text for candidates.",
+              "ja": "名前検索で短い語の重複を減らし、候補の認識文字を再確認します。",
+              "ko": "이름 검색에서 짧은 단어의 중복 일치를 줄이고 후보 이미지의 인식 문자를 다시 확인합니다.",
+              "ru": "Поиск по имени уменьшает повторы коротких слов и перепроверяет распознанный текст кандидатов.",
+              "es": "La búsqueda por nombre reduce coincidencias repetidas de palabras cortas y revisa el texto OCR de los candidatos.",
+              "fr": "La recherche par nom réduit les doublons sur les mots courts et revérifie le texte reconnu des résultats possibles.",
+              "de": "Die Namenssuche reduziert doppelte Kurztreffer und prüft erkannten Text möglicher Treffer erneut."
             }
           }
         ],
         "fixes": [
           {
-            "text": "Windows 优化了 PSD 缩略图和合成预览的回退处理，并修复「在其他应用中打开」无法找到部分已注册应用的问题。",
-            "commit": "993cb73a",
-            "date": "2026-12-31",
+            "text": "修复 GIF 重复播放。详情栏、大图和全屏之间切换时保留播放进度与暂停状态。",
+            "commit": "f9c63527",
+            "date": "2026-12-30",
             "i18n": {
-              "en": "Windows now handles fallback thumbnails and composite previews for PSD files more reliably. Open With also finds more registered apps.",
-              "ja": "Windows で PSD のサムネイルと合成プレビューの代替処理を改善しました。「別のアプリで開く」に表示されなかった一部の登録済みアプリにも対応しました。",
-              "ko": "Windows에서 PSD 썸네일과 합성 미리보기를 표시하는 대체 처리를 개선했습니다. 일부 등록된 앱이 ‘다른 앱으로 열기’에 표시되지 않던 문제도 해결했습니다.",
-              "ru": "В Windows улучшено отображение резервных миниатюр и сведённых превью PSD. Меню «Открыть с помощью» теперь находит больше зарегистрированных приложений.",
-              "es": "Windows gestiona mejor las miniaturas alternativas y las vistas compuestas de PSD. «Abrir con» también detecta más aplicaciones registradas.",
-              "fr": "Sous Windows, les vignettes de secours et les aperçus composites des PSD sont plus fiables. « Ouvrir avec » détecte aussi davantage d’applications enregistrées.",
-              "de": "Windows zeigt Ersatzminiaturen und zusammengesetzte PSD-Vorschauen zuverlässiger an. Außerdem findet „Öffnen mit“ mehr registrierte Anwendungen."
+              "en": "GIFs no longer play twice. Position and pause state carry across details, preview and full screen.",
+              "ja": "GIF の二重再生を修正。詳細、拡大、全画面で再生位置と一時停止を維持します。",
+              "ko": "GIF 중복 재생을 수정하고 상세 보기, 확대 보기와 전체 화면 사이에서 재생 위치와 일시 정지를 유지합니다.",
+              "ru": "Устранено двойное воспроизведение GIF. Позиция и пауза сохраняются при смене режима просмотра.",
+              "es": "Se evita la reproducción doble de GIF. La posición y la pausa se conservan al cambiar de vista.",
+              "fr": "Les GIF ne se lisent plus en double. La position et la pause sont conservées entre les vues.",
+              "de": "GIFs laufen nicht mehr doppelt. Position und Pause bleiben beim Ansichtswechsel erhalten."
+            }
+          },
+          {
+            "text": "修复 Windows「在其他应用中打开」漏掉部分已注册应用或无法启动它们的问题。",
+            "commit": "993cb73a",
+            "date": "2026-12-30",
+            "i18n": {
+              "en": "Fixed missing or unresponsive registered apps in Open With on Windows.",
+              "ja": "Windows の「他のアプリで開く」で一部の登録アプリが表示・起動できない問題を修正しました。",
+              "ko": "Windows의 다른 앱으로 열기에서 등록된 앱이 누락되거나 실행되지 않던 문제를 수정했습니다.",
+              "ru": "Исправлены пропуски и ошибки запуска зарегистрированных приложений в меню Windows «Открыть с помощью».",
+              "es": "Se corrigieron las aplicaciones ausentes o que no se iniciaban desde Abrir con en Windows.",
+              "fr": "Sous Windows, certaines applications enregistrées étaient absentes du menu Ouvrir avec ou ne se lançaient pas. Ce problème est corrigé.",
+              "de": "Unter Windows werden registrierte Apps in „Öffnen mit“ wieder gefunden und gestartet."
+            }
+          },
+          {
+            "text": "修复 NAS 来源权限和重连状态显示错误、来源目录计数不刷新及 WebM 封面异常，改善慢速网络下的视频跳转。",
+            "commit": "e37543bf",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Fixed NAS permission and reconnect indicators, stale source counts and WebM covers. Seeking works better on slow networks.",
+              "ja": "NAS の権限、再接続表示、件数の更新、WebM の表紙を修正し、低速回線でのシークを改善しました。",
+              "ko": "NAS 권한과 재연결 표시, 갱신되지 않던 개수와 WebM 표지를 수정하고 느린 네트워크에서 탐색을 개선했습니다.",
+              "ru": "Исправлены статусы доступа и подключения NAS, счётчики и обложки WebM. Улучшена перемотка при медленном соединении.",
+              "es": "Se corrigieron los estados de acceso y reconexión NAS, los recuentos y las portadas WebM. Mejora el avance con redes lentas.",
+              "fr": "Correction des indicateurs d’accès et de reconnexion NAS, des compteurs et des vignettes WebM. La navigation vidéo s’améliore sur réseau lent.",
+              "de": "NAS-Zugriff und Verbindungsstatus, Zähler und WebM-Vorschaubilder wurden korrigiert. Springen im Video klappt bei langsamen Netzen besser."
+            }
+          },
+          {
+            "text": "修复虚拟索引在移动或重新扫描后显示异常的问题，明确区分「移除链接」与删除本地素材。",
+            "commit": "59af4265",
+            "date": "2026-12-26",
+            "i18n": {
+              "en": "Fixed virtual folders after moves and rescans. Removing a link is distinct from deleting a local file.",
+              "ja": "移動・再スキャン後の仮想フォルダ表示を修正。リンク解除と原本削除を区別しました。",
+              "ko": "이동 및 재검색 후 가상 폴더 표시를 수정하고 링크 제거와 로컬 파일 삭제를 구분했습니다.",
+              "ru": "Исправлено отображение виртуальных папок после переноса и сканирования. Удаление ссылки отделено от удаления файла.",
+              "es": "Se corrigieron las carpetas virtuales tras mover o volver a escanear. Quitar un enlace se distingue de borrar el archivo.",
+              "fr": "Les dossiers virtuels s’affichent correctement après déplacement ou analyse. Retirer un lien se distingue de supprimer le fichier.",
+              "de": "Virtuelle Ordner erscheinen nach Verschieben und Neuscan korrekt. Link entfernen und Datei löschen sind getrennt."
+            }
+          },
+          {
+            "text": "开启监听后，Eagle 中的删除与还原会同步到素材列表。修复部分 Billfish 资源库识别和预检计数错误。",
+            "commit": "f2bdc5c5",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Watched Eagle sources reflect deletions and restores. Fixed Billfish library detection and preflight counts.",
+              "ja": "監視中の Eagle の削除と復元を反映。Billfish ライブラリの認識と事前集計を修正しました。",
+              "ko": "감시 중인 Eagle의 삭제와 복원을 반영합니다. Billfish 라이브러리 인식과 사전 집계를 수정했습니다.",
+              "ru": "Отслеживаемые библиотеки Eagle учитывают удаление и восстановление. Исправлено распознавание и подсчёт файлов Billfish.",
+              "es": "Las fuentes Eagle supervisadas reflejan eliminaciones y restauraciones. Se corrigieron la detección y el recuento previo de Billfish.",
+              "fr": "Les sources Eagle surveillées reflètent suppressions et restaurations. La détection et le décompte préalable de Billfish ont été corrigés.",
+              "de": "Überwachte Eagle-Quellen zeigen Löschungen und Wiederherstellungen an. Erkennung und Vorabzählung von Billfish-Bibliotheken wurden korrigiert."
+            }
+          },
+          {
+            "text": "修复智能文件夹关键词误匹配库根目录和内部路径、追加筛选丢失原有分组条件的问题。",
+            "commit": "ed915da2",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Smart folder keywords no longer match internal library paths. Adding filters retains existing rule groups.",
+              "ja": "スマートフォルダが内部パスに誤一致せず、絞り込み追加時にも条件グループを維持します。",
+              "ko": "스마트 폴더가 내부 경로에 잘못 일치하지 않으며 필터를 추가해도 기존 조건 그룹을 유지합니다.",
+              "ru": "Смарт-папки больше не находят внутренние пути по ключевым словам. Новые фильтры сохраняют группы условий.",
+              "es": "Las carpetas inteligentes ya no coinciden con rutas internas y conservan los grupos al añadir filtros.",
+              "fr": "Les dossiers intelligents ignorent les chemins internes et conservent les groupes de règles lors de l’ajout de filtres.",
+              "de": "Intelligente Ordner finden keine internen Bibliothekspfade mehr. Zusätzliche Filter erhalten vorhandene Regelgruppen."
+            }
+          },
+          {
+            "text": "修复授权导入小红书笔记时部分图片缺失、标题或作者不完整的问题。逐张尝试可用图片来源并显示保存结果。",
+            "commit": "afc95850",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Fixed missing images and metadata in authorized Xiaohongshu imports. Each image has its own fallback and save result.",
+              "ja": "許可された小紅書の取り込みで画像や投稿情報が欠ける問題を修正。画像ごとに代替候補と保存結果を確認できます。",
+              "ko": "허용된 샤오홍슈 가져오기에서 이미지와 게시물 정보 누락을 수정하고 이미지별로 대체 경로를 시도해 결과를 표시합니다.",
+              "ru": "Исправлены пропуски изображений и данных при разрешённом импорте из Xiaohongshu. Для каждого снимка проверяются альтернативы и результат сохранения.",
+              "es": "Se corrigieron imágenes y datos ausentes en importaciones autorizadas de Xiaohongshu. Se prueban alternativas y se informa del guardado por imagen.",
+              "fr": "Correction des images et informations manquantes lors des imports autorisés de Xiaohongshu. Chaque image bénéficie d’une solution de repli et d’un suivi de sauvegarde.",
+              "de": "Bei erlaubten Xiaohongshu-Importen fehlen seltener Bilder und Angaben. Für jedes Bild werden Alternativen geprüft und Speicherergebnisse angezeigt."
+            }
+          },
+          {
+            "text": "修复协作请求超时后仍会修改画布的问题。会话满员时会提示访客，空位出现后可以重新加入。",
+            "commit": "55c0455f",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Timed-out collaboration requests no longer write changes. Guests are notified when a session is full and can rejoin later.",
+              "ja": "時間切れの共同作業が反映される問題を修正。満員時には通知し、空きができると再参加できます。",
+              "ko": "시간이 초과된 협업 요청이 반영되던 문제를 수정했습니다. 정원이 차면 안내하고 자리가 나면 다시 참여할 수 있습니다.",
+              "ru": "Просроченные запросы больше не меняют холст. Если мест нет, гости видят уведомление и могут войти позже.",
+              "es": "Las solicitudes caducadas ya no modifican el lienzo. Si la sesión está llena, se avisa a los invitados para que vuelvan después.",
+              "fr": "Les requêtes expirées ne modifient plus le canevas. Les invités sont prévenus lorsque la session est complète et peuvent revenir plus tard.",
+              "de": "Abgelaufene Anfragen ändern die Leinwand nicht mehr. Bei voller Sitzung erhalten Gäste einen Hinweis und können später wieder beitreten."
+            }
+          },
+          {
+            "text": "修复部分 3D 手机模型中壁纸超出屏幕区域、封面未刷新的问题。在窄窗口中也能调整壁纸。",
+            "commit": "af5d2168",
+            "date": "2026-12-29",
+            "i18n": {
+              "en": "Fixed wallpaper bleed and stale covers on 3D phone models. Wallpaper controls fit narrow windows.",
+              "ja": "3D スマホの壁紙のはみ出しと表紙更新を修正。狭い画面でも壁紙を調整できます。",
+              "ko": "3D 휴대폰 배경화면이 비치거나 표지가 갱신되지 않는 문제를 수정하고 좁은 창에서도 조정할 수 있게 했습니다.",
+              "ru": "Исправлены выход обоев за границы экрана 3D-телефона и обновление обложек. Настройки помещаются в узких окнах.",
+              "es": "Se corrigieron los fondos que sobresalían en teléfonos 3D y la actualización de portadas. Los controles caben en ventanas estrechas.",
+              "fr": "Les fonds d’écran des téléphones 3D ne débordent plus et les aperçus s’actualisent. Les commandes tiennent dans une fenêtre étroite.",
+              "de": "Hintergründe von 3D-Telefonen ragen nicht mehr über das Display hinaus. Vorschaubilder aktualisieren sich und die Regler passen in schmale Fenster."
+            }
+          },
+          {
+            "text": "修复 macOS 上 Codex 连接 MCP 时反复唤起主窗口的问题。",
+            "commit": "8aea92a2",
+            "date": "2026-12-27",
+            "i18n": {
+              "en": "Connecting Codex through MCP no longer repeatedly raises the macOS window.",
+              "ja": "macOS で Codex の MCP 接続時にウィンドウが繰り返し手前に出る問題を修正しました。",
+              "ko": "macOS에서 Codex가 MCP에 연결할 때 창이 반복해서 앞으로 나오던 문제를 수정했습니다.",
+              "ru": "Подключение Codex по MCP в macOS больше не вызывает окно повторно.",
+              "es": "Conectar Codex mediante MCP en macOS ya no trae la ventana al frente repetidamente.",
+              "fr": "Sur macOS, la connexion de Codex via MCP ne ramène plus la fenêtre au premier plan à répétition.",
+              "de": "Beim Verbinden von Codex per MCP unter macOS erscheint das Fenster nicht mehr wiederholt im Vordergrund."
+            }
+          },
+          {
+            "text": "修复切换弹窗时旧输入框抢走焦点、空格预览竖图时首帧比例跳变，以及浅色和粉色主题下音频卡片加载时闪黑的问题。",
+            "commit": "ee1e9929",
+            "date": "2026-12-28",
+            "i18n": {
+              "en": "Fixed focus jumps between dialogs, portrait image resizing on first preview and black flashes on audio cards in light and pink themes.",
+              "ja": "ダイアログのフォーカス移動、縦画像の初回表示のずれ、ライト・ピンクテーマで音声カードが黒く点滅する問題を修正しました。",
+              "ko": "대화 상자 간 초점 이동, 세로 사진의 첫 화면 비율 변화와 라이트 및 핑크 테마 오디오 카드의 검은 깜박임을 수정했습니다.",
+              "ru": "Исправлены сбои фокуса в диалогах, скачки пропорций вертикальных фото и чёрные вспышки аудиокарточек в светлой и розовой темах.",
+              "es": "Se corrigieron los saltos de foco entre diálogos, los cambios de proporción en retratos y los destellos negros en tarjetas de audio con temas claro y rosa.",
+              "fr": "Correction des sauts de focus entre fenêtres, des changements de proportions des portraits et des flashs noirs des cartes audio en thèmes clair et rose.",
+              "de": "Dialoge verlieren nicht mehr den Fokus. Hochformatbilder springen beim Öffnen nicht und Audiokarten flackern im hellen und rosa Design nicht mehr schwarz."
             }
           }
         ],
