@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=64e3f03f266d'
+  const dataUrl = './data.js?v=12e46ac90050'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
@@ -108,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=5ea01952bb1b'
+  style.href = 'assets/site/main.css?v=fd438b4af699'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -2795,7 +2795,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   let glassLoad
   function loadGlassThumbs() {
     // 只有滚入演示区或滚动帖子后才需要浮栏采样。下载失败沿用原图绘制。
-    glassLoad ??= import('./thumbs.js?v=2e7bfb0345b1')
+    glassLoad ??= import('./thumbs.js?v=57b76bf55a9a')
       .then(async ({ default: thumbs }) => {
         await Promise.allSettled(
           Object.entries(thumbs).map(async ([key, src]) => {

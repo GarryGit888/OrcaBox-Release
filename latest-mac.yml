@@ -1,33 +1,41 @@
-version: 1.5.21
+version: 1.5.22
 files:
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64-mac.zip
-    sha512: EuaiOvlXSi2vAMKf7mcR8wH2XspOHL5V01AE2v5Wpb7eewrG0OfxUnhOaVASZ7j2tR/jmST0FJ75oT05DgCRZA==
-    size: 384348633
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg
-    sha512: 4Dp67fwK8fqJW/p1KroJnohkwxFttYbFw2zV0MWt3WXyN1LysTq4HIWl1q/HGJlOdVqUsh9XlC2uZGRL/09QYQ==
-    size: 396672687
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64-mac.zip
-    sha512: jyIi1tjyVSutdf/3Y7sP+iA6OCuKhn3a1TGpxORyVY9oEc51fCrDksIGzFWOnDVws5QyNmXa0ZJ5xC8/4ZLDJw==
-    size: 370095741
-  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg
-    sha512: 1W3c+bmRd94Guv7N0QxfNCE8u255VZ4Kx4GBT+bubPObFcsqe3OTptEIe/ejA+BsJBM3vjoRLgTpMxms6FLqNg==
-    size: 382302693
-releaseDate: '2026-12-26T08:38:02.551Z'
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-arm64-mac.zip
+    sha512: D0XPQ4VYBJprR8q+pP/iCJb4SElgvZgLvCyx6y6b1of3PMkPC8LforSKcEMR2pRCJacJmPBCRUm+DKhnBDpWiA==
+    size: 315336252
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-arm64.dmg
+    sha512: kfmWR6AZP+j77UMYCDWPLQRDdWIiDshlqRkOAdcwl0+dwcYV2lLDA1cXrBLjgF8hDtd4GRrK/iKIAZuQx3CB2w==
+    size: 325303725
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-x64-mac.zip
+    sha512: 64L96+ZvVL5h+EuEHJremN4VvxR3iVgd+frEj01Wr0MNcjgmAJyDlclK5YUtMQ84pnZCvmVfnCcg+Ks2PwmY7w==
+    size: 324257473
+  - url: https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-x64.dmg
+    sha512: kjXIRJu1QyIY8jHvpinBCFwf3Bp6niuCSr0PBah5Eh6GvISPGx5E0ttjmTTTkYi+aa1wZTc/DGUhQ6oT9pNkyQ==
+    size: 334210809
+releaseDate: '2026-12-31T04:53:18.535Z'
 releaseNotes: |-
-  # OrcaBox 1.5.21 发行说明
+  # OrcaBox 1.5.22 发行说明
 
-  版本日期：2026-12-26
+  版本日期：2026-12-31
 
   ## 新增功能
 
-  - 在「帮助与支持 → 新增功能」中查看收集器配对步骤，以及 1.5.2 加入的帖子分栏阅读和悬浮顶栏用法。
+  - Mac 在素材右键菜单的「共享」中新增「局域网扫码共享」，可从同一面板打开 macOS 系统共享，使用隔空投送、邮件等方式发送原文件。
+  - Windows 在素材右键菜单中新增应用内共享面板。选中一个或多个原文件，可以复制到剪贴板、另存为 ZIP，或生成局域网二维码。
+  - 两端的局域网共享均支持六位访问码和有效期，接收方用同一可信网络中的浏览器下载原件。关闭面板或到期后，链接失效。Windows 系统共享入口继续保留，遇到系统无响应时可改用应用内的分享方式。
+  - 思维导图支持移动、重新挂接、复制和折叠分支。拖动空白处平移，按住 Shift 拖动可框选多个节点。
+  - 右键打开分支菜单，或在「节点属性」里查看层级和直接子节点数量、恢复自动布局。
 
   ## 优化改进
 
-  - 将帖子链接拖入「帖子」，在「分栏阅读」中切换帖子、阅读正文和查看完整图片。用「收集灵感」选择需要导入的素材。
-  - 打开右上角的调色盘，选择「渐进模糊悬浮」或「实心模式」。多处面板共用顶栏设置，侧栏状态图标、开关和键盘焦点更清晰。
+  - 加快 Windows 大尺寸 PSD 文件的首次预览，改善缩略图与合成预览的回退处理。
+  - 减少大素材库启动、瀑布流滚动与分页加载时的卡顿。
+  - 为外部插件「拼图图」1.0.28 提供只读合集浏览。点「从素材库选择」可按目录、合集或关键词跨页选图，按点选顺序加入拼图。插件单独更新，选图不复制或修改原件。
+  - 中心主题、一级分支和详情采用不同的字号与底色。使用导图右下角的控件缩放、定位或查看全图。
+  - 双击或按 F2 编辑，用方向键浏览。Tab 添加子节点，Enter 添加同级节点。保留原有导图和画布存储格式。
 
   ## 问题修复
 
-  - 修复系统限制读取浏览器配置时，已加载的收集器仍显示未连接的问题。通过 OrcaBox 安装的收集器 2.0.24 使用本机凭据自动配对。
-  - 修复在后台打开资产库时，浏览器连接服务需要等主窗口切到前台才启动的问题。
+  - 修复 Windows「在其他应用中打开」列表无法识别部分已注册应用的问题。
+  - 删除分支前显示受影响的节点总数，包括已折叠的后代。
+  - 文字编辑停顿时自动保存，减少未离开输入框时尚未保存的内容。

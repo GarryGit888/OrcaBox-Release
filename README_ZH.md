@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-v1.5.22-7C6FF7?style=flat-square" alt="Windows 1.5.22">
+  <img src="https://img.shields.io/badge/OrcaBox-v1.5.22-7C6FF7?style=flat-square" alt="OrcaBox 1.5.22">
   <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+">
   <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first">
 </p>
@@ -45,7 +45,7 @@ OrcaBox 面向剪辑师、设计师、动效师、摄影师和创意团队。添
 
 ## 近期重磅更新
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 右键打开共享面板，复制原文件、打包 ZIP，或让同一局域网的设备扫码下载。
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.md) · 1.5.21 修复了浏览器收集器无法连接的问题，并补充了帖子分栏阅读和悬浮顶栏的使用说明。
 
@@ -128,12 +128,12 @@ OrcaBox 内置插件中心，能力按工作流启用，常用内置插件包括
 3. 等待本地索引完成，通过搜索、筛选、标签和合集开始整理。
 4. 按需启用 AI、浏览器采集、网络视频下载、Pinterest 识图或剪辑软件联动功能。
 
-## 下载 OrcaBox 1.5.21
+## 下载 OrcaBox 1.5.22
 
 | 平台 | 主下载 | 备用下载 |
 | --- | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.21) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-arm64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-x64.dmg) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22) |
 | Windows x64 1.5.22 | [NSIS 安装器](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe) · [Portable](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe) | [GitHub Release](https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22) |
 
 也可以使用 [macOS 和 Windows x64 一行安装命令](./install/README.md)。

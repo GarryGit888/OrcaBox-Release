@@ -3,7 +3,7 @@
 
 ## 1.5.22 - 2026-12-31
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Right-click assets to copy the original files, save them as a ZIP, or let devices on the same network scan a QR code to download them.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · On Mac or Windows, right-click assets and choose Share → Share via QR code on LAN. Scan the code on the same network to download the originals.
 
 ## 1.5.21 - 2026-12-26
 

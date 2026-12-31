@@ -9,7 +9,7 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-2B2F38?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-7C6FF7?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/Windows-v1.5.22-7C6FF7?style=flat-square" alt="Windows 1.5.22"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><img src="https://img.shields.io/badge/OrcaBox-v1.5.22-7C6FF7?style=flat-square" alt="OrcaBox 1.5.22"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
 <p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.22">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md">릴리스 노트</a></p>
 
 
@@ -39,7 +39,7 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 ## 최근 주요 업데이트
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · 소재를 마우스 오른쪽 버튼으로 클릭해 원본을 복사하거나 ZIP으로 저장할 수 있습니다. 같은 네트워크의 기기에서는 QR 코드를 스캔해 다운로드할 수 있습니다.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · Mac 또는 Windows에서 소재를 우클릭하고 공유 메뉴에서 로컬 네트워크 공유를 선택하세요. 같은 네트워크의 기기로 QR 코드를 스캔하면 원본을 내려받을 수 있습니다.
 
 [OrcaBox 1.5.21](./docs/release-notes/OrcaBox-1.5.21-Release-Notes.KO.md) · 1.5.21에서는 브라우저 확장 프로그램의 연결 문제를 해결하고 게시물 분할 보기와 플로팅 도구 모음의 사용법을 추가했습니다.
 
@@ -84,8 +84,8 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 | 플랫폼 | 다운로드 |
 | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-arm64.dmg) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.21/OrcaBox-1.5.21-x64.dmg) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-arm64.dmg) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-x64.dmg) |
 
 Windows x64 1.5.22의 [NSIS 설치 파일](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe) 및 [포터블 버전](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe)을 다운로드할 수 있습니다.
 

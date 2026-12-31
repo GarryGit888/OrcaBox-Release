@@ -3,7 +3,7 @@
 
 ## 1.5.22 - 2026-12-31
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · 素材を右クリックして原本をコピーしたり、ZIP にまとめたり、同じネットワーク上の端末から QR コードでダウンロードしたりできます。
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.JA.md) · Mac または Windows で素材を右クリックし、共有メニューから LAN 共有を選びます。同じネットワークの端末で QR コードを読み取ると元のファイルをダウンロードできます。
 
 ## 1.5.21 - 2026-12-26
 

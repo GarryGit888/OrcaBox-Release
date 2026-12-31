@@ -3,7 +3,7 @@
 
 ## 1.5.22 - 2026-12-31
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · 소재를 마우스 오른쪽 버튼으로 클릭해 원본을 복사하거나 ZIP으로 저장할 수 있습니다. 같은 네트워크의 기기에서는 QR 코드를 스캔해 다운로드할 수 있습니다.
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · Mac 또는 Windows에서 소재를 우클릭하고 공유 메뉴에서 로컬 네트워크 공유를 선택하세요. 같은 네트워크의 기기로 QR 코드를 스캔하면 원본을 내려받을 수 있습니다.
 
 ## 1.5.21 - 2026-12-26
 

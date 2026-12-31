@@ -3,7 +3,7 @@
 
 ## 1.5.22 - 2026-12-31
 
-[OrcaBox 1.5.22 · Windows](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 右键打开共享面板，复制原文件、打包 ZIP，或让同一局域网的设备扫码下载。
+[OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 在 Mac 或 Windows 上右键点击素材，选择「共享 → 局域网扫码共享」，让同一网络的设备扫码下载原文件。
 
 ## 1.5.21 - 2026-12-26
 

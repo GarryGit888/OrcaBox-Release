@@ -198,8 +198,8 @@
     }
   </script>
   <style>html[data-opening] body{visibility:hidden}</style>
-  <link rel="modulepreload" href="assets/site/data.js?v=64e3f03f266d">
-  <script type="module" src="assets/site/main.js?v=a2b4db11c633" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
+  <link rel="modulepreload" href="assets/site/data.js?v=12e46ac90050">
+  <script type="module" src="assets/site/main.js?v=113b576506b6" onerror="document.dispatchEvent(new Event('orcabox-fallback'))"></script>
 </head>
 <body data-reader="guide">
   <header class="topbar">
@@ -260,7 +260,7 @@
           <span class="section-index">02 / 开始使用</span><h2>下载与安装</h2>
           <h3 id="install-download">选择安装包</h3>
           <ol>
-            <li>在<a href="index.html#download">官网下载区</a>选择适合设备的 OrcaBox 1.5.21 安装包。macOS 按芯片选择 Apple Silicon 或 Intel 的 DMG，Windows x64 可选安装版或便携版。macOS 的 ZIP 和 Windows 的 Setup 安装包用于应用内更新，便携版需手动更新。</li>
+            <li>在<a href="index.html#download">官网下载区</a>选择适合设备的 OrcaBox 1.5.22 安装包。macOS 按芯片选择 Apple Silicon 或 Intel 的 DMG，Windows x64 可选安装版或便携版。macOS 的 ZIP 和 Windows 的 Setup 安装包用于应用内更新，便携版需手动更新。</li>
             <li>从 CNB 主下载源获取文件；遇到下载问题可使用 GitHub 备用源。</li>
             <li>macOS：打开 DMG，将 OrcaBox 拖入「应用程序」，推出磁盘映像后从「应用程序」启动。DMG 中的「安装帮助 · Install Help」提供双语离线指引。Windows：运行支持简体中文和英文的 NSIS 安装向导，可保留当前用户默认目录或选择有写入权限的其他目录；无法安装时可使用 Portable 版本。</li>
             <li>如果 macOS 提示应用已损坏，请先从<a href="index.html#download">官方发布页</a>重新下载并核对该版本公布的 SHA-256。仅对来源和校验值均可信的测试包，打开 DMG 中的「安装帮助 · Install Help」，按说明复制命令到终端。此操作不会修复损坏文件，也不能替代开发者签名与公证。</li>
@@ -337,9 +337,11 @@
           <h3 id="browse-document-card-palette">文档卡片背景色</h3>
           <p>Markdown、TXT 等文字素材在网格和右侧详情中的卡片默认跟随当前主题（深色主题黑底浅字、浅色主题白底深字）。进入“设置 → 界面外观 → 卡片背景色”，可以从几组淡雅浅色底（卡其纸、米杏、亚麻灰）或深色底（石墨、纯黑）中挑选；卡片内的正文、链接、引用与代码底色会随所选配色一起切换，设置立即生效并自动保存，网格卡片与详情卡片同步更新。此设置只影响界面显示，不修改素材内容与原文件；macOS 与 Windows 行为一致。</p>
           <h3 id="browse-use">预览与取用</h3>
-          <p>双击打开独立预览。右键点击素材，菜单顶部可直接选择「重命名」「移动到」「导出」和「共享」。前两项会更改磁盘上的文件名或位置，在虚拟索引中隐藏。macOS 的「共享」打开系统共享面板。Windows 的「共享」打开应用内面板。一次最多选择 100 个可访问的原文件，所有共享方式均保留原件。</p>
-          <h4 id="windows-asset-sharing">Windows 素材共享</h4>
-          <p>选中一个或多个素材，右键点击「共享」。「复制原文件」后，可在支持粘贴文件的聊天或邮件应用中粘贴；「打包为 ZIP」可另存压缩包，重名素材会自动编号，请选择未占用的文件名。「Windows 系统共享」可选择系统和已安装应用提供的接收方式。若系统面板未响应，可改用其他方式。</p>
+          <p>双击打开独立预览。右键点击素材，菜单顶部可直接选择「重命名」「移动到」「导出」和「共享」。前两项会更改磁盘上的文件名或位置，在虚拟索引中隐藏。</p>
+          <h4 id="windows-asset-sharing">素材共享</h4>
+          <p>选中一个或多个素材，右键点击「共享」，在面板中选择共享方式。一次最多选择 100 个可访问的原文件，所有共享方式均保留原件。</p>
+          <p>在 Mac 上，选择「macOS 系统共享」可通过隔空投送、邮件等方式发送文件。在 Windows 上，选择「Windows 系统共享」可使用系统和已安装应用提供的接收方式。Windows 还支持「复制原文件」后粘贴到聊天或邮件应用，以及「打包为 ZIP」另存压缩包。压缩包内的重名素材会自动编号，请选择未占用的压缩包文件名。</p>
+          <h4 id="lan-asset-sharing">局域网扫码共享（macOS 和 Windows）</h4>
           <p>「局域网扫码共享」适用于同一可信局域网的设备。选择本机内网 IPv4 地址、5 / 15 / 60 分钟有效期，建议保留默认的六位访问码，点击「开始共享」。接收方用浏览器扫码或打开复制的链接，按提示输入访问码，逐个下载原文件，无需安装 OrcaBox。HTTP 传输未加密，关闭访问码后持有链接的人均可下载。请保持面板打开，停止共享、关闭面板、切换资产库或到期会中断下载。若无法连接，请确认选择了正确的网卡，且专用网络防火墙与路由器允许设备间通信。</p>
           <p>在「位置与引用」中可定位文件、浏览来源目录或查看单张素材在画布中的使用位置。「图片工具」提供左右旋转和设置桌面背景，设置背景前可选择目标显示器。「分析与检索」可查找相似素材、反推提示词、重新分析或刷新缩略图。可用操作随素材类型、来源和选择数量变化。</p>
           <p><strong>GIF 动图</strong>　单击素材卡片，在右侧详情栏播放或逐帧查看。双击打开大图后，播放控件只显示在大图下方，右侧仍可查看色板和属性。按空格切换到全屏。查看同一张 GIF 时，在详情栏、大图和全屏之间切换会保留当前帧、播放或暂停状态、倍速和循环设置。若提示帧控制不可用，则只能查看原始动图。预览不会修改原文件。</p>
@@ -554,7 +556,7 @@
           <p>可选的 <strong>Chrome 扩展</strong>可识别当前页面中的图片、视频、Lottie 和素材链接。选择保存时，扩展会把相关页面信息和素材地址发给本机 OrcaBox。在 OrcaBox 设置里找到「浏览器采集扩展」，安装或更新收集器。首次使用时在 <code>chrome://extensions</code> 开启开发者模式，点「加载已解压的扩展程序」，选择 OrcaBox 提供的 <code>current</code> 目录。也可从<a href="index.html#download">官网下载区</a>取得独立 ZIP，解压后手动加载。</p>
           <p>扩展会在 OrcaBox 运行且资产库已打开时自动建立本机连接，无需复制或手动填写 Token。关闭桌面应用或未打开资产库时，扩展无法连接。</p>
           <p>从收集器 2.0.26 起，点击「收藏」收集素材时会听到一声水滴音，点击书签图标收藏帖子或保存网页书签时会听到一声轻快的双响。批量提交只响一次。音效表示已操作，保存结果以页面提示为准。浏览器静音或限制播放时，仍可正常收藏。</p>
-          <p>若收集器一直显示「未连接」或提示「OrcaBox 未能验证扩展」，请将桌面端升级到 <strong>1.5.21</strong> 并打开资产库。在 OrcaBox 设置中安装或更新收集器至 <strong>2.0.27</strong>。已加载 <code>current</code> 目录时，在 Chrome 扩展页点击「重新加载」，再刷新原网页。使用其他目录时，请改为加载 OrcaBox 提供的 <code>current</code> 目录。</p>
+          <p>若收集器一直显示「未连接」或提示「OrcaBox 未能验证扩展」，请将桌面端升级到 <strong>1.5.22</strong> 并打开资产库。在 OrcaBox 设置中安装或更新收集器至 <strong>2.0.27</strong>。已加载 <code>current</code> 目录时，在 Chrome 扩展页点击「重新加载」，再刷新原网页。使用其他目录时，请改为加载 OrcaBox 提供的 <code>current</code> 目录。</p>
           <p>macOS 和 Windows 上，桌面版 1.5.21 可以在后台打开资产库时自动配对，无需切回主窗口。若系统限制读取浏览器安装记录，1.5.2 仅更新扩展可能仍无法连接。手动解压到其他目录的扩展仍需要桌面端能验证安装记录。配对和重新加载不会修改原始素材。</p>
           <p>网页图片导入时保留实际下载的原始文件内容，不自动转换为 PNG；文件扩展名优先依据可识别的图片内容确定。网站可能根据请求返回不同格式，已导入的旧文件不会自动恢复为网站原图。</p>
           <p>在桌面端 1.5.21 和收集器 2.0.27 中，开启「社媒原生按钮」并刷新网页。把指针移到支持的帖子上，点书签图标即可「收藏帖子」。也可把图片或书签图标拖到「收藏帖子」。这会记录原帖链接和相关信息。要将文件另存到资产库，请使用素材收藏操作。</p>
