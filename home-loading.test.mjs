@@ -27,7 +27,7 @@ test('首页不等待外部样式表，预加载原图与页面实际使用的�
   assert.doesNotMatch(head, /movie\d\.mp4|product-.*?-3d\.png/)
 })
 
-test('3D 详情预览按需载入，明暗主题均有等比例的原图回退', async () => {
+test('3D 轻量演示按需载入，明暗主题均有等比例的原图回退', async () => {
   for (const key of ['three', 'threeDark']) {
     const file = fileURLToPath(new URL(D[key], import.meta.url))
     const { width, height, format } = await sharp(file).metadata()
@@ -42,11 +42,15 @@ test('3D 详情预览按需载入，明暗主题均有等比例的原图回退',
   }
   assert.match(read('docs.html'), /href="index\.html#model-preview"/)
   assert.match(home, /id="model-preview"/)
-  assert.doesNotMatch(home, /model-preview\.html|model-preview-(?:light|dark)\.png/)
+  assert.doesNotMatch(home, /model-preview\.html|model-(?:preview|demo)-(?:light|dark)\.png/)
   assert.match(main, /assets\/site\/model-preview\.html\?v=[a-f0-9]{12}/)
   const demo = read('assets/site/model-preview.html')
-  assert.match(demo, /data-model-dock/)
-  assert.match(demo, /data-model-details/)
+  assert.match(demo, /OrbitControls/)
+  assert.match(demo, /modelStagePlay/)
+  assert.match(demo, /modelStageReset/)
+  assert.doesNotMatch(demo, /data-model-dock|data-model-details|model-frames|data-preview-stage-header|requestIdleCallback/)
+  assert.doesNotMatch(main, /model-expand/)
+  assert.deepEqual([D.three, D.threeDark], ['assets/model-demo-light.png', 'assets/model-demo-dark.png'])
 })
 
 test('脚本未就绪时，首屏已有八张素材卡片、预览图和可用的下载链接', () => {

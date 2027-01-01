@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=b50b8e5462ed'
+  const dataUrl = './data.js?v=3966758e12d6'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
@@ -108,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=5569fe63d4f7'
+  style.href = 'assets/site/main.css?v=6ff92c671a77'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -1361,13 +1361,13 @@ function mount() {
       .join('')
     showFeature()
   }
-  // Only load WebGL on demand. The same frame stays mounted across modal transitions.
+  // 选中演示后才加载 WebGL，切换到其他功能时释放画布。
   const demo = id('modelDemo')
   let modelTimer
   function updatePoster() {
     const waiting = demo.open && demo.inert
     id('shot').disabled = waiting
-    $('#shot small').textContent = T(waiting ? 'threeLoading' : 'preview')
+    $('#shot small').textContent = T(waiting ? 'threeLoading' : feature === 'three' ? 'three' : 'preview')
     $('[data-feature="three"] small').textContent = T(feature === 'three' && !demo.open ? 'threeFallback' : 'threeD')
   }
   function closeStage() {
@@ -1375,19 +1375,6 @@ function mount() {
     demo.close()
     demo.replaceChildren()
     updatePoster()
-  }
-  function toggleStage() {
-    const expanded = !demo.matches(':modal')
-    demo.close()
-    if (expanded) demo.showModal()
-    else demo.open = true
-    const frame = demo.querySelector('iframe')
-    frame.toggleAttribute('data-expanded', expanded)
-    frame.focus({ preventScroll: true })
-  }
-  demo.oncancel = (e) => {
-    e.preventDefault()
-    if (demo.matches(':modal')) toggleStage()
   }
   function showFeature() {
     const theme = document.documentElement.dataset.theme
@@ -1412,8 +1399,7 @@ function mount() {
         demo.inert = false
         updatePoster()
       }, { once: true })
-      frame.addEventListener('model-expand', toggleStage)
-      frame.src = 'assets/site/model-preview.html?v=1cc6feaab18c'
+      frame.src = 'assets/site/model-preview.html?v=3ab04dee3fab'
       demo.append(frame)
     }
     frame.dataset.theme = theme
