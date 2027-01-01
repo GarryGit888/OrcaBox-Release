@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.6.0 - 2027-01-01
+
+[OrcaBox 1.6.0](./docs/release-notes/OrcaBox-1.6.0-Release-Notes.EN.md) · Organize tags into groups and combine them to find assets. Review AI suggestions before applying them.
+
 ## 1.5.22 - 2026-12-31
 
 [OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.EN.md) · Organize projects, collaborate and present on the canvas. Share originals by QR code, refine cutouts in a dedicated workspace and explore improvements to search, documents, 3D previews and backups.

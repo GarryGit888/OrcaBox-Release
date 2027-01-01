@@ -1,6 +1,10 @@
 # Release Notes
 
 
+## 1.6.0 - 2027-01-01
+
+[OrcaBox 1.6.0](./docs/release-notes/OrcaBox-1.6.0-Release-Notes.md) · 把标签整理成组，再组合多个标签查找素材。还可以让 AI 提出归类建议，逐条确认后再应用。
+
 ## 1.5.22 - 2026-12-31
 
 [OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.md) · 现在可以按项目整理画布，邀请同事在局域网内协作，再用画框演示方案。素材库新增局域网扫码共享（Beta 测试，因系统环境兼容性问题很有可能无法使用），智能抠图有了独立工作台，搜索、文档阅读、3D 预览和备份恢复也有改进。

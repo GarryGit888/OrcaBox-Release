@@ -46,31 +46,30 @@ $:
               return 1
             }
             for asset in \
-              "OrcaBox-${version}-arm64.dmg" \
-              "OrcaBox-${version}-arm64.dmg.blockmap" \
-              "OrcaBox-${version}-arm64-mac.zip" \
-              "OrcaBox-${version}-arm64-mac.zip.blockmap" \
-              "OrcaBox-${version}-x64.dmg" \
-              "OrcaBox-${version}-x64.dmg.blockmap" \
-              "OrcaBox-${version}-x64-mac.zip" \
-              "OrcaBox-${version}-x64-mac.zip.blockmap" \
-              "latest-mac.yml" \
+              "OrcaBox-1.5.22-arm64-mac.zip.blockmap" \
+              "OrcaBox-1.5.22-win-x64-Setup.exe.blockmap" \
+              "OrcaBox-1.5.22-x64-mac.zip.blockmap" \
               "OrcaBox-${version}-Release-Notes.md" \
               "OrcaBox-${version}-User-Update-Log.md" \
+              "OrcaBox-${version}-Windows-Build-Record.md" \
+              "OrcaBox-${version}-arm64-mac.zip" \
+              "OrcaBox-${version}-arm64-mac.zip.blockmap" \
+              "OrcaBox-${version}-arm64.dmg" \
+              "OrcaBox-${version}-arm64.dmg.blockmap" \
               "OrcaBox-${version}-macOS-Build-Record.md" \
+              "OrcaBox-${version}-win-x64-Portable.exe" \
+              "OrcaBox-${version}-win-x64-Setup.exe" \
+              "OrcaBox-${version}-win-x64-Setup.exe.blockmap" \
+              "OrcaBox-${version}-x64-mac.zip" \
+              "OrcaBox-${version}-x64-mac.zip.blockmap" \
+              "OrcaBox-${version}-x64.dmg" \
+              "OrcaBox-${version}-x64.dmg.blockmap" \
+              "OrcaBox-Chrome-Extension-2.0.27.zip" \
               "SHA256SUMS-${version}-macos.txt" \
-              "OrcaBox-Chrome-Extension-${version}.zip" \
-              "OrcaBox-${version}-Offline-Video-Review.zip" \
-              "latest.yml" \
-              "OrcaBox-1.5.0-win-x64-Setup.exe" \
-              "OrcaBox-1.5.0-win-x64-Setup.exe.blockmap" \
-              "OrcaBox-1.5.0-win-x64-Portable.exe" \
-              "OrcaBox-1.5.0-Windows-Build-Record.md" \
-              "SHA256SUMS-1.5.0-windows.txt" \
-              "OrcaBox-1.4.9-win-x64-Setup.exe" \
-              "OrcaBox-1.4.9-win-x64-Setup.exe.blockmap" \
-              "OrcaBox-1.4.9-win-x64-Portable.exe" \
-              "SHA256SUMS-1.4.9-windows.txt"; do
+              "SHA256SUMS-${version}-windows.txt" \
+              "extension-latest.json" \
+              "latest-mac.yml" \
+              "latest.yml"; do
               fetch "${asset}"
             done
             notes="OrcaBox-${version}-Release-Notes.md"

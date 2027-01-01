@@ -9,8 +9,8 @@
   <a href="./README_JA.md"><img src="https://img.shields.io/badge/日本語-2B2F38?style=for-the-badge&labelColor=15171C" alt="日本語"></a>
   <a href="./README_KO.md"><img src="https://img.shields.io/badge/한국어-7C6FF7?style=for-the-badge&labelColor=15171C" alt="한국어"></a>
 </p>
-<p align="center"><img src="https://img.shields.io/badge/OrcaBox-v1.5.22-7C6FF7?style=flat-square" alt="OrcaBox 1.5.22"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
-<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.5.22">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.5.22">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md">릴리스 노트</a></p>
+<p align="center"><img src="https://img.shields.io/badge/OrcaBox-v1.6.0-7C6FF7?style=flat-square" alt="OrcaBox 1.6.0"> <img src="https://img.shields.io/badge/macOS-12%2B-111318?style=flat-square&logo=apple" alt="macOS 12+"> <img src="https://img.shields.io/badge/Local--first-Data_stays_local-1F9D75?style=flat-square" alt="Local-first"></p>
+<p align="center"><a href="https://garrygit888.github.io/OrcaBox-Release/">공식 웹사이트</a> · <a href="https://cnb.cool/garrykai/orcabox-release/-/releases/tag/v1.6.0">CNB 다운로드</a> · <a href="https://github.com/GarryGit888/OrcaBox-Release/releases/tag/v1.6.0">GitHub 다운로드</a> · <a href="./docs/release-notes/OrcaBox-1.6.0-Release-Notes.KO.md">릴리스 노트</a></p>
 
 
 <img src="./assets/product-1.4.5-hero.webp" width="100%" alt="OrcaBox 로컬 에셋 라이브러리">
@@ -38,6 +38,8 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 - Apple Silicon, Intel Mac, Windows x64를 지원합니다.
 
 ## 최근 주요 업데이트
+
+[OrcaBox 1.6.0](./docs/release-notes/OrcaBox-1.6.0-Release-Notes.KO.md) · 태그를 그룹으로 정리하고 여러 태그를 조합해 소재를 찾으세요. AI가 제안한 분류를 하나씩 검토한 후 적용할 수 있습니다.
 
 [OrcaBox 1.5.22](./docs/release-notes/OrcaBox-1.5.22-Release-Notes.KO.md) · 캔버스에서 프로젝트를 정리하고 함께 편집하거나 발표할 수 있습니다. QR 코드 공유와 전용 배경 제거 작업 공간을 추가하고 검색, 문서 읽기, 3D 미리보기와 백업을 개선했습니다.
 
@@ -84,10 +86,10 @@ OrcaBox는 영상 편집자, 디자이너, 모션 아티스트, 사진가와 크
 
 | 플랫폼 | 다운로드 |
 | --- | --- |
-| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-arm64.dmg) |
-| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-x64.dmg) |
+| macOS Apple Silicon | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.6.0/OrcaBox-1.6.0-arm64.dmg) |
+| macOS Intel | [DMG](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.6.0/OrcaBox-1.6.0-x64.dmg) |
 
-Windows x64 1.5.22의 [NSIS 설치 파일](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Setup.exe) 및 [포터블 버전](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.5.22/OrcaBox-1.5.22-win-x64-Portable.exe)을 다운로드할 수 있습니다.
+Windows x64 1.6.0의 [NSIS 설치 파일](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.6.0/OrcaBox-1.6.0-win-x64-Setup.exe) 및 [포터블 버전](https://cnb.cool/garrykai/orcabox-release/-/releases/download/v1.6.0/OrcaBox-1.6.0-win-x64-Portable.exe)을 다운로드할 수 있습니다.
 
 ## 개발 언어와 기술 스택
 
