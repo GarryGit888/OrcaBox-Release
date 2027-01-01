@@ -1354,33 +1354,89 @@ h2 {
   display: block;
   height: 15px;
 }
-.shot {
-  overflow: hidden;
-  border-radius: 20px;
+.feature-view {
   position: relative;
-  box-shadow: 0 25px 70px -32px #11182766;
-  background: #0d0e15;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: var(--bar);
+  border-radius: 20px;
+  box-shadow: 0 25px 70px -32px var(--drop);
 }
-.shot img {
+.shot {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  position: relative;
+  background: var(--paper);
+}
+.shot > img {
   object-fit: contain;
   aspect-ratio: 1.55;
+}
+#modelDemo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: inherit;
+  transition: opacity 240ms var(--out);
+}
+#modelDemo[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+#modelDemo:modal {
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  border-radius: 0;
+}
+#modelDemo iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.feature-view:has(#modelDemo[open]) {
+  min-height: min(460px, 68svh);
+  display: grid;
+  align-items: center;
+}
+.feature-view:has(#modelDemo[open]:not([inert])) .shot {
+  visibility: hidden;
 }
 .shot span {
   position: absolute;
   right: 15px;
   bottom: 15px;
-  background: #151823ab;
-  border: 1px solid #ffffff24;
+  background: var(--photo);
+  border: 1px solid var(--line);
   border-radius: 50%;
   display: grid;
   width: 40px;
   height: 40px;
   place-items: center;
-  color: white;
+  color: var(--on);
   transition: transform 0.3s;
 }
 .shot:hover span {
   transform: scale(1.13);
+}
+.shot:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+.shot:disabled span {
+  display: none;
 }
 #faq {
   max-width: 1240px;
@@ -1574,7 +1630,7 @@ dialog::backdrop {
   background: var(--blue);
   border-radius: 50%;
 }
-body:has(dialog[open]) {
+body:has(dialog:modal) {
   overflow: hidden;
 }
 #toast {
@@ -4026,9 +4082,6 @@ em {
 }
 #reader .loved .ic {
   fill: currentColor;
-}
-body:has(dialog[open]) {
-  overflow: hidden;
 }
 @media (max-width: 1220px) {
   .navlinks {

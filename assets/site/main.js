@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=12e46ac90050'
+  const dataUrl = './data.js?v=b50b8e5462ed'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
@@ -108,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=fd438b4af699'
+  style.href = 'assets/site/main.css?v=5569fe63d4f7'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -404,6 +404,7 @@ function mount() {
   function logos() {
     const night = !['light', 'pink'].includes(document.documentElement.dataset.theme)
     $$('[data-logo]').forEach((el) => (el.src = D[el.dataset.logo + (night ? 'White' : 'Ink')]))
+    if (feature === 'three') showFeature()
     id('theme').innerHTML = ic(night ? 'Sun' : 'Moon')
     window.iconsUpdate?.()
   }
@@ -1358,19 +1359,69 @@ function mount() {
           `<button data-feature="${k}" class="${k === feature ? 'active' : ''}" aria-expanded="${k === feature}"><b>${ic(['FolderHeart', 'Boxes', 'Layers'][i])}${T(k)}</b><span><small>${T(k + 'D')}</small></span></button>`,
       )
       .join('')
-    $('#shot img').src = D[feature]
-    $('#shot img').alt = T(feature)
+    showFeature()
   }
-  // 等功能区接近视口再预取较大的产品原图，点击与放大复用同一份缓存。
-  const shotObserver = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return
-    shotObserver.disconnect()
-    if (navigator.connection?.saveData) return
-    const img = new Image()
-    img.fetchPriority = 'low'
-    img.src = D.three
-  }, { rootMargin: '500px 0px' })
-  shotObserver.observe(id('shot'))
+  // Only load WebGL on demand. The same frame stays mounted across modal transitions.
+  const demo = id('modelDemo')
+  let modelTimer
+  function updatePoster() {
+    const waiting = demo.open && demo.inert
+    id('shot').disabled = waiting
+    $('#shot small').textContent = T(waiting ? 'threeLoading' : 'preview')
+    $('[data-feature="three"] small').textContent = T(feature === 'three' && !demo.open ? 'threeFallback' : 'threeD')
+  }
+  function closeStage() {
+    clearTimeout(modelTimer)
+    demo.close()
+    demo.replaceChildren()
+    updatePoster()
+  }
+  function toggleStage() {
+    const expanded = !demo.matches(':modal')
+    demo.close()
+    if (expanded) demo.showModal()
+    else demo.open = true
+    const frame = demo.querySelector('iframe')
+    frame.toggleAttribute('data-expanded', expanded)
+    frame.focus({ preventScroll: true })
+  }
+  demo.oncancel = (e) => {
+    e.preventDefault()
+    if (demo.matches(':modal')) toggleStage()
+  }
+  function showFeature() {
+    const theme = document.documentElement.dataset.theme
+    const img = $('#shot img')
+    img.src = feature === 'three' && !['light', 'pink'].includes(theme) ? D.threeDark : D[feature]
+    img.alt = T(feature)
+    if (feature !== 'three') {
+      closeStage()
+      return
+    }
+    let frame = demo.querySelector('iframe')
+    if (!frame) {
+      const context = document.createElement('canvas').getContext('webgl2')
+      if (!context) return updatePoster()
+      context.getExtension('WEBGL_lose_context')?.loseContext()
+      frame = document.createElement('iframe')
+      demo.open = true
+      demo.inert = true
+      modelTimer = setTimeout(closeStage, 20000)
+      frame.addEventListener('model-ready', () => {
+        clearTimeout(modelTimer)
+        demo.inert = false
+        updatePoster()
+      }, { once: true })
+      frame.addEventListener('model-expand', toggleStage)
+      frame.src = 'assets/site/model-preview.html?v=68d5fd3b6451'
+      demo.append(frame)
+    }
+    frame.dataset.theme = theme
+    frame.lang = L[lang]
+    frame.title = T('three')
+    demo.setAttribute('aria-label', frame.title)
+    updatePoster()
+  }
   id('tabs').onclick = (e) => {
     let b = e.target.closest('button')
     if (!b || b.dataset.feature === feature) return
@@ -1379,9 +1430,14 @@ function mount() {
       item.classList.toggle('active', item === b)
       item.setAttribute('aria-expanded', item === b)
     })
+    showFeature()
+    if (feature === 'three' && e.isTrusted) {
+      const view = id('model-preview')
+      const rect = view.getBoundingClientRect()
+      if (rect.top < 78 || rect.bottom > innerHeight)
+        view.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'instant' : 'smooth' })
+    }
     const img = $('#shot img')
-    img.src = D[feature]
-    img.alt = T(feature)
     if (!reduce.matches)
       img.animate(
         [
@@ -1393,7 +1449,7 @@ function mount() {
   }
   id('shot').onclick = () => {
     cleanPlayer()
-    id('media').innerHTML = `<img loading="lazy" alt="${T(feature)}" src="${D[feature]}">`
+    id('media').replaceChildren($('#shot img').cloneNode())
     dialog.showModal()
   }
   $('.outro').innerHTML = [19, 20, 14, 9]
@@ -3856,6 +3912,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
     }
     for (const a of article.querySelectorAll('.prose a')) {
       const href = a.getAttribute('href')
+      if (href === 'index.html#model-preview') a.textContent = T('three') + ' · ' + T('tour')
       if (href === 'index.html#download') {
         a.onclick = (e) => {
           e.preventDefault()
@@ -4099,7 +4156,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
       (e.metaKey || e.ctrlKey) &&
       e.key.toLowerCase() === 'k' &&
       !e.isComposing &&
-      !$('dialog[open]')
+      !$('dialog:modal')
     ) {
       e.preventDefault()
       searchDocs()
@@ -4130,6 +4187,16 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   else {
     const visitAnchor = () => {
       const key = location.hash.slice(1)
+      if (key === 'model-preview') {
+        $('[data-feature="three"]').click()
+        const view = id(key)
+        const section = id('features')
+        // The whole section slides up on entry. Measure the gap independently of that transform.
+        const gap = view.getBoundingClientRect().top - section.getBoundingClientRect().top
+        const top = Math.max(80, Math.min(innerHeight - view.offsetHeight - 16, gap + 12))
+        window.scrollTo({ top: section.offsetTop + gap - top, behavior: 'instant' })
+        return
+      }
       if (key.startsWith('/') && books.includes(key.slice(1).split('/')[0])) {
         location.replace(bookUrl(key.slice(1)))
         return
@@ -4196,7 +4263,7 @@ await navigator.clipboard.writeText(names.join("\\n"))</pre></details></div>`
   }
   donate.addEventListener('close', () => {
     coffee.setAttribute('aria-expanded', 'false')
-    if (!document.querySelector('dialog[open]')) sponsorFrom.focus({ preventScroll: true })
+    if (!document.querySelector('dialog:modal')) sponsorFrom.focus({ preventScroll: true })
   })
   donate.addEventListener('click', (e) => {
     const choice = e.target.closest('[data-pay]')

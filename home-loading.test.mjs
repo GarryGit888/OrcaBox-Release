@@ -27,12 +27,26 @@ test('首页不等待外部样式表，预加载原图与页面实际使用的�
   assert.doesNotMatch(head, /movie\d\.mp4|product-.*?-3d\.png/)
 })
 
-test('工作流中的 3D 预览使用新版正式界面原图并保持截图比例', async () => {
-  assert.equal(D.three, 'assets/product-1.5.21-3d.png')
-  const file = fileURLToPath(new URL(D.three, import.meta.url))
-  const { width, height } = await sharp(file).metadata()
-  assert.equal(width / height, 1.55)
-  assert.equal(D.sizes.three, Math.round(readFileSync(file).length / 1024))
+test('3D 详情预览按需载入，明暗主题均有等比例的原图回退', async () => {
+  for (const key of ['three', 'threeDark']) {
+    const file = fileURLToPath(new URL(D[key], import.meta.url))
+    const { width, height, format } = await sharp(file).metadata()
+    assert.equal(format, 'png')
+    assert.equal(width / height, 1.55)
+    assert.equal(D.sizes[key], Math.round(readFileSync(file).length / 1024))
+  }
+  assert.notEqual(D.three, D.threeDark)
+  for (const key of ['threeD', 'threeLoading', 'threeFallback']) {
+    assert.equal(W[key].length, 8)
+    assert.ok(W[key].every((label) => label.trim().length > 0))
+  }
+  assert.match(read('docs.html'), /href="index\.html#model-preview"/)
+  assert.match(home, /id="model-preview"/)
+  assert.doesNotMatch(home, /model-preview\.html|model-preview-(?:light|dark)\.png/)
+  assert.match(main, /assets\/site\/model-preview\.html\?v=[a-f0-9]{12}/)
+  const demo = read('assets/site/model-preview.html')
+  assert.match(demo, /data-model-dock/)
+  assert.match(demo, /data-model-details/)
 })
 
 test('脚本未就绪时，首屏已有八张素材卡片、预览图和可用的下载链接', () => {
