@@ -98,7 +98,7 @@ function loadLibrary() {
 }
 async function start() {
   // 复用页面的 modulepreload。模块加载失败也会被浏览器记住，重试需使用新地址。
-  const dataUrl = './data.js?v=3966758e12d6'
+  const dataUrl = './data.js?v=7dc791c888c6'
   const data = await import(dataUrl).catch(() => import(dataUrl + '&retry=1'))
   ;({ D, W, getPlanPrices } = data)
   if (!originalPage) {
@@ -108,7 +108,7 @@ async function start() {
   const [shell] = await Promise.all([readText('index.html').then(parsePage), loadLibrary()])
   const style = document.createElement('link')
   style.rel = 'stylesheet'
-  style.href = 'assets/site/main.css?v=6ff92c671a77'
+  style.href = 'assets/site/main.css?v=5569fe63d4f7'
   style.media = 'print'
   await new Promise((resolve, reject) => {
     style.onload = resolve
@@ -1376,6 +1376,21 @@ function mount() {
     demo.replaceChildren()
     updatePoster()
   }
+  // 整窗前后沿用同一画布，保留当前视角和播放进度。
+  function toggleStage() {
+    const frame = demo.querySelector('iframe')
+    if (!frame || demo.inert) return
+    const expand = !demo.matches(':modal')
+    demo.close()
+    if (expand) demo.showModal()
+    else demo.open = true
+    frame.toggleAttribute('data-expanded', expand)
+    frame.focus({ preventScroll: true })
+  }
+  demo.oncancel = (e) => {
+    e.preventDefault()
+    if (demo.matches(':modal')) toggleStage()
+  }
   function showFeature() {
     const theme = document.documentElement.dataset.theme
     const img = $('#shot img')
@@ -1399,7 +1414,8 @@ function mount() {
         demo.inert = false
         updatePoster()
       }, { once: true })
-      frame.src = 'assets/site/model-preview.html?v=3ab04dee3fab'
+      frame.addEventListener('model-expand', toggleStage)
+      frame.src = 'assets/site/model-preview.html?v=e6fdc592687b'
       demo.append(frame)
     }
     frame.dataset.theme = theme

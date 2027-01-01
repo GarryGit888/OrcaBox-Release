@@ -1394,6 +1394,12 @@ h2 {
   opacity: 0;
   pointer-events: none;
 }
+#modelDemo:modal {
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  border-radius: 0;
+}
 #modelDemo iframe {
   width: 100%;
   height: 100%;

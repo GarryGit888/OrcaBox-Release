@@ -42,15 +42,18 @@ test('3D 轻量演示按需载入，明暗主题均有等比例的原图回退',
   }
   assert.match(read('docs.html'), /href="index\.html#model-preview"/)
   assert.match(home, /id="model-preview"/)
-  assert.doesNotMatch(home, /model-preview\.html|model-(?:preview|demo)-(?:light|dark)\.png/)
+  assert.doesNotMatch(home, /model-preview\.html|model-(?:preview|demo|stage)-(?:light|dark)\.png/)
   assert.match(main, /assets\/site\/model-preview\.html\?v=[a-f0-9]{12}/)
   const demo = read('assets/site/model-preview.html')
   assert.match(demo, /OrbitControls/)
   assert.match(demo, /modelStagePlay/)
   assert.match(demo, /modelStageReset/)
-  assert.doesNotMatch(demo, /data-model-dock|data-model-details|model-frames|data-preview-stage-header|requestIdleCallback/)
-  assert.doesNotMatch(main, /model-expand/)
-  assert.deepEqual([D.three, D.threeDark], ['assets/model-demo-light.png', 'assets/model-demo-dark.png'])
+  assert.match(demo, /model-axis/)
+  assert.match(demo, /model-track/)
+  assert.match(demo, /modelStageNormals/)
+  assert.doesNotMatch(demo, /data-model-details|model-tuning|model-frames|requestIdleCallback/)
+  assert.match(main, /model-expand/)
+  assert.deepEqual([D.three, D.threeDark], ['assets/model-stage-light.png', 'assets/model-stage-dark.png'])
 })
 
 test('脚本未就绪时，首屏已有八张素材卡片、预览图和可用的下载链接', () => {
