@@ -1413,7 +1413,7 @@ function mount() {
         updatePoster()
       }, { once: true })
       frame.addEventListener('model-expand', toggleStage)
-      frame.src = 'assets/site/model-preview.html?v=68d5fd3b6451'
+      frame.src = 'assets/site/model-preview.html?v=1cc6feaab18c'
       demo.append(frame)
     }
     frame.dataset.theme = theme
